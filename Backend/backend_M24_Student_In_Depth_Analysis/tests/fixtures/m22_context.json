@@ -1,0 +1,893 @@
+{
+ "candidate_id": "22e2e000-0000-4000-8000-0000000000f8",
+ "generated_at": "2026-12-03T16:52:30.181719+00:00",
+ "ontology_version": "1.0",
+ "catalogue_version": "2026.11.12",
+ "primary_goal_id": "c31a5a08-b6ec-4791-9aca-bd68d4675ae5",
+ "goals": [
+  {
+   "goal_id": "c31a5a08-b6ec-4791-9aca-bd68d4675ae5",
+   "title": "Backend Developer",
+   "role_id": "backend_engineer",
+   "role": "Backend Developer",
+   "m02_archetype": "backend_engineer",
+   "priority": 2,
+   "stack": {
+    "backend_stack": "python_fastapi",
+    "database": [
+     "postgresql",
+     "redis"
+    ],
+    "cloud": "aws"
+   },
+   "stack_label": "Python + FastAPI \u00b7 PostgreSQL \u00b7 Redis \u00b7 AWS",
+   "target_level": "interview_ready",
+   "deadline": "2027-03-01",
+   "readiness": 1.0,
+   "version": 1,
+   "counters": {
+    "goal": 1,
+    "stack": 1,
+    "graph": 1,
+    "roadmap": 1,
+    "interview": 1
+   },
+   "focus_concepts": [
+    "concept:api_design",
+    "concept:caching_strategies",
+    "concept:message_queues",
+    "concept:authentication",
+    "concept:python_language",
+    "concept:relational_model",
+    "concept:authorization",
+    "concept:fastapi"
+   ],
+   "gaps": [],
+   "competencies": [
+    {
+     "concept_id": "concept:api_design",
+     "name": "API Design",
+     "area": "backend",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 100.0,
+     "weight": 0.04366
+    },
+    {
+     "concept_id": "concept:caching_strategies",
+     "name": "Caching Strategies",
+     "area": "backend",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 60.6,
+     "weight": 0.03465
+    },
+    {
+     "concept_id": "concept:message_queues",
+     "name": "Message Queues and Asynchronous Processing",
+     "area": "backend",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 50.9,
+     "weight": 0.02911
+    },
+    {
+     "concept_id": "concept:authentication",
+     "name": "Authentication",
+     "area": "backend",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 40.4,
+     "weight": 0.02911
+    },
+    {
+     "concept_id": "concept:python_language",
+     "name": "Python",
+     "area": "backend",
+     "tier": "stack",
+     "status": "not_started",
+     "priority": 40.4,
+     "weight": 0.02911
+    },
+    {
+     "concept_id": "concept:relational_model",
+     "name": "The Relational Model",
+     "area": "databases",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 35.5,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:authorization",
+     "name": "Authorization and Access Control",
+     "area": "backend",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 35.1,
+     "weight": 0.02911
+    },
+    {
+     "concept_id": "concept:fastapi",
+     "name": "FastAPI",
+     "area": "backend",
+     "tier": "stack",
+     "status": "not_started",
+     "priority": 35.1,
+     "weight": 0.02911
+    },
+    {
+     "concept_id": "concept:microservices",
+     "name": "Microservices",
+     "area": "backend",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 35.1,
+     "weight": 0.02911
+    },
+    {
+     "concept_id": "concept:rate_limiting",
+     "name": "Rate Limiting and Throttling",
+     "area": "backend",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 24.2,
+     "weight": 0.0201
+    },
+    {
+     "concept_id": "concept:event_driven_architecture",
+     "name": "Event-Driven Architecture",
+     "area": "backend",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 24.2,
+     "weight": 0.0201
+    },
+    {
+     "concept_id": "concept:teamwork_and_collaboration",
+     "name": "Teamwork and Collaboration",
+     "area": "behavioural",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 21.5,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:normalisation",
+     "name": "Normalisation",
+     "area": "databases",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 21.5,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:sql_queries",
+     "name": "SQL Queries",
+     "area": "databases",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 20.3,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:transactions_acid",
+     "name": "Transactions and ACID",
+     "area": "databases",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 20.3,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:database_replication",
+     "name": "Database Replication",
+     "area": "system_design",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 19.4,
+     "weight": 0.01109
+    },
+    {
+     "concept_id": "concept:learning_from_failure",
+     "name": "Learning from Failure",
+     "area": "behavioural",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 18.7,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:motivation_and_role_fit",
+     "name": "Motivation and Role Fit",
+     "area": "behavioural",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 18.7,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:ownership_and_accountability",
+     "name": "Ownership and Accountability",
+     "area": "behavioural",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 18.7,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:indexing",
+     "name": "Database Indexing",
+     "area": "databases",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 18.2,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:graphql",
+     "name": "GraphQL",
+     "area": "backend",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 17.5,
+     "weight": 0.01455
+    },
+    {
+     "concept_id": "concept:web_application_security",
+     "name": "Web Application Security",
+     "area": "backend",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 17.5,
+     "weight": 0.01455
+    },
+    {
+     "concept_id": "concept:scalability",
+     "name": "Scalability",
+     "area": "system_design",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 17.4,
+     "weight": 0.01109
+    },
+    {
+     "concept_id": "concept:joins",
+     "name": "Joins",
+     "area": "databases",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 16.1,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:data_modelling",
+     "name": "Data Modelling",
+     "area": "databases",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 16.1,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:load_balancing",
+     "name": "Load Balancing",
+     "area": "system_design",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 15.4,
+     "weight": 0.01109
+    },
+    {
+     "concept_id": "concept:osi_and_tcp_ip_model",
+     "name": "Network Layer Models",
+     "area": "networking",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 14.7,
+     "weight": 0.00571
+    },
+    {
+     "concept_id": "concept:aggregation_and_grouping",
+     "name": "Aggregation and Grouping",
+     "area": "databases",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 14.0,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:conflict_resolution",
+     "name": "Conflict Resolution",
+     "area": "behavioural",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 14.0,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:postgresql",
+     "name": "PostgreSQL",
+     "area": "databases",
+     "tier": "stack",
+     "status": "not_started",
+     "priority": 14.0,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:redis",
+     "name": "Redis",
+     "area": "databases",
+     "tier": "stack",
+     "status": "not_started",
+     "priority": 14.0,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:project_storytelling",
+     "name": "Talking About Your Projects",
+     "area": "behavioural",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 14.0,
+     "weight": 0.01164
+    },
+    {
+     "concept_id": "concept:http_and_rest",
+     "name": "HTTP and REST",
+     "area": "networking",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 13.8,
+     "weight": 0.00571
+    },
+    {
+     "concept_id": "concept:ci_cd",
+     "name": "Continuous Integration and Delivery",
+     "area": "devops",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 13.5,
+     "weight": 0.00728
+    },
+    {
+     "concept_id": "concept:arrays",
+     "name": "Arrays",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 13.5,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:consistency_models",
+     "name": "Consistency in Distributed Systems",
+     "area": "system_design",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 13.4,
+     "weight": 0.01109
+    },
+    {
+     "concept_id": "concept:availability_and_reliability",
+     "name": "Availability and Reliability",
+     "area": "system_design",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 13.4,
+     "weight": 0.01109
+    },
+    {
+     "concept_id": "concept:high_level_design",
+     "name": "High-Level System Design",
+     "area": "system_design",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 13.4,
+     "weight": 0.01109
+    },
+    {
+     "concept_id": "concept:low_level_design",
+     "name": "Low-Level Design",
+     "area": "system_design",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 13.4,
+     "weight": 0.01109
+    },
+    {
+     "concept_id": "concept:database_sharding",
+     "name": "Partitioning and Sharding",
+     "area": "system_design",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 13.4,
+     "weight": 0.01109
+    },
+    {
+     "concept_id": "concept:process_vs_thread",
+     "name": "Processes and Threads",
+     "area": "operating_systems",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 12.3,
+     "weight": 0.00511
+    },
+    {
+     "concept_id": "concept:recursion",
+     "name": "Recursion",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 11.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:cloud_fundamentals",
+     "name": "Cloud Computing Fundamentals",
+     "area": "devops",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 11.4,
+     "weight": 0.00728
+    },
+    {
+     "concept_id": "concept:trees",
+     "name": "Trees",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 10.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:docker",
+     "name": "Docker",
+     "area": "devops",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 10.1,
+     "weight": 0.00728
+    },
+    {
+     "concept_id": "concept:linux_fundamentals",
+     "name": "Linux and the Command Line",
+     "area": "devops",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 10.1,
+     "weight": 0.00728
+    },
+    {
+     "concept_id": "concept:ip_addressing",
+     "name": "IP Addressing",
+     "area": "networking",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 10.0,
+     "weight": 0.00571
+    },
+    {
+     "concept_id": "concept:tcp_vs_udp",
+     "name": "TCP and UDP",
+     "area": "networking",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 10.0,
+     "weight": 0.00571
+    },
+    {
+     "concept_id": "concept:adaptability_and_learning",
+     "name": "Adaptability and Learning Agility",
+     "area": "behavioural",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 9.4,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:customer_focus",
+     "name": "Customer Focus",
+     "area": "behavioural",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 9.4,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:integrity_and_ethics",
+     "name": "Integrity and Ethics",
+     "area": "behavioural",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 9.4,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:leadership_and_initiative",
+     "name": "Leadership and Initiative",
+     "area": "behavioural",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 9.4,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:prioritisation_under_pressure",
+     "name": "Prioritising Under Pressure",
+     "area": "behavioural",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 9.4,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:isolation_levels",
+     "name": "Isolation Levels",
+     "area": "databases",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 9.4,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:memory_management",
+     "name": "Memory Management",
+     "area": "operating_systems",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 8.9,
+     "weight": 0.00511
+    },
+    {
+     "concept_id": "concept:concurrency_synchronisation",
+     "name": "Synchronisation",
+     "area": "operating_systems",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 8.9,
+     "weight": 0.00511
+    },
+    {
+     "concept_id": "concept:fault_tolerance",
+     "name": "Fault Tolerance and Resilience",
+     "area": "system_design",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 8.9,
+     "weight": 0.00554
+    },
+    {
+     "concept_id": "concept:observability",
+     "name": "Monitoring, Logging and Observability",
+     "area": "devops",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 8.8,
+     "weight": 0.00728
+    },
+    {
+     "concept_id": "concept:aws",
+     "name": "Amazon Web Services",
+     "area": "devops",
+     "tier": "stack",
+     "status": "not_started",
+     "priority": 8.8,
+     "weight": 0.00728
+    },
+    {
+     "concept_id": "concept:sorting",
+     "name": "Sorting",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 8.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:graphs_representation",
+     "name": "Graph Representation",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 8.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:functional_dependencies",
+     "name": "Functional Dependencies",
+     "area": "databases",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 8.1,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:quantifying_impact",
+     "name": "Quantifying Impact",
+     "area": "behavioural",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 8.1,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:concurrency_control",
+     "name": "Concurrency Control",
+     "area": "databases",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 8.1,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:virtual_memory",
+     "name": "Virtual Memory",
+     "area": "operating_systems",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 8.0,
+     "weight": 0.00511
+    },
+    {
+     "concept_id": "concept:queues",
+     "name": "Queues",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 7.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:strings",
+     "name": "Strings",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 7.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:two_pointers",
+     "name": "Two Pointers",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 7.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:binary_search",
+     "name": "Binary Search",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 7.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:heaps",
+     "name": "Heaps",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 7.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:graph_traversal_bfs",
+     "name": "Breadth-First Search",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 7.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:graph_traversal_dfs",
+     "name": "Depth-First Search",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 7.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:distributed_systems_fundamentals",
+     "name": "Distributed Systems Fundamentals",
+     "area": "system_design",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 7.7,
+     "weight": 0.00554
+    },
+    {
+     "concept_id": "concept:paging_and_segmentation",
+     "name": "Paging and Segmentation",
+     "area": "operating_systems",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 7.1,
+     "weight": 0.00511
+    },
+    {
+     "concept_id": "concept:nosql_vs_relational",
+     "name": "NoSQL and When to Use It",
+     "area": "databases",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 7.0,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:query_optimisation",
+     "name": "Query Optimisation",
+     "area": "databases",
+     "tier": "supporting",
+     "status": "not_started",
+     "priority": 7.0,
+     "weight": 0.00582
+    },
+    {
+     "concept_id": "concept:dns",
+     "name": "DNS",
+     "area": "networking",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 6.9,
+     "weight": 0.00571
+    },
+    {
+     "concept_id": "concept:https_and_tls",
+     "name": "HTTPS and TLS",
+     "area": "networking",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 6.9,
+     "weight": 0.00571
+    },
+    {
+     "concept_id": "concept:stacks",
+     "name": "Stacks",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 6.8,
+     "weight": 0.0056
+    },
+    {
+     "concept_id": "concept:linked_lists",
+     "name": "Linked Lists",
+     "area": "dsa",
+     "tier": "core",
+     "status": "not_started",
+     "priority": 6.8,
+     "weight": 0.0056
+    }
+   ],
+   "interview_mix": {
+    "backend": 30,
+    "databases": 15,
+    "dsa": 15,
+    "system_design": 12,
+    "devops": 6,
+    "operating_systems": 5,
+    "networking": 5,
+    "behavioural": 12
+   },
+   "tracks": [
+    "backend_verbal",
+    "behavioural",
+    "cn_verbal",
+    "dbms_verbal",
+    "devops_verbal",
+    "dsa_verbal",
+    "os_verbal",
+    "system_design_verbal"
+   ],
+   "track_shares": {
+    "backend_verbal": 30,
+    "dbms_verbal": 15,
+    "dsa_verbal": 15,
+    "behavioural": 12,
+    "system_design_verbal": 12,
+    "devops_verbal": 6,
+    "cn_verbal": 5,
+    "os_verbal": 5
+   },
+   "track_concepts": {
+    "backend_verbal": [
+     "concept:api_design",
+     "concept:caching_strategies",
+     "concept:message_queues",
+     "concept:authentication",
+     "concept:python_language",
+     "concept:authorization",
+     "concept:fastapi",
+     "concept:microservices"
+    ],
+    "dbms_verbal": [
+     "concept:relational_model",
+     "concept:normalisation",
+     "concept:sql_queries",
+     "concept:transactions_acid",
+     "concept:indexing",
+     "concept:joins",
+     "concept:data_modelling",
+     "concept:aggregation_and_grouping"
+    ],
+    "behavioural": [
+     "concept:teamwork_and_collaboration",
+     "concept:learning_from_failure",
+     "concept:motivation_and_role_fit",
+     "concept:ownership_and_accountability",
+     "concept:conflict_resolution",
+     "concept:project_storytelling",
+     "concept:adaptability_and_learning",
+     "concept:customer_focus"
+    ],
+    "system_design_verbal": [
+     "concept:database_replication",
+     "concept:scalability",
+     "concept:load_balancing",
+     "concept:consistency_models",
+     "concept:availability_and_reliability",
+     "concept:high_level_design",
+     "concept:low_level_design",
+     "concept:database_sharding"
+    ],
+    "cn_verbal": [
+     "concept:osi_and_tcp_ip_model",
+     "concept:http_and_rest",
+     "concept:ip_addressing",
+     "concept:tcp_vs_udp",
+     "concept:dns",
+     "concept:https_and_tls",
+     "concept:congestion_control",
+     "concept:tcp_reliability"
+    ],
+    "devops_verbal": [
+     "concept:ci_cd",
+     "concept:cloud_fundamentals",
+     "concept:docker",
+     "concept:linux_fundamentals",
+     "concept:observability",
+     "concept:aws",
+     "concept:virtualisation_and_containers",
+     "concept:deployment_strategies"
+    ],
+    "dsa_verbal": [
+     "concept:arrays",
+     "concept:recursion",
+     "concept:trees",
+     "concept:sorting",
+     "concept:graphs_representation",
+     "concept:queues",
+     "concept:strings",
+     "concept:two_pointers"
+    ],
+    "os_verbal": [
+     "concept:process_vs_thread",
+     "concept:memory_management",
+     "concept:concurrency_synchronisation",
+     "concept:virtual_memory",
+     "concept:paging_and_segmentation",
+     "concept:process_scheduling",
+     "concept:deadlocks",
+     "concept:file_systems"
+    ]
+   },
+   "default_config_id": "52e0d89b-dbd2-4dd2-9461-8350302a2dae"
+  }
+ ],
+ "focus_concepts": [
+  "concept:api_design",
+  "concept:caching_strategies",
+  "concept:message_queues",
+  "concept:authentication",
+  "concept:python_language",
+  "concept:relational_model",
+  "concept:authorization",
+  "concept:fastapi"
+ ]
+}

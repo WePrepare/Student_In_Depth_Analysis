@@ -1,0 +1,4678 @@
+{
+ "version": "2026.11.12",
+ "categories": [
+  {
+   "id": "software_engineering",
+   "name": "Software engineering"
+  },
+  {
+   "id": "frontend",
+   "name": "Frontend development"
+  },
+  {
+   "id": "backend",
+   "name": "Backend development"
+  },
+  {
+   "id": "full_stack",
+   "name": "Full stack development"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile development"
+  },
+  {
+   "id": "ai_ml",
+   "name": "AI and ML engineering"
+  },
+  {
+   "id": "data_science",
+   "name": "Data science"
+  },
+  {
+   "id": "data_engineering",
+   "name": "Data engineering"
+  },
+  {
+   "id": "data_analytics",
+   "name": "Data analytics and BI"
+  },
+  {
+   "id": "cloud_devops",
+   "name": "Cloud",
+   "DevOps and SRE": null
+  },
+  {
+   "id": "cybersecurity",
+   "name": "Cybersecurity"
+  },
+  {
+   "id": "database",
+   "name": "Database engineering"
+  },
+  {
+   "id": "systems",
+   "name": "Systems",
+   "embedded and hardware": null
+  },
+  {
+   "id": "qa",
+   "name": "QA and test automation"
+  },
+  {
+   "id": "product",
+   "name": "Product and project management"
+  },
+  {
+   "id": "business",
+   "name": "Business",
+   "consulting and sales": null
+  },
+  {
+   "id": "support",
+   "name": "Support and operations"
+  },
+  {
+   "id": "other",
+   "name": "Other roles in the postings"
+  }
+ ],
+ "roles": [
+  {
+   "id": "software_engineer",
+   "name": "Software Engineer (SDE)",
+   "category": "software_engineering",
+   "summary": "The campus SDE interview \u2014 problem solving, CS fundamentals and one language in depth.",
+   "areas": [
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.35
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.12
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.1
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.1
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.1
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.1
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.08
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "java",
+    "database": [
+     "mysql"
+    ]
+   },
+   "slots": [
+    "database",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 18,
+   "companies": [
+    "SLB",
+    "HyperVerge",
+    "Constelli Signals Private Limited",
+    "IBM",
+    "Caterpillar",
+    "NCompass"
+   ],
+   "names_in_postings": [
+    "SLB - Full Stack Software Engineer | BTech 2027 POB",
+    "Software Development Engineer (SDE) Intern and Data Engineer (DE) Intern",
+    "DSP Intern | CS Test Intern | Software Engineering Intern",
+    "Software Developer",
+    "Software Engineer | Associate Engineer",
+    "Software Engineering Intern"
+   ],
+   "phrases": [
+    "software engineer",
+    "software developer",
+    "sde",
+    "software engineering intern",
+    "trainee software engineer",
+    "associate engineer",
+    "software development"
+   ]
+  },
+  {
+   "id": "java_developer",
+   "name": "Java Developer",
+   "category": "software_engineering",
+   "summary": "Core Java in depth, then Spring Boot services and the SQL behind them.",
+   "areas": [
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.2
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.2
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.15
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.15
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.12
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.1
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "java",
+    "backend_stack": "java_spring",
+    "database": [
+     "mysql"
+    ]
+   },
+   "slots": [
+    "language",
+    "backend_stack",
+    "database"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "only java",
+    "java developer",
+    "core java"
+   ]
+  },
+  {
+   "id": "python_developer",
+   "name": "Python Developer",
+   "category": "software_engineering",
+   "summary": "Python in depth, writing services and scripts, and the data structures under them.",
+   "areas": [
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.22
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.2
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.15
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.12
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.1
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.08
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.08
+    },
+    {
+     "id": "testing",
+     "name": "Testing and quality",
+     "short": "Testing",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "backend_stack": "python_fastapi",
+    "database": [
+     "postgresql"
+    ]
+   },
+   "slots": [
+    "language",
+    "backend_stack",
+    "database"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "python developer"
+   ]
+  },
+  {
+   "id": "application_engineer",
+   "name": "Application Engineer",
+   "category": "software_engineering",
+   "summary": "Build and maintain business applications, keep them running, and fix what breaks.",
+   "areas": [
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.2
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.15
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.12
+    },
+    {
+     "id": "support",
+     "name": "Support and troubleshooting",
+     "short": "Support",
+     "weight": 0.12
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.1
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.08
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "java",
+    "backend_stack": "java_spring",
+    "database": [
+     "oracle"
+    ]
+   },
+   "slots": [
+    "database",
+    "backend_stack",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 2,
+   "companies": [
+    "IDFC First Bank"
+   ],
+   "names_in_postings": [
+    "Application Engineer"
+   ],
+   "phrases": [
+    "application engineer",
+    "application development"
+   ]
+  },
+  {
+   "id": "member_technical_staff",
+   "name": "Member of Technical Staff (Systems)",
+   "category": "software_engineering",
+   "summary": "Storage and systems software \u2014 C/C++, operating systems, concurrency and networks.",
+   "areas": [
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.25
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.18
+    },
+    {
+     "id": "systems_programming",
+     "name": "Systems programming and performance",
+     "short": "Systems",
+     "weight": 0.17
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.12
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.1
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.1
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "cpp"
+   },
+   "slots": [
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 3,
+   "companies": [
+    "NetApp",
+    "LG Soft India"
+   ],
+   "names_in_postings": [
+    "MTS Intern (Member Technical Staff)"
+   ],
+   "phrases": [
+    "member technical staff",
+    "mts intern",
+    "mts"
+   ]
+  },
+  {
+   "id": "specialist_programmer",
+   "name": "Specialist Programmer",
+   "category": "software_engineering",
+   "summary": "The high-bar coding track \u2014 advanced algorithms under time pressure, explained clearly.",
+   "areas": [
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.35
+    },
+    {
+     "id": "competitive_programming",
+     "name": "Advanced algorithms",
+     "short": "Advanced DSA",
+     "weight": 0.25
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.1
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.1
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.08
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.07
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "cpp"
+   },
+   "slots": [
+    "database",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Infosys"
+   ],
+   "names_in_postings": [
+    "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)"
+   ],
+   "phrases": [
+    "specialist programmer"
+   ]
+  },
+  {
+   "id": "digital_specialist_engineer",
+   "name": "Digital Specialist Engineer",
+   "category": "software_engineering",
+   "summary": "Coding plus a modern stack \u2014 fundamentals, one framework, and the cloud it runs on.",
+   "areas": [
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.25
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.12
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.1
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.1
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.08
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.08
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.07
+    }
+   ],
+   "stack": {
+    "language": "java",
+    "backend_stack": "java_spring",
+    "database": [
+     "mysql"
+    ],
+    "cloud": "aws"
+   },
+   "slots": [
+    "database",
+    "backend_stack",
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Infosys"
+   ],
+   "names_in_postings": [
+    "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)"
+   ],
+   "phrases": [
+    "digital specialist engineer",
+    "digital specialist"
+   ]
+  },
+  {
+   "id": "programmer_analyst",
+   "name": "Programmer Analyst",
+   "category": "software_engineering",
+   "summary": "Write, debug and support business software; SQL and problem solving carry the interview.",
+   "areas": [
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.22
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.18
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.18
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.12
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.1
+    },
+    {
+     "id": "support",
+     "name": "Support and troubleshooting",
+     "short": "Support",
+     "weight": 0.1
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "java",
+    "database": [
+     "oracle"
+    ]
+   },
+   "slots": [
+    "database",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Amazon"
+   ],
+   "names_in_postings": [
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II"
+   ],
+   "phrases": [
+    "programmer analyst",
+    "programmer/analyst"
+   ]
+  },
+  {
+   "id": "platform_engineer",
+   "name": "Platform Engineer",
+   "category": "software_engineering",
+   "summary": "Build the internal platform other engineers ship on \u2014 services, tooling and reliability.",
+   "areas": [
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.2
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.15
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.15
+    },
+    {
+     "id": "system_design",
+     "name": "System design",
+     "short": "System design",
+     "weight": 0.15
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "platform_operations",
+     "name": "Running systems in production",
+     "short": "Operations",
+     "weight": 0.1
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "go",
+    "backend_stack": "go",
+    "cloud": "aws"
+   },
+   "slots": [
+    "backend_stack",
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "AlgoUniversity"
+   ],
+   "names_in_postings": [
+    "Platform Engineer"
+   ],
+   "phrases": [
+    "platform engineer"
+   ]
+  },
+  {
+   "id": "ai_assisted_software_engineer",
+   "name": "AI-Enabled Software Engineer",
+   "category": "software_engineering",
+   "summary": "Ship full-stack software with LLM features \u2014 RAG, prompts and agents \u2014 and the code around them.",
+   "areas": [
+    {
+     "id": "generative_ai",
+     "name": "LLMs and generative AI",
+     "short": "GenAI",
+     "weight": 0.25
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.15
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.15
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "frontend",
+     "name": "Frontend engineering",
+     "short": "Frontend",
+     "weight": 0.1
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.08
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.07
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "backend_stack": "python_fastapi",
+    "frontend_framework": "react",
+    "database": [
+     "postgresql"
+    ]
+   },
+   "slots": [
+    "backend_stack",
+    "frontend_framework",
+    "database",
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 2,
+   "companies": [
+    "Cognizant",
+    "Tata Consultancy Services"
+   ],
+   "names_in_postings": [
+    "Ace Frontier Engineer"
+   ],
+   "phrases": [
+    "ace frontier engineer",
+    "ai enabled development",
+    "ai enabled software engineering",
+    "frontier engineer"
+   ]
+  },
+  {
+   "id": "frontend_engineer",
+   "name": "Frontend Engineer",
+   "category": "frontend",
+   "summary": "The browser in depth \u2014 JavaScript, a framework, performance and accessibility.",
+   "areas": [
+    {
+     "id": "frontend",
+     "name": "Frontend engineering",
+     "short": "Frontend",
+     "weight": 0.45
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.15
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.12
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.08
+    },
+    {
+     "id": "testing",
+     "name": "Testing and quality",
+     "short": "Testing",
+     "weight": 0.07
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.07
+    },
+    {
+     "id": "system_design",
+     "name": "System design",
+     "short": "System design",
+     "weight": 0.06
+    }
+   ],
+   "stack": {
+    "frontend_framework": "react"
+   },
+   "slots": [
+    "frontend_framework"
+   ],
+   "outside_scope": null,
+   "postings": 2,
+   "companies": [
+    "Amazon",
+    "Aquera"
+   ],
+   "names_in_postings": [
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+    "Backend Developer \u00a0 Frontend Developer QA Customer Support"
+   ],
+   "phrases": [
+    "frontend developer",
+    "front-end engineer",
+    "front end engineer",
+    "frontend engineer",
+    "frontend development",
+    "front end development",
+    "ui developer"
+   ]
+  },
+  {
+   "id": "web_developer",
+   "name": "Web Developer",
+   "category": "frontend",
+   "summary": "Build complete websites \u2014 HTML, CSS, JavaScript, a framework and a simple backend.",
+   "areas": [
+    {
+     "id": "frontend",
+     "name": "Frontend engineering",
+     "short": "Frontend",
+     "weight": 0.4
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.13
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.12
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.12
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.1
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.08
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "frontend_framework": "react",
+    "backend_stack": "node_express",
+    "database": [
+     "mongodb"
+    ]
+   },
+   "slots": [
+    "frontend_framework",
+    "backend_stack",
+    "database"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "web developer",
+    "web development",
+    "web applications"
+   ]
+  },
+  {
+   "id": "ui_ux_designer",
+   "name": "UI/UX Designer",
+   "category": "frontend",
+   "summary": "Research users, design flows and interfaces, and hand designs to engineers.",
+   "areas": [
+    {
+     "id": "ux_design",
+     "name": "UX and interface design",
+     "short": "UX",
+     "weight": 0.45
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "product",
+     "name": "Product thinking",
+     "short": "Product",
+     "weight": 0.15
+    },
+    {
+     "id": "frontend",
+     "name": "Frontend engineering",
+     "short": "Frontend",
+     "weight": 0.12
+    },
+    {
+     "id": "writing",
+     "name": "Writing and content",
+     "short": "Writing",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "frontend_framework": "react"
+   },
+   "slots": [
+    "frontend_framework"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Caterpillar"
+   ],
+   "names_in_postings": [],
+   "phrases": [
+    "ui/ux",
+    "ux designer",
+    "ui ux",
+    "product designer",
+    "ui/ux design"
+   ]
+  },
+  {
+   "id": "backend_engineer",
+   "name": "Backend Developer",
+   "category": "backend",
+   "summary": "APIs, data and the services behind them \u2014 designed to stay up under load.",
+   "areas": [
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.3
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.15
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.15
+    },
+    {
+     "id": "system_design",
+     "name": "System design",
+     "short": "System design",
+     "weight": 0.12
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.12
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.06
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.05
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "backend_stack": "java_spring",
+    "database": [
+     "postgresql",
+     "redis"
+    ],
+    "cloud": "aws"
+   },
+   "slots": [
+    "backend_stack",
+    "database",
+    "cloud"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Aquera"
+   ],
+   "names_in_postings": [
+    "Backend Developer \u00a0 Frontend Developer QA Customer Support"
+   ],
+   "phrases": [
+    "backend developer",
+    "backend development",
+    "back end developer",
+    "backend engineer"
+   ]
+  },
+  {
+   "id": "full_stack_developer",
+   "name": "Full Stack Developer",
+   "category": "full_stack",
+   "summary": "Frontend to database to deployment \u2014 and how the parts fit at scale.",
+   "areas": [
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.25
+    },
+    {
+     "id": "frontend",
+     "name": "Frontend engineering",
+     "short": "Frontend",
+     "weight": 0.2
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.15
+    },
+    {
+     "id": "system_design",
+     "name": "System design",
+     "short": "System design",
+     "weight": 0.15
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.1
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "frontend_framework": "react",
+    "backend_stack": "node_express",
+    "database": [
+     "postgresql",
+     "redis"
+    ],
+    "cloud": "aws"
+   },
+   "slots": [
+    "frontend_framework",
+    "backend_stack",
+    "database",
+    "cloud"
+   ],
+   "outside_scope": null,
+   "postings": 4,
+   "companies": [
+    "SLB",
+    "Skylark Drones",
+    "New Space Research Technologies",
+    "Afford Medical Technologies Private Limited"
+   ],
+   "names_in_postings": [
+    "SLB - Full Stack Software Engineer | BTech 2027 POB",
+    "Electronics Engineering Intern | Software Full Stack Intern",
+    "Full Stack Developer"
+   ],
+   "phrases": [
+    "full stack",
+    "fullstack",
+    "full-stack"
+   ]
+  },
+  {
+   "id": "mern_stack_developer",
+   "name": "MERN Stack Developer",
+   "category": "full_stack",
+   "summary": "MongoDB, Express, React and Node \u2014 one language end to end.",
+   "areas": [
+    {
+     "id": "frontend",
+     "name": "Frontend engineering",
+     "short": "Frontend",
+     "weight": 0.25
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.25
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.12
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.12
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.12
+    },
+    {
+     "id": "system_design",
+     "name": "System design",
+     "short": "System design",
+     "weight": 0.08
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.06
+    }
+   ],
+   "stack": {
+    "frontend_framework": "react",
+    "backend_stack": "node_express",
+    "database": [
+     "mongodb"
+    ],
+    "cloud": "aws"
+   },
+   "slots": [
+    "frontend_framework",
+    "backend_stack",
+    "database",
+    "cloud"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "mern",
+    "mern stack"
+   ]
+  },
+  {
+   "id": "mobile_app_developer",
+   "name": "Mobile App Developer",
+   "category": "mobile",
+   "summary": "Build apps people keep \u2014 lifecycle, offline, performance and the APIs behind them.",
+   "areas": [
+    {
+     "id": "mobile",
+     "name": "Mobile development",
+     "short": "Mobile",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.17
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.15
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.1
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.1
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "mobile_platform": "cross_platform"
+   },
+   "slots": [
+    "mobile_platform",
+    "backend_stack"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "mobile app development",
+    "mobile app design",
+    "mobile developer",
+    "app developer",
+    "flutter"
+   ]
+  },
+  {
+   "id": "android_developer",
+   "name": "Android Developer",
+   "category": "mobile",
+   "summary": "Kotlin, the Android lifecycle, Compose and apps that survive a bad network.",
+   "areas": [
+    {
+     "id": "mobile",
+     "name": "Mobile development",
+     "short": "Mobile",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.17
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.15
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.12
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.08
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "mobile_platform": "android",
+    "language": "java"
+   },
+   "slots": [
+    "mobile_platform",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "android developer",
+    "android"
+   ]
+  },
+  {
+   "id": "ios_developer",
+   "name": "iOS Developer",
+   "category": "mobile",
+   "summary": "Swift, SwiftUI and UIKit, memory and the iOS app lifecycle.",
+   "areas": [
+    {
+     "id": "mobile",
+     "name": "Mobile development",
+     "short": "Mobile",
+     "weight": 0.45
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.18
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.15
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.12
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "mobile_platform": "ios"
+   },
+   "slots": [
+    "mobile_platform"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "ios developer",
+    "ios"
+   ]
+  },
+  {
+   "id": "ml_engineer",
+   "name": "Machine Learning Engineer",
+   "category": "ai_ml",
+   "summary": "Train, evaluate and ship models \u2014 the ML fundamentals and the engineering around them.",
+   "areas": [
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.25
+    },
+    {
+     "id": "deep_learning",
+     "name": "Deep learning",
+     "short": "Deep learning",
+     "weight": 0.2
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.13
+    },
+    {
+     "id": "mlops",
+     "name": "ML in production",
+     "short": "MLOps",
+     "weight": 0.12
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.12
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.08
+    },
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.05
+    },
+    {
+     "id": "generative_ai",
+     "name": "LLMs and generative AI",
+     "short": "GenAI",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "ml_framework": "pytorch",
+    "cloud": "aws"
+   },
+   "slots": [
+    "ml_framework",
+    "language",
+    "bi_tool",
+    "cloud"
+   ],
+   "outside_scope": null,
+   "postings": 2,
+   "companies": [
+    "HyperVerge",
+    "FedEx"
+   ],
+   "names_in_postings": [
+    "Machine Learning Engineer Intern"
+   ],
+   "phrases": [
+    "machine learning engineer",
+    "ml engineer",
+    "aiml",
+    "ai/ml engineer",
+    "ai ml"
+   ]
+  },
+  {
+   "id": "genai_engineer",
+   "name": "Generative AI / LLM Engineer",
+   "category": "ai_ml",
+   "summary": "Build with language models \u2014 RAG, prompting, agents, evaluation and fine-tuning.",
+   "areas": [
+    {
+     "id": "generative_ai",
+     "name": "LLMs and generative AI",
+     "short": "GenAI",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "deep_learning",
+     "name": "Deep learning",
+     "short": "Deep learning",
+     "weight": 0.12
+    },
+    {
+     "id": "nlp",
+     "name": "Natural language processing",
+     "short": "NLP",
+     "weight": 0.1
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.1
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    },
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "backend_stack": "python_fastapi",
+    "ml_framework": "pytorch",
+    "cloud": "azure"
+   },
+   "slots": [
+    "ml_framework",
+    "backend_stack",
+    "language",
+    "cloud"
+   ],
+   "outside_scope": null,
+   "postings": 5,
+   "companies": [
+    "Honeywell",
+    "Novo Nordisk Global Business Services",
+    "Orion Innovation",
+    "Tata Consultancy Services",
+    "Exeevo Inc."
+   ],
+   "names_in_postings": [
+    "Cybersecurity Engineering & AI Intern",
+    "AI Intern",
+    "AI/ML Engineer Intern"
+   ],
+   "phrases": [
+    "ai intern",
+    "generative ai",
+    "ai application development",
+    "llm",
+    "ai/ml engineer intern",
+    "agentic ai"
+   ]
+  },
+  {
+   "id": "computer_vision_engineer",
+   "name": "Computer Vision Engineer",
+   "category": "ai_ml",
+   "summary": "Detection, segmentation and image processing \u2014 and getting models fast on real devices.",
+   "areas": [
+    {
+     "id": "computer_vision",
+     "name": "Computer vision",
+     "short": "Vision",
+     "weight": 0.3
+    },
+    {
+     "id": "deep_learning",
+     "name": "Deep learning",
+     "short": "Deep learning",
+     "weight": 0.25
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.12
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "ml_framework": "pytorch"
+   },
+   "slots": [
+    "ml_framework",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 5,
+   "companies": [
+    "Skylark Drones",
+    "CynLr",
+    "New Space Research Technologies",
+    "Perfint Healthcare"
+   ],
+   "names_in_postings": [
+    "CVML Intern | FPGA Intern",
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+    "Computer Vision & Machine Learning Intern | Robotics Intern"
+   ],
+   "phrases": [
+    "computer vision",
+    "cvml",
+    "image processing",
+    "cv ml"
+   ]
+  },
+  {
+   "id": "nlp_engineer",
+   "name": "NLP Engineer",
+   "category": "ai_ml",
+   "summary": "Text pipelines, embeddings, transformers and language models in production.",
+   "areas": [
+    {
+     "id": "nlp",
+     "name": "Natural language processing",
+     "short": "NLP",
+     "weight": 0.3
+    },
+    {
+     "id": "deep_learning",
+     "name": "Deep learning",
+     "short": "Deep learning",
+     "weight": 0.2
+    },
+    {
+     "id": "generative_ai",
+     "name": "LLMs and generative AI",
+     "short": "GenAI",
+     "weight": 0.15
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.1
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "ml_framework": "pytorch"
+   },
+   "slots": [
+    "ml_framework",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "nlp engineer",
+    "natural language processing",
+    "speech processing"
+   ]
+  },
+  {
+   "id": "mlops_engineer",
+   "name": "MLOps Engineer",
+   "category": "ai_ml",
+   "summary": "Pipelines, registries, serving and monitoring \u2014 the path from notebook to production.",
+   "areas": [
+    {
+     "id": "mlops",
+     "name": "ML in production",
+     "short": "MLOps",
+     "weight": 0.3
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.2
+    },
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.15
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "platform_operations",
+     "name": "Running systems in production",
+     "short": "Operations",
+     "weight": 0.1
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "cloud": "aws",
+    "ml_framework": "pytorch"
+   },
+   "slots": [
+    "cloud",
+    "language",
+    "ml_framework"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "mlops",
+    "model deployment",
+    "ml platform"
+   ]
+  },
+  {
+   "id": "edge_ai_engineer",
+   "name": "Edge AI Engineer",
+   "category": "ai_ml",
+   "summary": "Make models run on small devices \u2014 quantisation, ONNX/TensorRT and embedded Linux.",
+   "areas": [
+    {
+     "id": "computer_vision",
+     "name": "Computer vision",
+     "short": "Vision",
+     "weight": 0.2
+    },
+    {
+     "id": "mlops",
+     "name": "ML in production",
+     "short": "MLOps",
+     "weight": 0.2
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "deep_learning",
+     "name": "Deep learning",
+     "short": "Deep learning",
+     "weight": 0.15
+    },
+    {
+     "id": "embedded",
+     "name": "Embedded systems",
+     "short": "Embedded",
+     "weight": 0.15
+    },
+    {
+     "id": "systems_programming",
+     "name": "Systems programming and performance",
+     "short": "Systems",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "cpp",
+    "ml_framework": "pytorch"
+   },
+   "slots": [
+    "ml_framework",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "edge deployment",
+    "edge ai",
+    "jetson"
+   ]
+  },
+  {
+   "id": "ai_research_engineer",
+   "name": "AI Research Engineer",
+   "category": "ai_ml",
+   "summary": "Read papers, run careful experiments, and reproduce results others can trust.",
+   "areas": [
+    {
+     "id": "deep_learning",
+     "name": "Deep learning",
+     "short": "Deep learning",
+     "weight": 0.25
+    },
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.25
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "reinforcement_learning",
+     "name": "Reinforcement learning",
+     "short": "RL",
+     "weight": 0.1
+    },
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.1
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "ml_framework": "pytorch"
+   },
+   "slots": [
+    "ml_framework",
+    "bi_tool",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Ericsson"
+   ],
+   "names_in_postings": [
+    "Research Intern"
+   ],
+   "phrases": [
+    "research intern",
+    "research engineer",
+    "research associate"
+   ]
+  },
+  {
+   "id": "ai_analyst",
+   "name": "AI Analyst",
+   "category": "ai_ml",
+   "summary": "Turn data and models into business answers \u2014 analytics, ML and GenAI workflows.",
+   "areas": [
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.2
+    },
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.2
+    },
+    {
+     "id": "generative_ai",
+     "name": "LLMs and generative AI",
+     "short": "GenAI",
+     "weight": 0.15
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "data_engineering",
+     "name": "Data engineering",
+     "short": "Data eng.",
+     "weight": 0.1
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.1
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "bi_tool": [
+     "power_bi_tableau"
+    ],
+    "data_processing": [
+     "spark"
+    ]
+   },
+   "slots": [
+    "bi_tool",
+    "data_processing",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "TheMathCompany"
+   ],
+   "names_in_postings": [
+    "AI - Analyst"
+   ],
+   "phrases": [
+    "ai - analyst",
+    "ai analyst"
+   ]
+  },
+  {
+   "id": "data_scientist",
+   "name": "Data Scientist",
+   "category": "data_science",
+   "summary": "Statistics, modelling and experiments that change a decision.",
+   "areas": [
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.28
+    },
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.22
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.12
+    },
+    {
+     "id": "deep_learning",
+     "name": "Deep learning",
+     "short": "Deep learning",
+     "weight": 0.1
+    },
+    {
+     "id": "applied_ml",
+     "name": "Forecasting and recommendation",
+     "short": "Applied ML",
+     "weight": 0.1
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.1
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "ml_framework": "pytorch",
+    "bi_tool": [
+     "power_bi_tableau"
+    ]
+   },
+   "slots": [
+    "bi_tool",
+    "ml_framework",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 2,
+   "companies": [
+    "GE Aerospace",
+    "SLB"
+   ],
+   "names_in_postings": [
+    "GE Aerospace - Hiring MTech/ B.Tech - DS interns 2027 POB",
+    "Data Scientist"
+   ],
+   "phrases": [
+    "data scientist",
+    "data science intern",
+    "data science inten",
+    "ds interns",
+    "data science"
+   ]
+  },
+  {
+   "id": "decision_scientist",
+   "name": "Decision Scientist",
+   "category": "data_science",
+   "summary": "Business problems solved with data \u2014 cases, statistics, SQL and clear storytelling.",
+   "areas": [
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.3
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.2
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.15
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.15
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "bi_tool": [
+     "excel",
+     "power_bi_tableau"
+    ]
+   },
+   "slots": [
+    "bi_tool",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Mu Sigma"
+   ],
+   "names_in_postings": [
+    "Trainee Decision Scientist-1"
+   ],
+   "phrases": [
+    "decision scientist",
+    "decision sciences"
+   ]
+  },
+  {
+   "id": "data_engineer",
+   "name": "Data Engineer",
+   "category": "data_engineering",
+   "summary": "Pipelines and warehouses that deliver correct data on time, at scale.",
+   "areas": [
+    {
+     "id": "data_engineering",
+     "name": "Data engineering",
+     "short": "Data eng.",
+     "weight": 0.3
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.18
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.16
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.12
+    },
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.08
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.08
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "data_processing": [
+     "spark",
+     "airflow"
+    ],
+    "database": [
+     "postgresql"
+    ],
+    "cloud": "aws"
+   },
+   "slots": [
+    "data_processing",
+    "database",
+    "bi_tool",
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 8,
+   "companies": [
+    "HyperVerge",
+    "Amazon",
+    "Caterpillar",
+    "SIGMOID",
+    "Tata Consultancy Services",
+    "SLB"
+   ],
+   "names_in_postings": [
+    "Software Development Engineer (SDE) Intern and Data Engineer (DE) Intern",
+    "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+    "DE Intern + SDE Trainee",
+    "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer",
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II"
+   ],
+   "phrases": [
+    "data engineer",
+    "de intern",
+    "data engineering",
+    "associate data engineer"
+   ]
+  },
+  {
+   "id": "big_data_engineer",
+   "name": "Big Data Engineer",
+   "category": "data_engineering",
+   "summary": "Distributed processing at scale \u2014 Spark, streaming, partitions and the cost of a shuffle.",
+   "areas": [
+    {
+     "id": "data_engineering",
+     "name": "Data engineering",
+     "short": "Data eng.",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.13
+    },
+    {
+     "id": "system_design",
+     "name": "System design",
+     "short": "System design",
+     "weight": 0.12
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.1
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "data_processing": [
+     "spark",
+     "kafka"
+    ],
+    "database": [
+     "cassandra"
+    ],
+    "cloud": "gcp"
+   },
+   "slots": [
+    "data_processing",
+    "database",
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Caterpillar"
+   ],
+   "names_in_postings": [],
+   "phrases": [
+    "big data",
+    "big data engineer",
+    "hadoop"
+   ]
+  },
+  {
+   "id": "data_analyst",
+   "name": "Data Analyst",
+   "category": "data_analytics",
+   "summary": "SQL, spreadsheets, dashboards and statistics \u2014 and saying what the numbers mean.",
+   "areas": [
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.15
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.15
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "excel",
+     "power_bi_tableau"
+    ],
+    "language": "python"
+   },
+   "slots": [
+    "bi_tool",
+    "database",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 3,
+   "companies": [
+    "Fractal Analytics",
+    "Tata Consultancy Services",
+    "Bloom Energy"
+   ],
+   "names_in_postings": [
+    "Fractal Analytics : Internship opportunity for B.Tech 2027POB"
+   ],
+   "phrases": [
+    "data analyst",
+    "data analysis",
+    "analytics"
+   ]
+  },
+  {
+   "id": "business_intelligence_engineer",
+   "name": "Business Intelligence Engineer",
+   "category": "data_analytics",
+   "summary": "Model data for reporting and build the dashboards a business runs on.",
+   "areas": [
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.3
+    },
+    {
+     "id": "data_engineering",
+     "name": "Data engineering",
+     "short": "Data eng.",
+     "weight": 0.2
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.2
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "power_bi_tableau"
+    ],
+    "database": [
+     "postgresql"
+    ],
+    "language": "python"
+   },
+   "slots": [
+    "bi_tool",
+    "data_processing",
+    "database",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 4,
+   "companies": [
+    "Amazon",
+    "SLB",
+    "Bloom Energy"
+   ],
+   "names_in_postings": [
+    "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+    "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer",
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II"
+   ],
+   "phrases": [
+    "business intel",
+    "business intelligence",
+    "bi engineer"
+   ]
+  },
+  {
+   "id": "sap_bi_developer",
+   "name": "BI Developer (SAP HANA)",
+   "category": "data_analytics",
+   "summary": "Reporting on SAP \u2014 HANA models, warehousing, SQL and dashboards.",
+   "areas": [
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.25
+    },
+    {
+     "id": "data_engineering",
+     "name": "Data engineering",
+     "short": "Data eng.",
+     "weight": 0.25
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.2
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "business_analysis",
+     "name": "Business analysis",
+     "short": "Analysis",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "sap"
+    ],
+    "database": [
+     "oracle"
+    ]
+   },
+   "slots": [
+    "bi_tool",
+    "data_processing",
+    "database"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "SLB"
+   ],
+   "names_in_postings": [
+    "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer"
+   ],
+   "phrases": [
+    "bi-hana",
+    "sap bi",
+    "hana developer"
+   ]
+  },
+  {
+   "id": "cloud_engineer",
+   "name": "Cloud Engineer",
+   "category": "cloud_devops",
+   "summary": "Build and run infrastructure on a public cloud \u2014 networks, identity, compute and cost.",
+   "areas": [
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.17
+    },
+    {
+     "id": "platform_operations",
+     "name": "Running systems in production",
+     "short": "Operations",
+     "weight": 0.15
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.15
+    },
+    {
+     "id": "security",
+     "name": "Security engineering",
+     "short": "Security",
+     "weight": 0.1
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "cloud": "aws",
+    "language": "python"
+   },
+   "slots": [
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "cloud engineer",
+    "cloud computing",
+    "cloud services",
+    "cloud native"
+   ]
+  },
+  {
+   "id": "devops_engineer",
+   "name": "DevOps Engineer",
+   "category": "cloud_devops",
+   "summary": "Pipelines, containers and infrastructure as code \u2014 shipping safely, many times a day.",
+   "areas": [
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.35
+    },
+    {
+     "id": "platform_operations",
+     "name": "Running systems in production",
+     "short": "Operations",
+     "weight": 0.2
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.1
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.08
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.07
+    }
+   ],
+   "stack": {
+    "cloud": "aws",
+    "language": "python"
+   },
+   "slots": [
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "devops",
+    "devops engineer",
+    "ci/cd"
+   ]
+  },
+  {
+   "id": "site_reliability_engineer",
+   "name": "Site Reliability Engineer",
+   "category": "cloud_devops",
+   "summary": "Keep systems up \u2014 SLOs, observability, incidents and reliable design.",
+   "areas": [
+    {
+     "id": "platform_operations",
+     "name": "Running systems in production",
+     "short": "Operations",
+     "weight": 0.3
+    },
+    {
+     "id": "system_design",
+     "name": "System design",
+     "short": "System design",
+     "weight": 0.15
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.15
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.15
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.1
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.1
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "cloud": "gcp",
+    "language": "go"
+   },
+   "slots": [
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "site reliability",
+    "sre"
+   ]
+  },
+  {
+   "id": "security_analyst",
+   "name": "Security Analyst (SOC)",
+   "category": "cybersecurity",
+   "summary": "Detect, investigate and respond \u2014 logs, networks and a calm incident process.",
+   "areas": [
+    {
+     "id": "security_operations",
+     "name": "Security operations and offence",
+     "short": "SecOps",
+     "weight": 0.3
+    },
+    {
+     "id": "security",
+     "name": "Security engineering",
+     "short": "Security",
+     "weight": 0.25
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.15
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "python"
+   },
+   "slots": [
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "security analyst",
+    "soc analyst",
+    "cyber defense",
+    "cyber defence"
+   ]
+  },
+  {
+   "id": "cybersecurity_engineer",
+   "name": "Cybersecurity Engineer",
+   "category": "cybersecurity",
+   "summary": "Secure products and identity \u2014 threat modelling, secure development and cloud security.",
+   "areas": [
+    {
+     "id": "security",
+     "name": "Security engineering",
+     "short": "Security",
+     "weight": 0.35
+    },
+    {
+     "id": "security_operations",
+     "name": "Security operations and offence",
+     "short": "SecOps",
+     "weight": 0.2
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.17
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.1
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.08
+    },
+    {
+     "id": "generative_ai",
+     "name": "LLMs and generative AI",
+     "short": "GenAI",
+     "weight": 0.05
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "cloud": "azure"
+   },
+   "slots": [
+    "backend_stack",
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Honeywell"
+   ],
+   "names_in_postings": [
+    "Cybersecurity Engineering & AI Intern"
+   ],
+   "phrases": [
+    "cybersecurity engineering",
+    "cybersecurity",
+    "cyber security",
+    "product security",
+    "identity"
+   ]
+  },
+  {
+   "id": "offensive_security_engineer",
+   "name": "Offensive Security Engineer",
+   "category": "cybersecurity",
+   "summary": "Find what breaks first \u2014 web and network exploitation, CTF thinking and clear reports.",
+   "areas": [
+    {
+     "id": "offensive_security",
+     "name": "Offensive security",
+     "short": "Offence",
+     "weight": 0.35
+    },
+    {
+     "id": "security",
+     "name": "Security engineering",
+     "short": "Security",
+     "weight": 0.2
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.17
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.1
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.1
+    },
+    {
+     "id": "systems_programming",
+     "name": "Systems programming and performance",
+     "short": "Systems",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "c"
+   },
+   "slots": [
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Rubrik"
+   ],
+   "names_in_postings": [
+    "Offensive Security Intern hiring B,Tech 2027 pob"
+   ],
+   "phrases": [
+    "offensive security",
+    "penetration tester",
+    "pentester",
+    "bug bounty",
+    "ctfs"
+   ]
+  },
+  {
+   "id": "application_security_engineer",
+   "name": "Application Security Engineer",
+   "category": "cybersecurity",
+   "summary": "Secure code and APIs \u2014 the OWASP Top 10, reviews and security in the pipeline.",
+   "areas": [
+    {
+     "id": "security",
+     "name": "Security engineering",
+     "short": "Security",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "backend",
+     "name": "Backend engineering",
+     "short": "Backend",
+     "weight": 0.15
+    },
+    {
+     "id": "offensive_security",
+     "name": "Offensive security",
+     "short": "Offence",
+     "weight": 0.1
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.1
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "python",
+    "backend_stack": "python_django"
+   },
+   "slots": [
+    "backend_stack",
+    "cloud",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "application security",
+    "secure software development",
+    "secure coding"
+   ]
+  },
+  {
+   "id": "database_administrator",
+   "name": "Database Administrator",
+   "category": "database",
+   "summary": "Keep databases fast, safe and recoverable \u2014 indexes, replication, backups and tuning.",
+   "areas": [
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "system_design",
+     "name": "System design",
+     "short": "System design",
+     "weight": 0.12
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.1
+    },
+    {
+     "id": "support",
+     "name": "Support and troubleshooting",
+     "short": "Support",
+     "weight": 0.1
+    },
+    {
+     "id": "security",
+     "name": "Security engineering",
+     "short": "Security",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "database": [
+     "postgresql",
+     "oracle"
+    ]
+   },
+   "slots": [
+    "database"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "database administrator",
+    "dba",
+    "rdbms"
+   ]
+  },
+  {
+   "id": "database_developer",
+   "name": "Database Developer (SQL / PL-SQL)",
+   "category": "database",
+   "summary": "Write the SQL, procedures and models applications depend on.",
+   "areas": [
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.45
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.1
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    },
+    {
+     "id": "data_engineering",
+     "name": "Data engineering",
+     "short": "Data eng.",
+     "weight": 0.1
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "database": [
+     "oracle",
+     "postgresql"
+    ]
+   },
+   "slots": [
+    "database",
+    "bi_tool",
+    "data_processing"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "pl/sql",
+    "plsql",
+    "sql developer",
+    "database developer",
+    "teradata"
+   ]
+  },
+  {
+   "id": "embedded_software_engineer",
+   "name": "Embedded Software Engineer",
+   "category": "systems",
+   "summary": "Firmware in C on microcontrollers \u2014 interrupts, RTOS and the protocols between chips.",
+   "areas": [
+    {
+     "id": "embedded",
+     "name": "Embedded systems",
+     "short": "Embedded",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.18
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.12
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.12
+    },
+    {
+     "id": "systems_programming",
+     "name": "Systems programming and performance",
+     "short": "Systems",
+     "weight": 0.1
+    },
+    {
+     "id": "hardware",
+     "name": "Hardware and signals",
+     "short": "Hardware",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "c"
+   },
+   "slots": [
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 4,
+   "companies": [
+    "Evobi Automations Pvt. Ltd",
+    "Perfint Healthcare",
+    "Wabtec Corporation",
+    "Infineon"
+   ],
+   "names_in_postings": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "phrases": [
+    "embedded engineer",
+    "embedded software",
+    "embedded systems",
+    "embedded",
+    "firmware",
+    "iot"
+   ]
+  },
+  {
+   "id": "fpga_engineer",
+   "name": "FPGA / VLSI Engineer",
+   "category": "systems",
+   "summary": "Digital design in an HDL \u2014 synthesis, timing and verification.",
+   "areas": [
+    {
+     "id": "hardware",
+     "name": "Hardware and signals",
+     "short": "Hardware",
+     "weight": 0.45
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.25
+    },
+    {
+     "id": "embedded",
+     "name": "Embedded systems",
+     "short": "Embedded",
+     "weight": 0.2
+    },
+    {
+     "id": "systems_programming",
+     "name": "Systems programming and performance",
+     "short": "Systems",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "c"
+   },
+   "slots": [
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 3,
+   "companies": [
+    "New Space Research Technologies",
+    "Intel Corporation",
+    "Infineon"
+   ],
+   "names_in_postings": [
+    "CVML Intern | FPGA Intern",
+    "Hardware Intern & Software Intern"
+   ],
+   "phrases": [
+    "fpga",
+    "vlsi",
+    "hardware intern",
+    "hardware engineer"
+   ]
+  },
+  {
+   "id": "dsp_engineer",
+   "name": "DSP Engineer",
+   "category": "systems",
+   "summary": "Signals, filters and transforms \u2014 implemented efficiently.",
+   "areas": [
+    {
+     "id": "hardware",
+     "name": "Hardware and signals",
+     "short": "Hardware",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.25
+    },
+    {
+     "id": "embedded",
+     "name": "Embedded systems",
+     "short": "Embedded",
+     "weight": 0.2
+    },
+    {
+     "id": "ml",
+     "name": "Machine learning",
+     "short": "ML",
+     "weight": 0.1
+    },
+    {
+     "id": "systems_programming",
+     "name": "Systems programming and performance",
+     "short": "Systems",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "c"
+   },
+   "slots": [
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Constelli Signals Private Limited"
+   ],
+   "names_in_postings": [
+    "DSP Intern | CS Test Intern | Software Engineering Intern"
+   ],
+   "phrases": [
+    "dsp intern",
+    "signal processing",
+    "dsp"
+   ]
+  },
+  {
+   "id": "robotics_engineer",
+   "name": "Robotics Engineer",
+   "category": "systems",
+   "summary": "Kinematics, control and perception \u2014 making a robot move where it should.",
+   "areas": [
+    {
+     "id": "robotics",
+     "name": "Robotics and control",
+     "short": "Robotics",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "computer_vision",
+     "name": "Computer vision",
+     "short": "Vision",
+     "weight": 0.15
+    },
+    {
+     "id": "embedded",
+     "name": "Embedded systems",
+     "short": "Embedded",
+     "weight": 0.15
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.1
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "cpp",
+    "ml_framework": "pytorch"
+   },
+   "slots": [
+    "language",
+    "ml_framework"
+   ],
+   "outside_scope": null,
+   "postings": 5,
+   "companies": [
+    "Evobi Automations Pvt. Ltd",
+    "Skylark Drones",
+    "CynLr",
+    "Perfint Healthcare",
+    "New Space Research Technologies"
+   ],
+   "names_in_postings": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+    "Computer Vision & Machine Learning Intern | Robotics Intern"
+   ],
+   "phrases": [
+    "robotics intern",
+    "robotics systems",
+    "robotics",
+    "autonomous drones"
+   ]
+  },
+  {
+   "id": "systems_software_engineer",
+   "name": "Systems Software Engineer",
+   "category": "systems",
+   "summary": "Fast, correct low-level code \u2014 C++, memory, caches and the processor underneath.",
+   "areas": [
+    {
+     "id": "systems_programming",
+     "name": "Systems programming and performance",
+     "short": "Systems",
+     "weight": 0.3
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.2
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.2
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "cpp"
+   },
+   "slots": [
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Multicoreware"
+   ],
+   "names_in_postings": [
+    "Research Engineer/ Software Engineer"
+   ],
+   "phrases": [
+    "research engineer/ software engineer",
+    "processor architecture",
+    "systems engineer",
+    "c/c++ programming"
+   ]
+  },
+  {
+   "id": "network_engineer",
+   "name": "Network Engineer",
+   "category": "systems",
+   "summary": "Routing, switching and network troubleshooting \u2014 and the security around them.",
+   "areas": [
+    {
+     "id": "network_engineering",
+     "name": "Network engineering",
+     "short": "Networking",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.22
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.2
+    },
+    {
+     "id": "security",
+     "name": "Security engineering",
+     "short": "Security",
+     "weight": 0.1
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "python"
+   },
+   "slots": [
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "ARISTA Networks"
+   ],
+   "names_in_postings": [
+    "Network"
+   ],
+   "phrases": [
+    "network engineer",
+    "network",
+    "networking"
+   ]
+  },
+  {
+   "id": "qa_engineer",
+   "name": "Quality Assurance Engineer",
+   "category": "qa",
+   "summary": "Find the bugs before users do \u2014 test design, automation and clear bug reports.",
+   "areas": [
+    {
+     "id": "testing",
+     "name": "Testing and quality",
+     "short": "Testing",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.22
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.12
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.1
+    },
+    {
+     "id": "engineering_practice",
+     "name": "Engineering practice",
+     "short": "Practice",
+     "weight": 0.1
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.06
+    }
+   ],
+   "stack": {
+    "language": "python"
+   },
+   "slots": [
+    "database",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 4,
+   "companies": [
+    "Constelli Signals Private Limited",
+    "Amazon",
+    "Aquera"
+   ],
+   "names_in_postings": [
+    "DSP Intern | CS Test Intern | Software Engineering Intern",
+    "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+    "Backend Developer \u00a0 Frontend Developer QA Customer Support"
+   ],
+   "phrases": [
+    "quality assurance",
+    "qa",
+    "test intern",
+    "testing",
+    "quality assurance eng"
+   ]
+  },
+  {
+   "id": "sdet",
+   "name": "SDET / Test Automation Engineer",
+   "category": "qa",
+   "summary": "Engineer the test suite \u2014 frameworks, API and UI automation, and tests in CI.",
+   "areas": [
+    {
+     "id": "testing",
+     "name": "Testing and quality",
+     "short": "Testing",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.15
+    },
+    {
+     "id": "language",
+     "name": "Your programming language",
+     "short": "Language",
+     "weight": 0.12
+    },
+    {
+     "id": "devops",
+     "name": "DevOps and cloud",
+     "short": "DevOps",
+     "weight": 0.1
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.08
+    }
+   ],
+   "stack": {
+    "language": "java"
+   },
+   "slots": [
+    "language",
+    "cloud"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Lam Research"
+   ],
+   "names_in_postings": [],
+   "phrases": [
+    "sdet",
+    "test automation",
+    "automation engineer",
+    "test automation framework"
+   ]
+  },
+  {
+   "id": "associate_product_manager",
+   "name": "Associate Product Manager",
+   "category": "product",
+   "summary": "Decide what to build and why \u2014 product sense, metrics, prioritisation and users.",
+   "areas": [
+    {
+     "id": "product",
+     "name": "Product thinking",
+     "short": "Product",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.15
+    },
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.1
+    },
+    {
+     "id": "ux_design",
+     "name": "UX and interface design",
+     "short": "UX",
+     "weight": 0.08
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.07
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "excel"
+    ]
+   },
+   "slots": [
+    "bi_tool"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "product manager",
+    "associate product",
+    "apm"
+   ]
+  },
+  {
+   "id": "product_analyst",
+   "name": "Product Analyst",
+   "category": "product",
+   "summary": "Measure the product \u2014 funnels, experiments and the story the data tells.",
+   "areas": [
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.35
+    },
+    {
+     "id": "product",
+     "name": "Product thinking",
+     "short": "Product",
+     "weight": 0.25
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.1
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "power_bi_tableau",
+     "excel"
+    ]
+   },
+   "slots": [
+    "bi_tool",
+    "database"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "product analyst"
+   ]
+  },
+  {
+   "id": "project_coordinator",
+   "name": "Project Coordinator",
+   "category": "product",
+   "summary": "Keep a project on track \u2014 plans, risks, stakeholders and honest status.",
+   "areas": [
+    {
+     "id": "business_analysis",
+     "name": "Business analysis",
+     "short": "Analysis",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.3
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.15
+    },
+    {
+     "id": "product",
+     "name": "Product thinking",
+     "short": "Product",
+     "weight": 0.1
+    },
+    {
+     "id": "writing",
+     "name": "Writing and content",
+     "short": "Writing",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "excel"
+    ]
+   },
+   "slots": [
+    "bi_tool"
+   ],
+   "outside_scope": null,
+   "postings": 2,
+   "companies": [
+    "Station-S",
+    "Fidelity"
+   ],
+   "names_in_postings": [],
+   "phrases": [
+    "project management",
+    "project coordinator",
+    "project manager"
+   ]
+  },
+  {
+   "id": "business_analyst",
+   "name": "Business Analyst",
+   "category": "business",
+   "summary": "Turn a business need into requirements engineers can build \u2014 and check it got built.",
+   "areas": [
+    {
+     "id": "business_analysis",
+     "name": "Business analysis",
+     "short": "Analysis",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.2
+    },
+    {
+     "id": "analytics",
+     "name": "Analytics and statistics",
+     "short": "Analytics",
+     "weight": 0.15
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.1
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.1
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "excel",
+     "power_bi_tableau"
+    ]
+   },
+   "slots": [
+    "bi_tool",
+    "database"
+   ],
+   "outside_scope": null,
+   "postings": 0,
+   "companies": [],
+   "names_in_postings": [],
+   "phrases": [
+    "business analyst",
+    "functional consultant",
+    "process analyst"
+   ]
+  },
+  {
+   "id": "technology_consultant",
+   "name": "Technology Consultant / Analyst",
+   "category": "business",
+   "summary": "Solve client problems with technology \u2014 cases, communication and broad technical grounding.",
+   "areas": [
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.3
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.3
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.15
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.1
+    },
+    {
+     "id": "business_analysis",
+     "name": "Business analysis",
+     "short": "Analysis",
+     "weight": 0.1
+    },
+    {
+     "id": "generative_ai",
+     "name": "LLMs and generative AI",
+     "short": "GenAI",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "excel"
+    ]
+   },
+   "slots": [
+    "database",
+    "bi_tool"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "EY"
+   ],
+   "names_in_postings": [
+    "Consulting \u2013 Technology Analyst"
+   ],
+   "phrases": [
+    "technology analyst",
+    "consulting",
+    "consultant",
+    "analyst"
+   ]
+  },
+  {
+   "id": "presales_solutions_engineer",
+   "name": "Application Specialist / Pre-sales",
+   "category": "business",
+   "summary": "Show what a product does for a customer \u2014 demos, objections and technical answers.",
+   "areas": [
+    {
+     "id": "sales",
+     "name": "Selling and client work",
+     "short": "Sales",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.3
+    },
+    {
+     "id": "product",
+     "name": "Product thinking",
+     "short": "Product",
+     "weight": 0.15
+    },
+    {
+     "id": "support",
+     "name": "Support and troubleshooting",
+     "short": "Support",
+     "weight": 0.1
+    },
+    {
+     "id": "writing",
+     "name": "Writing and content",
+     "short": "Writing",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "excel"
+    ]
+   },
+   "slots": [
+    "bi_tool"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Perfint Healthcare"
+   ],
+   "names_in_postings": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "phrases": [
+    "application specialist",
+    "pre sales",
+    "presales",
+    "solutions engineer"
+   ]
+  },
+  {
+   "id": "sales_business_development",
+   "name": "Sales / Business Development",
+   "category": "business",
+   "summary": "Find customers, understand their need, and close \u2014 with numbers to back you.",
+   "areas": [
+    {
+     "id": "sales",
+     "name": "Selling and client work",
+     "short": "Sales",
+     "weight": 0.4
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.35
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.15
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "excel"
+    ]
+   },
+   "slots": [
+    "bi_tool"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Perfint Healthcare"
+   ],
+   "names_in_postings": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "phrases": [
+    "sales",
+    "business development",
+    "sales representative"
+   ]
+  },
+  {
+   "id": "hr_talent_acquisition",
+   "name": "HR / Talent Acquisition",
+   "category": "business",
+   "summary": "Find, assess and look after people \u2014 interviewing, judgement and communication.",
+   "areas": [
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.45
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.2
+    },
+    {
+     "id": "writing",
+     "name": "Writing and content",
+     "short": "Writing",
+     "weight": 0.15
+    },
+    {
+     "id": "business_analysis",
+     "name": "Business analysis",
+     "short": "Analysis",
+     "weight": 0.1
+    },
+    {
+     "id": "sales",
+     "name": "Selling and client work",
+     "short": "Sales",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "bi_tool": [
+     "excel"
+    ]
+   },
+   "slots": [
+    "bi_tool"
+   ],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Perfint Healthcare"
+   ],
+   "names_in_postings": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "phrases": [
+    "human resources",
+    "talent acquisition",
+    "recruiter",
+    "hr executive",
+    "csr facilitator"
+   ]
+  },
+  {
+   "id": "support_engineer",
+   "name": "Support Engineer",
+   "category": "support",
+   "summary": "Diagnose and fix production issues, and keep the customer informed while you do.",
+   "areas": [
+    {
+     "id": "support",
+     "name": "Support and troubleshooting",
+     "short": "Support",
+     "weight": 0.35
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.3
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.13
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.12
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.1
+    }
+   ],
+   "stack": {
+    "language": "python"
+   },
+   "slots": [
+    "database",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 3,
+   "companies": [
+    "Amazon",
+    "Aquera"
+   ],
+   "names_in_postings": [
+    "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+    "Backend Developer \u00a0 Frontend Developer QA Customer Support"
+   ],
+   "phrases": [
+    "support engineer",
+    "customer support",
+    "technical support",
+    "application support",
+    "production support"
+   ]
+  },
+  {
+   "id": "content_copywriter",
+   "name": "Junior Copywriter",
+   "category": "other",
+   "summary": "Write for a brand \u2014 campaigns, social, SEO and email \u2014 on deadline.",
+   "areas": [
+    {
+     "id": "writing",
+     "name": "Writing and content",
+     "short": "Writing",
+     "weight": 0.5
+    },
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.4
+    },
+    {
+     "id": "product",
+     "name": "Product thinking",
+     "short": "Product",
+     "weight": 0.1
+    }
+   ],
+   "stack": {},
+   "slots": [],
+   "outside_scope": null,
+   "postings": 1,
+   "companies": [
+    "Laukika Consultancy Solutions Private Limited"
+   ],
+   "names_in_postings": [
+    "Junior Copywriter / Copy Intern"
+   ],
+   "phrases": [
+    "copywriter",
+    "copy intern",
+    "content writing"
+   ]
+  },
+  {
+   "id": "mechanical_design_engineer",
+   "name": "Mechanical / Product Design Engineer",
+   "category": "other",
+   "summary": "Mechanical design roles in the postings. Their core topics are not in the question bank yet; aptitude, reasoning and behavioural rounds are.",
+   "areas": [
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.5
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.4
+    },
+    {
+     "id": "consulting",
+     "name": "Case solving and consulting",
+     "short": "Cases",
+     "weight": 0.1
+    }
+   ],
+   "stack": {},
+   "slots": [],
+   "outside_scope": "The core mechanical topics (design, CAD, FEA, materials) are not in the platform's concept graph yet, so this goal prepares the aptitude, reasoning and HR rounds only.",
+   "postings": 2,
+   "companies": [
+    "Caterpillar",
+    "Perfint Healthcare"
+   ],
+   "names_in_postings": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "phrases": [
+    "mechanical engineer",
+    "mechanical engineering",
+    "product design"
+   ]
+  },
+  {
+   "id": "graduate_engineer_trainee",
+   "name": "Graduate Engineer Trainee",
+   "category": "other",
+   "summary": "General trainee and apprentice programmes \u2014 aptitude, fundamentals and a good HR round.",
+   "areas": [
+    {
+     "id": "behavioural",
+     "name": "Behavioural and HR",
+     "short": "Behavioural",
+     "weight": 0.3
+    },
+    {
+     "id": "aptitude",
+     "name": "Aptitude and reasoning",
+     "short": "Aptitude",
+     "weight": 0.2
+    },
+    {
+     "id": "dsa",
+     "name": "Data structures and algorithms",
+     "short": "DSA",
+     "weight": 0.2
+    },
+    {
+     "id": "oop",
+     "name": "Object-oriented design",
+     "short": "OOP",
+     "weight": 0.1
+    },
+    {
+     "id": "databases",
+     "name": "Databases and SQL",
+     "short": "Databases",
+     "weight": 0.1
+    },
+    {
+     "id": "operating_systems",
+     "name": "Operating systems",
+     "short": "OS",
+     "weight": 0.05
+    },
+    {
+     "id": "networking",
+     "name": "Computer networks",
+     "short": "Networks",
+     "weight": 0.05
+    }
+   ],
+   "stack": {
+    "language": "java"
+   },
+   "slots": [
+    "database",
+    "language"
+   ],
+   "outside_scope": null,
+   "postings": 13,
+   "companies": [
+    "Bosch Global Software Technologies",
+    "Amazon",
+    "SAP Labs",
+    "Psiog Digital",
+    "BNP Paribas",
+    "SIGMOID"
+   ],
+   "names_in_postings": [
+    "Bosch Global Software Technologies (BGSW) Program 2027 Batch | AI Hackathon | AI Club Launch",
+    "Hackathon",
+    "Graduate Intern (IMPACT Cohort)",
+    "DE Intern + SDE Trainee",
+    "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)",
+    "Trainee Decision Scientist-1"
+   ],
+   "phrases": [
+    "graduate intern",
+    "apprentice",
+    "trainee",
+    "summer internship",
+    "engineering roles",
+    "it roles",
+    "hackathon"
+   ]
+  }
+ ],
+ "haveloc": {
+  "postings": 80,
+  "synced_at": "2026-11-12T16:58:50+00:00",
+  "unmatched": 9
+ },
+ "levels": {
+  "get_started": {
+   "label": "Get started",
+   "p": 0.5,
+   "blurb": "Past the basics on every topic the role needs."
+  },
+  "interview_ready": {
+   "label": "Interview-ready",
+   "p": 0.62,
+   "blurb": "Solid on the core: you could sit the interview this week."
+  },
+  "stand_out": {
+   "label": "Stand out",
+   "p": 0.74,
+   "blurb": "Strong on the core and solid on the rest."
+  }
+ },
+ "slots": {
+  "language": {
+   "name": "Main programming language",
+   "choose": "one",
+   "max": 1,
+   "options": [
+    {
+     "id": "python",
+     "name": "Python",
+     "why": "Readable, fast to write, and the language of data and ML work.",
+     "watch": "Interviewers probe mutability, generators and the GIL.",
+     "postings": 28
+    },
+    {
+     "id": "java",
+     "name": "Java",
+     "why": "The most common language in service-company and bank drives.",
+     "watch": "Expect collections, equals/hashCode, JVM memory and threads.",
+     "postings": 14
+    },
+    {
+     "id": "cpp",
+     "name": "C++",
+     "why": "The default for competitive programming and systems roles.",
+     "watch": "Memory ownership, the STL and undefined behaviour come up.",
+     "postings": 0
+    },
+    {
+     "id": "javascript",
+     "name": "JavaScript / TypeScript",
+     "why": "One language from the browser to the server.",
+     "watch": "Closures, this, the event loop and async are the usual traps.",
+     "postings": 10
+    },
+    {
+     "id": "go",
+     "name": "Go",
+     "why": "Small, fast services with simple concurrency.",
+     "watch": "Goroutines, channels and error handling are what is asked.",
+     "postings": 4
+    },
+    {
+     "id": "csharp",
+     "name": "C# / .NET",
+     "why": "Enterprise and Microsoft-stack teams.",
+     "watch": "The CLR, LINQ and async tasks.",
+     "postings": 2
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "why": "Embedded, firmware and systems work.",
+     "watch": "Pointers, memory and undefined behaviour, in depth.",
+     "postings": 15
+    }
+   ]
+  },
+  "frontend_framework": {
+   "name": "Frontend framework",
+   "choose": "one",
+   "max": 1,
+   "options": [
+    {
+     "id": "react",
+     "name": "React",
+     "why": "The most asked-for frontend library; a large ecosystem.",
+     "watch": "Hooks, re-renders and state placement are the core of the interview.",
+     "postings": 3
+    },
+    {
+     "id": "angular",
+     "name": "Angular",
+     "why": "A full framework, common in enterprise and banking teams.",
+     "watch": "Dependency injection, RxJS and change detection are asked.",
+     "postings": 3
+    },
+    {
+     "id": "vue",
+     "name": "Vue",
+     "why": "Gentle to learn, with a clear reactivity model.",
+     "watch": "Fewer campus postings name it than React or Angular.",
+     "postings": 0
+    },
+    {
+     "id": "nextjs",
+     "name": "React with Next.js",
+     "why": "React plus server rendering and routing, for product teams.",
+     "watch": "You are expected to know React itself first.",
+     "postings": 1
+    }
+   ]
+  },
+  "backend_stack": {
+   "name": "Backend stack",
+   "choose": "one",
+   "max": 1,
+   "options": [
+    {
+     "id": "java_spring",
+     "name": "Java + Spring Boot",
+     "why": "The enterprise default; heavily asked in campus drives.",
+     "watch": "Beans, JPA, transactions and Spring Security are probed.",
+     "postings": 0
+    },
+    {
+     "id": "python_django",
+     "name": "Python + Django",
+     "why": "Batteries included: ORM, admin and auth out of the box.",
+     "watch": "The ORM's queries (N+1) and the request cycle are asked.",
+     "postings": 1
+    },
+    {
+     "id": "python_fastapi",
+     "name": "Python + FastAPI",
+     "why": "Modern, typed, async APIs; common in AI product teams.",
+     "watch": "Async, dependency injection and Pydantic validation.",
+     "postings": 1
+    },
+    {
+     "id": "node_express",
+     "name": "Node.js + Express",
+     "why": "One language across the stack (MERN); quick to build with.",
+     "watch": "The event loop, middleware and async error handling.",
+     "postings": 3
+    },
+    {
+     "id": "node_nestjs",
+     "name": "Node.js + NestJS",
+     "why": "Structured, typed Node services in an Angular-like style.",
+     "watch": "Needs Node and TypeScript first.",
+     "postings": 0
+    },
+    {
+     "id": "go",
+     "name": "Go",
+     "why": "Fast, simple services; used by infrastructure-heavy teams.",
+     "watch": "Fewer frameworks: you build more yourself.",
+     "postings": 4
+    },
+    {
+     "id": "dotnet",
+     "name": "C# + ASP.NET Core",
+     "why": "Microsoft-stack enterprises and consultancies.",
+     "watch": "Fewer campus postings than Java.",
+     "postings": 2
+    }
+   ]
+  },
+  "database": {
+   "name": "Databases",
+   "choose": "many",
+   "max": 3,
+   "options": [
+    {
+     "id": "postgresql",
+     "name": "PostgreSQL",
+     "why": "The relational database most product teams reach for.",
+     "watch": "MVCC, index types and reading EXPLAIN.",
+     "postings": 0
+    },
+    {
+     "id": "mysql",
+     "name": "MySQL",
+     "why": "Widely deployed relational database.",
+     "watch": "InnoDB, clustered indexes and replication.",
+     "postings": 0
+    },
+    {
+     "id": "mongodb",
+     "name": "MongoDB",
+     "why": "Document store; the M in MERN.",
+     "watch": "Modelling by access pattern, not by entity.",
+     "postings": 1
+    },
+    {
+     "id": "redis",
+     "name": "Redis",
+     "why": "Caching, rate limits, sessions and queues.",
+     "watch": "Expiry, eviction and what happens on restart.",
+     "postings": 1
+    },
+    {
+     "id": "oracle",
+     "name": "Oracle / PL-SQL",
+     "why": "Banks and enterprise IT.",
+     "watch": "Stored procedures, cursors and triggers.",
+     "postings": 1
+    },
+    {
+     "id": "cassandra",
+     "name": "Cassandra / DynamoDB",
+     "why": "Write-heavy data at very large scale.",
+     "watch": "Model by query; joins do not exist.",
+     "postings": 1
+    }
+   ]
+  },
+  "cloud": {
+   "name": "Cloud platform",
+   "choose": "one",
+   "max": 1,
+   "options": [
+    {
+     "id": "aws",
+     "name": "AWS",
+     "why": "The most asked-for cloud in postings.",
+     "watch": "IAM and VPC networking trip people up.",
+     "postings": 7
+    },
+    {
+     "id": "azure",
+     "name": "Azure",
+     "why": "Enterprises on the Microsoft stack.",
+     "watch": "Identity (Entra ID) and resource groups.",
+     "postings": 8
+    },
+    {
+     "id": "gcp",
+     "name": "Google Cloud",
+     "why": "Data and ML-heavy teams (BigQuery, Vertex AI).",
+     "watch": "Projects and IAM work differently from AWS.",
+     "postings": 6
+    }
+   ]
+  },
+  "mobile_platform": {
+   "name": "Mobile platform",
+   "choose": "one",
+   "max": 1,
+   "options": [
+    {
+     "id": "android",
+     "name": "Android (Kotlin)",
+     "why": "The larger share of phones in India.",
+     "watch": "Lifecycle, background work and Compose.",
+     "postings": 0
+    },
+    {
+     "id": "ios",
+     "name": "iOS (Swift)",
+     "why": "Product companies with premium users.",
+     "watch": "Needs a Mac to build; ARC and optionals are asked.",
+     "postings": 0
+    },
+    {
+     "id": "cross_platform",
+     "name": "Flutter / React Native",
+     "why": "One codebase for both platforms.",
+     "watch": "Native modules and performance on low-end phones.",
+     "postings": 1
+    }
+   ]
+  },
+  "ml_framework": {
+   "name": "Deep learning framework",
+   "choose": "one",
+   "max": 1,
+   "options": [
+    {
+     "id": "pytorch",
+     "name": "PyTorch",
+     "why": "The default in research and most new production work.",
+     "watch": "Autograd and writing your own training loop.",
+     "postings": 5
+    },
+    {
+     "id": "tensorflow",
+     "name": "TensorFlow / Keras",
+     "why": "Keras makes models quick; TF Lite for mobile and edge.",
+     "watch": "Graph versus eager mode, and tf.data pipelines.",
+     "postings": 6
+    }
+   ]
+  },
+  "data_processing": {
+   "name": "Data processing tools",
+   "choose": "many",
+   "max": 3,
+   "options": [
+    {
+     "id": "spark",
+     "name": "Apache Spark",
+     "why": "Large-scale batch processing; the most asked data tool.",
+     "watch": "Partitions, shuffles and skew.",
+     "postings": 2
+    },
+    {
+     "id": "airflow",
+     "name": "Airflow",
+     "why": "Scheduling and orchestrating pipelines.",
+     "watch": "Idempotent tasks and backfills.",
+     "postings": 0
+    },
+    {
+     "id": "kafka",
+     "name": "Kafka",
+     "why": "Streaming and event pipelines.",
+     "watch": "Partitions, consumer groups and delivery guarantees.",
+     "postings": 0
+    }
+   ]
+  },
+  "bi_tool": {
+   "name": "Analysis tools",
+   "choose": "many",
+   "max": 2,
+   "options": [
+    {
+     "id": "power_bi_tableau",
+     "name": "Power BI / Tableau",
+     "why": "Dashboards most analyst roles are hired to build.",
+     "watch": "Data models and DAX, not only charts.",
+     "postings": 5
+    },
+    {
+     "id": "excel",
+     "name": "Excel",
+     "why": "Still the first analysis tool in most teams.",
+     "watch": "Lookups, pivots and building a model others can read.",
+     "postings": 2
+    },
+    {
+     "id": "sap",
+     "name": "SAP HANA / BW",
+     "why": "Enterprise reporting on SAP data.",
+     "watch": "Asked by the companies that run SAP.",
+     "postings": 3
+    }
+   ]
+  }
+ }
+}

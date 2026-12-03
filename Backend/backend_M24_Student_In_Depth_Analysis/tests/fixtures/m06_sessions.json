@@ -1,0 +1,98 @@
+[
+ {
+  "id": "692e3dac-eff3-4ac1-a5cd-7980f2cd60a1",
+  "kind": "mock",
+  "mode": "practice",
+  "status": "ended",
+  "requested_minutes": 10,
+  "created_at": "2026-11-18T15:37:20.742602",
+  "started_at": "2026-11-18T15:37:20.901392",
+  "ended_at": "2026-11-18T15:37:32.045874",
+  "end_reason": "ended_by_student",
+  "goal_config_id": null
+ },
+ {
+  "id": "a1a6e86d-1add-4d55-a30c-17c744de2c0a",
+  "kind": "mock",
+  "mode": "mock",
+  "status": "ended",
+  "requested_minutes": 30,
+  "created_at": "2026-11-17T17:52:55.587355",
+  "started_at": "2026-11-17T17:53:05.426657",
+  "ended_at": "2026-11-17T17:55:14.025366",
+  "end_reason": "ended_by_student",
+  "goal_config_id": null
+ },
+ {
+  "id": "98c10a43-b962-4b8a-bdc6-bded6319877b",
+  "kind": "mock",
+  "mode": "mock",
+  "status": "ended",
+  "requested_minutes": 15,
+  "created_at": "2026-11-15T13:21:08.547453",
+  "started_at": "2026-11-15T13:21:13.059261",
+  "ended_at": "2026-11-15T13:26:49.224526",
+  "end_reason": "ended_by_student",
+  "goal_config_id": null
+ },
+ {
+  "id": "fd01bdee-00f9-4885-a4fd-b5e115041b1d",
+  "kind": "mock",
+  "mode": "mock",
+  "status": "ended",
+  "requested_minutes": 15,
+  "created_at": "2026-11-15T13:01:40.362447",
+  "started_at": "2026-11-15T13:01:44.897304",
+  "ended_at": "2026-11-15T13:09:49.593140",
+  "end_reason": "ended_by_student",
+  "goal_config_id": null
+ },
+ {
+  "id": "1be4c084-ec05-439d-aeb5-3457b558e9f0",
+  "kind": "mock",
+  "mode": "mock",
+  "status": "ended",
+  "requested_minutes": 15,
+  "created_at": "2026-11-15T12:54:47.659642",
+  "started_at": "2026-11-15T12:54:52.270102",
+  "ended_at": "2026-11-15T13:01:08.452344",
+  "end_reason": "ended_by_student",
+  "goal_config_id": null
+ },
+ {
+  "id": "a2fc69e3-ded6-46a7-8ebb-609079be9291",
+  "kind": "mock",
+  "mode": "mock",
+  "status": "ended",
+  "requested_minutes": 15,
+  "created_at": "2026-11-15T08:54:32.048507",
+  "started_at": "2026-11-15T08:54:36.902640",
+  "ended_at": "2026-11-15T08:59:02.540364",
+  "end_reason": "ended_by_student",
+  "goal_config_id": null
+ },
+ {
+  "id": "2ae9cb0b-ff56-4b93-bc6b-a66dffca6d1b",
+  "kind": "mock",
+  "mode": "mock",
+  "status": "ended",
+  "requested_minutes": 15,
+  "created_at": "2026-11-15T08:40:25.666276",
+  "started_at": "2026-11-15T08:40:30.035162",
+  "ended_at": "2026-11-15T08:46:46.569510",
+  "end_reason": "ended_by_student",
+  "goal_config_id": null
+ },
+ {
+  "id": "a5544eab-2239-44bb-bdbd-6525d24ecb5f",
+  "kind": "mock",
+  "mode": "mock",
+  "status": "aborted",
+  "requested_minutes": 15,
+  "created_at": "2026-11-15T08:29:17.644736",
+  "started_at": null,
+  "ended_at": "2026-11-15T08:40:25.652454",
+  "end_reason": "superseded",
+  "goal_config_id": null
+ }
+]

@@ -1,0 +1,399 @@
+{
+ "session_id": "98c10a43-b962-4b8a-bdc6-bded6319877b",
+ "kind": "mock",
+ "mode": "mock",
+ "status": "ended",
+ "end_reason": "ended_by_student",
+ "started_at": "2026-11-15T13:21:13.059261Z",
+ "ended_at": "2026-11-15T13:26:49.224526Z",
+ "minutes_used": 5.6,
+ "minutes_planned": 15,
+ "framing": "Here's how each question went.",
+ "questions": [
+  {
+   "question": "How do you make a RAG system answer only from the retrieved documents and show where each claim came from?",
+   "source": "m05_draft",
+   "scored": false,
+   "not_scored_reason": "A newly written practice question nobody has reviewed yet, so it is not scored \u2014 the notes show what a strong answer covers.",
+   "scoring_status": "not_scored",
+   "exchanges": [
+    {
+     "role": "interviewer",
+     "text": "Hello, I'm Rohit. I'm joined by Priya. Hello. I'll be sitting in, and may ask a follow-up or two. First question. How do you make a RAG system answer only from the retrieved documents and show where each claim came from?",
+     "move": null,
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "Use a prompt that forces the model to output a claim followed by a citation tag, then parse the output to map each claim to its source. That way the answer stays within the retrieved docs and you can trace every claim.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "187846d3-50b0-5e3c-be78-900bc8895b4b",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "How would you handle a user query when none of the retrieved passages contain the needed information?",
+     "move": "probe_missing",
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "If nothing shows up, I'd admit I'm out of luck and ask the user for more context or rephrase. Then I'd try a broader search or suggest checking a different source.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "0dfb1875-1b86-5730-acc5-516b91c2d3da",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "Let me ask that again. How would you handle a user query when none of the retrieved passages contain the needed information?",
+     "move": "reoffer",
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "I'd let the user know the info isn't in the passages and offer to search elsewhere or ask for more details. Then I'd try a broader query or suggest a reliable source.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "2d450fef-7f10-5ec3-9556-35f9de67f122",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "One question from me on that. Why does explicitly notifying the user about missing information and then expanding the search or requesting clarification help maintain the system\u2019s correctness and trustworthiness?",
+     "move": "rung",
+     "depth": 1,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "When you tell the user something's missing, they can fix it right away, so the answer stays accurate. It also shows the system is honest, which builds trust.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "69ad9fb6-76b4-56ef-bd3a-8dcb8ea9b8fb",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "Thanks, Priya. If the retrieved passages contain conflicting statements about the same fact, how would you decide which claim to present and how to cite it to preserve correctness?",
+     "move": "rung",
+     "depth": 2,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "I'd cross-check the sources, favoring the most recent or authoritative one, and note the discrepancy in the citation. Then I'd present the claim with a footnote explaining the conflict.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "d50b6093-71f9-5595-ae24-1181f7703b1e",
+     "retry": false,
+     "unsure": []
+    }
+   ],
+   "depth_reached": 2,
+   "break_depth": null,
+   "ceiling": null,
+   "hints_used": 0,
+   "strong_answer_covers": [
+    "Instructs the model to use only provided passages and admit not knowing",
+    "Requires citations by passage id",
+    "Verifies citations deterministically before showing them"
+   ],
+   "asked_by": "Rohit, Senior Software Engineer",
+   "steelman_claim": null,
+   "steelman_reply": null,
+   "steelman_feedback": [],
+   "retried": false,
+   "moved_on": false,
+   "skipped": null,
+   "feedback": [],
+   "concept_id": "concept:retrieval_augmented_generation",
+   "topic": "",
+   "turn_id": "187846d3-50b0-5e3c-be78-900bc8895b4b",
+   "went_well": [],
+   "went_wrong": [],
+   "unsupported": [],
+   "contradictions": [],
+   "corrected": null,
+   "outcome": "held",
+   "outcome_words": "Answered well",
+   "misconception": null,
+   "how_it_went": [
+    "right as far as it went: ask about what it did not reach",
+    "held: one level deeper, mechanism",
+    "held: one level deeper, edge case",
+    "held, and nothing deeper worth asking on this question"
+   ],
+   "one_strong_answer": "Instruct the model to answer only from the provided passages and to say it does not know otherwise, and give each passage an id so it can cite them. Then verify: check that each cited passage exists and that quoted text appears in it, and refuse or flag answers with no support. Show the citations in the UI so users can check the source.",
+   "strong_answer_reviewed": false,
+   "study": [],
+   "last_time": "Last time on this topic (15 Nov, another question): answered well.",
+   "question_key": "q:b8f65350-83d4-5fd3-bf6d-8019b6977071",
+   "starred": false,
+   "flagged": false,
+   "claim_check": null,
+   "status": "partial",
+   "status_label": "Mostly correct",
+   "status_detail": "Right as far as it went, but it left out part of a strong answer.",
+   "status_qualifier": null,
+   "key_points": [
+    {
+     "statement": "Instructs the model to use only provided passages and admit not knowing",
+     "covered": true
+    },
+    {
+     "statement": "Requires citations by passage id",
+     "covered": true
+    },
+    {
+     "statement": "Verifies citations deterministically before showing them",
+     "covered": true
+    }
+   ],
+   "writeup": {
+    "headline": "You correctly grounded answers in retrieved passages with claim-level citations, but did not explain how citations are verified before being shown.",
+    "strengths": [
+     {
+      "point": "You tied every claim to a source rather than producing an uncited answer.",
+      "evidence": "output a claim followed by a citation tag, then parse the output to map each claim to its source",
+      "fix": ""
+     },
+     {
+      "point": "You handled the case where the retrieved passages do not contain the answer by refusing to invent one.",
+      "evidence": "I'd let the user know the info isn't in the passages",
+      "fix": ""
+     }
+    ],
+    "gaps": [
+     {
+      "point": "You did not describe deterministic verification of the citations before displaying them.",
+      "evidence": "parse the output to map each claim to its source",
+      "fix": "After parsing, check that each cited passage id actually exists in the retrieved set and that the quoted or supporting text appears in that passage. Flag or refuse answers whose claims have no matching support, then render the verified citations in the UI so users can inspect the source."
+     }
+    ],
+    "misconception": "",
+    "correction": "",
+    "model_answer": "Give each retrieved passage an id, then instruct the model to answer only from those passages, cite the passage id behind each claim, and say it does not know when the passages do not contain the answer. Before showing the response, verify deterministically that every cited id exists and that the quoted text actually appears in that passage, and flag or refuse unsupported claims. Display the verified citations in the UI so users can check each source.",
+    "next_steps": [
+     "Add a verification step between parsing the model's output and rendering it: confirm each cited passage id exists and that the supporting quote appears in that passage.",
+     "State what happens when a claim has no verified support, for example flagging or refusing that answer instead of displaying it."
+    ],
+    "model": "minimaxai/minimax-m3.1-flash"
+   }
+  },
+  {
+   "question": "Two keys hash to the same bucket. Walk me through how a hash map can handle that, and what it costs.",
+   "source": "m05_fallback",
+   "scored": false,
+   "not_scored_reason": "Asked from the question bank's short backup list when nothing else fitted, so it was not scored.",
+   "scoring_status": "not_scored",
+   "exchanges": [
+    {
+     "role": "interviewer",
+     "text": "Let's move to the next part: Focus: hashing internals. You've seen this one before \u2014 I'm asking again deliberately to see if it stuck. Two keys hash to the same bucket. Walk me through how a hash map can handle that, and what it costs.",
+     "move": null,
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "After reviewing chaining, colliding keys are stored in a linked list that turns into a balanced tree once it grows large. A lookup hashes the key, goes to the bucket, then scans the list or searches the tree for the exact key. Average time stays O of 1, while worst case is O of n for a list or O of log n for a tree.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "e5bbd0f0-8faf-580d-8eb6-0214f39f14d0",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "Okay. Besides chaining, what technique can a hash map use to resolve collisions, and how does its probing strategy affect performance on the worst\u2011case input?",
+     "move": "probe_missing",
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "A common alternative is open addressing, where all entries stay in the array and a collision triggers a probe sequence, linear, quadratic or double hashing. A lookup recomputes the hash and follows that sequence until the key is found or an empty slot appears. Average cost is O of 1, but worst case it can be O of N.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "e02de821-a40a-53b8-8643-a996fcf0014a",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "Let me ask that again. Okay. Besides chaining, what technique can a hash map use to resolve collisions, and how does its probing strategy affect performance on the worst\u2011case input?",
+     "move": "reoffer",
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "Open addressing stores entries directly in the array and resolves a collision by probing, linear, quadratic or double hashing to the next slot. A lookup computes the hash then follows that probe sequence until it finds the key or an empty cell. Average cost is O of 1, but in the worst case the probe can scan the entire table, giving O of N.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "760eedbe-a489-557c-9786-3cbb38f92785",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "How does the choice of probe function\u2014especially quadratic versus double hashing\u2014ensure that the entire table is eventually examined without revisiting slots, and what properties of the hash functions are required for that guarantee?",
+     "move": "rung",
+     "depth": 1,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    }
+   ],
+   "depth_reached": 1,
+   "break_depth": null,
+   "ceiling": null,
+   "hints_used": 0,
+   "strong_answer_covers": [
+    "Describes chaining as a secondary structure per bucket.",
+    "Describes open addressing or probing as the alternative family.",
+    "Names a cost \u2014 traversal, clustering, or deletion needing tombstones."
+   ],
+   "asked_by": "Rohit, Senior Software Engineer",
+   "steelman_claim": null,
+   "steelman_reply": null,
+   "steelman_feedback": [],
+   "retried": false,
+   "moved_on": false,
+   "skipped": null,
+   "feedback": [],
+   "concept_id": "concept:hashing_internals",
+   "topic": "",
+   "turn_id": "e5bbd0f0-8faf-580d-8eb6-0214f39f14d0",
+   "went_well": [
+    "describes chaining",
+    "mentions list/tree traversal",
+    "open addressing",
+    "worst\u2011case O(N)"
+   ],
+   "went_wrong": [],
+   "unsupported": [],
+   "contradictions": [],
+   "corrected": null,
+   "outcome": null,
+   "outcome_words": null,
+   "misconception": null,
+   "how_it_went": [
+    "right as far as it went: ask about what it did not reach",
+    "held: one level deeper, mechanism"
+   ],
+   "one_strong_answer": "Two families. Chaining keeps a secondary structure per bucket \u2014 a linked list, or a tree once it grows \u2014 so collisions cost a traversal of that bucket. Open addressing probes for another free slot, linearly or with a second hash; it avoids per-bucket allocation but suffers clustering and makes deletion awkward, usually needing tombstones.",
+   "strong_answer_reviewed": true,
+   "study": [],
+   "last_time": "About the same as last time: the interview ended here.",
+   "question_key": "q:766b478c-4e93-5f6a-a79c-76c460a0e946",
+   "starred": false,
+   "flagged": true,
+   "claim_check": null,
+   "status": "correct",
+   "status_label": "Correct",
+   "status_detail": "What you said held up to the follow-ups.",
+   "status_qualifier": null,
+   "key_points": [
+    {
+     "statement": "Describes chaining as a secondary structure per bucket.",
+     "covered": true
+    },
+    {
+     "statement": "Describes open addressing or probing as the alternative family.",
+     "covered": true
+    },
+    {
+     "statement": "Names a cost \u2014 traversal, clustering, or deletion needing tombstones.",
+     "covered": true
+    }
+   ],
+   "writeup": {
+    "headline": "You correctly covered both collision-handling families and their worst-case costs, and the follow-ups confirmed your understanding held up.",
+    "strengths": [
+     {
+      "point": "You described chaining as a per-bucket secondary structure, not just a single slot.",
+      "evidence": "colliding keys are stored in a linked list that turns into a balanced tree once it grows large.",
+      "fix": ""
+     },
+     {
+      "point": "You explained how lookup works in each collision strategy.",
+      "evidence": "A lookup hashes the key, goes to the bucket, then scans the list or searches the tree for the exact key.",
+      "fix": ""
+     },
+     {
+      "point": "You named the cost of chaining accurately: traversal of the bucket, with average O(1) and worst-case O(n) for a list.",
+      "evidence": "Average time stays O of 1, while worst case is O of n for a list or O of log n for a tree.",
+      "fix": ""
+     },
+     {
+      "point": "You identified open addressing as the alternative family and described the probe sequence.",
+      "evidence": "Open addressing stores entries directly in the array and resolves a collision by probing, linear, quadratic or double hashing to the next slot.",
+      "fix": ""
+     }
+    ],
+    "gaps": [],
+    "misconception": "",
+    "correction": "",
+    "model_answer": "A hash map usually handles collisions in one of two ways. With chaining, each bucket holds a secondary structure such as a linked list, or a tree when it grows large, so a collision costs a traversal of that bucket. With open addressing, all entries live in the array and a collision triggers a probe sequence such as linear, quadratic, or double hashing until a free slot is found; this avoids per-bucket allocation but can suffer clustering, makes deletion awkward, and in the worst case a lookup can scan the whole table, giving O(n).",
+    "next_steps": [],
+    "model": "minimaxai/minimax-m3.1-flash"
+   }
+  }
+ ],
+ "your_questions": [],
+ "your_questions_feedback": [],
+ "plan_changes": [],
+ "notes": [],
+ "summary": {
+  "held": [
+   "hashing internals"
+  ],
+  "gaps": [],
+  "corrected": [],
+  "repeated_misconceptions": [],
+  "unsupported_claims": [],
+  "topics": [
+   "Hashing internals: going well \u2014 the follow-ups got harder"
+  ],
+  "communication": [
+   "Fillers were not a problem: a few, as in any natural answer.",
+   "Measured from what the recogniser wrote down. It keeps most \u201cum\u201ds and \u201cuh\u201ds \u2014 about two in three \u2014 so those are a little under-counted; tone and confidence are not measured at all."
+  ],
+  "status_counts": {
+   "correct": 1,
+   "partial": 1
+  },
+  "focus": [
+   "retrieval augmented generation \u2014 mostly correct"
+  ]
+ },
+ "writeups": "ready",
+ "goal_line": "Toward Backend Developer: none of this interview's questions were on the 80 topics your goal still needs. A goal interview asks those. 88 days to go.",
+ "persona_note": "The interviewer's manner never changes the standard: a friendly interviewer and a bar-raiser judge the same answer against the same rubric. Practice checks each answer once rather than three times, so it is less precise \u2014 not more generous."
+}

@@ -1,0 +1,108 @@
+{
+ "session_id": "a1a6e86d-1add-4d55-a30c-17c744de2c0a",
+ "kind": "mock",
+ "mode": "mock",
+ "status": "ended",
+ "end_reason": "ended_by_student",
+ "started_at": "2026-11-17T17:53:05.426657Z",
+ "ended_at": "2026-11-17T17:55:14.025366Z",
+ "minutes_used": 1.3,
+ "minutes_planned": 30,
+ "framing": "A short warm-up. Nothing here counts against you \u2014 come back for a full session.",
+ "questions": [
+  {
+   "question": "How would you set up ongoing evaluation for a RAG assistant before and after each change?",
+   "source": "m05_draft",
+   "scored": false,
+   "not_scored_reason": "A newly written practice question nobody has reviewed yet, so it is not scored \u2014 the notes show what a strong answer covers.",
+   "scoring_status": "not_scored",
+   "exchanges": [
+    {
+     "role": "interviewer",
+     "text": "Hello, I'm Dr. Narayan. I'm joined by Professor Murthy and Farah. Hello. I'll be asking about backend engineering and system design. I'll take data structures and algorithms. First question. How would you set up ongoing evaluation for a RAG assistant before and after each change?",
+     "move": null,
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    }
+   ],
+   "depth_reached": 0,
+   "break_depth": null,
+   "ceiling": null,
+   "hints_used": 0,
+   "strong_answer_covers": [
+    "Maintains a golden set of questions, answers and sources",
+    "Measures retrieval and answer quality separately, including faithfulness",
+    "Runs it on every change and grows it from production failures"
+   ],
+   "asked_by": "Dr. Narayan, Associate Professor",
+   "steelman_claim": null,
+   "steelman_reply": null,
+   "steelman_feedback": [],
+   "retried": false,
+   "moved_on": false,
+   "skipped": null,
+   "feedback": [],
+   "concept_id": "concept:retrieval_augmented_generation",
+   "topic": "",
+   "turn_id": null,
+   "went_well": [],
+   "went_wrong": [],
+   "unsupported": [],
+   "contradictions": [],
+   "corrected": null,
+   "outcome": null,
+   "outcome_words": null,
+   "misconception": null,
+   "how_it_went": [],
+   "one_strong_answer": "Keep a golden set of real questions with expected answers and source passages. For each change, measure retrieval recall, answer correctness, faithfulness to the retrieved text and citation accuracy, using rules where possible and a model-graded judge checked against human labels. Run it in CI so regressions block release, and add production samples the users rated poorly.",
+   "strong_answer_reviewed": false,
+   "study": [],
+   "last_time": "Last time on this topic (15 Nov, another question): answered well.",
+   "question_key": "q:f864a6f8-6f41-598e-b134-d678c3a980eb",
+   "starred": false,
+   "flagged": false,
+   "claim_check": null,
+   "status": "not_reached",
+   "status_label": "Not reached",
+   "status_detail": "The interview ended before you answered this.",
+   "status_qualifier": null,
+   "key_points": [
+    {
+     "statement": "Maintains a golden set of questions, answers and sources",
+     "covered": null
+    },
+    {
+     "statement": "Measures retrieval and answer quality separately, including faithfulness",
+     "covered": null
+    },
+    {
+     "statement": "Runs it on every change and grows it from production failures",
+     "covered": null
+    }
+   ],
+   "writeup": null
+  }
+ ],
+ "your_questions": [],
+ "your_questions_feedback": [],
+ "plan_changes": [],
+ "notes": [],
+ "summary": {
+  "held": [],
+  "gaps": [],
+  "corrected": [],
+  "repeated_misconceptions": [],
+  "unsupported_claims": [],
+  "topics": [],
+  "communication": [],
+  "status_counts": {
+   "not_reached": 1
+  },
+  "focus": []
+ },
+ "writeups": "none",
+ "goal_line": "Toward Backend Developer: none of this interview's questions were on the 80 topics your goal still needs. A goal interview asks those. 88 days to go.",
+ "persona_note": "The interviewer's manner never changes the standard: a friendly interviewer and a bar-raiser judge the same answer against the same rubric. Practice checks each answer once rather than three times, so it is less precise \u2014 not more generous."
+}

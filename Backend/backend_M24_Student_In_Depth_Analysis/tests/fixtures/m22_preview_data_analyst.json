@@ -1,0 +1,479 @@
+{
+ "role": "Data Analyst",
+ "stack": {
+  "bi_tool": [
+   "excel",
+   "power_bi_tableau"
+  ],
+  "language": "python"
+ },
+ "stack_label": "Excel \u00b7 Power BI / Tableau \u00b7 Python",
+ "competencies": 43,
+ "by_tier": {
+  "core": 26,
+  "stack": 3,
+  "supporting": 13,
+  "foundation": 1
+ },
+ "shared": [
+  {
+   "concept_id": "concept:python_language",
+   "name": "Python",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:conflict_resolution",
+   "name": "Conflict Resolution",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:learning_from_failure",
+   "name": "Learning from Failure",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:motivation_and_role_fit",
+   "name": "Motivation and Role Fit",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:ownership_and_accountability",
+   "name": "Ownership and Accountability",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:answer_structuring",
+   "name": "Structuring an Answer",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:project_storytelling",
+   "name": "Talking About Your Projects",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:teamwork_and_collaboration",
+   "name": "Teamwork and Collaboration",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:data_modelling",
+   "name": "Data Modelling",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:sql_queries",
+   "name": "SQL Queries",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:aggregation_and_grouping",
+   "name": "Aggregation and Grouping",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:indexing",
+   "name": "Database Indexing",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:joins",
+   "name": "Joins",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:normalisation",
+   "name": "Normalisation",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:relational_model",
+   "name": "The Relational Model",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:transactions_acid",
+   "name": "Transactions and ACID",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:adaptability_and_learning",
+   "name": "Adaptability and Learning Agility",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:customer_focus",
+   "name": "Customer Focus",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:integrity_and_ethics",
+   "name": "Integrity and Ethics",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:leadership_and_initiative",
+   "name": "Leadership and Initiative",
+   "with": [
+    "Backend Developer"
+   ]
+  }
+ ],
+ "readiness": {
+  "score": 0.8,
+  "demonstrated": 0.0,
+  "in_progress": 1.9,
+  "claimed": 0.0,
+  "unassessed": 98.1,
+  "confidence": 0.0,
+  "prerequisites_in_place": 0.0,
+  "by_area": {
+   "analytics": {
+    "weight": 0.451,
+    "demonstrated": 0,
+    "total": 10,
+    "readiness": 0.0,
+    "name": "Analytics"
+   },
+   "aptitude": {
+    "weight": 0.178,
+    "demonstrated": 0,
+    "total": 4,
+    "readiness": 0.0,
+    "name": "Aptitude"
+   },
+   "consulting": {
+    "weight": 0.038,
+    "demonstrated": 0,
+    "total": 2,
+    "readiness": 0.0,
+    "name": "Cases"
+   },
+   "behavioural": {
+    "weight": 0.188,
+    "demonstrated": 0,
+    "total": 13,
+    "readiness": 4.0,
+    "name": "Behavioural"
+   },
+   "databases": {
+    "weight": 0.145,
+    "demonstrated": 0,
+    "total": 13,
+    "readiness": 0.0,
+    "name": "Databases"
+   }
+  },
+  "explanation": [
+   "0% of the role's weight is demonstrated at your target in marked answers.",
+   "2% is measured but below target, and counts in proportion.",
+   "98% has not been assessed yet and counts nothing \u2014 not zero skill, just no evidence.",
+   "Furthest behind: Analytics at 0%."
+  ]
+ },
+ "roadmap": {
+  "total_hours": 178.0,
+  "feasibility": "open",
+  "note": "About 178 hours of work: roughly 30 weeks at 6 hours a week.",
+  "milestones": [
+   {
+    "index": 1,
+    "title": "Aptitude and Analytics: Descriptive Statistics and 5 more",
+    "areas": [
+     "aptitude",
+     "analytics"
+    ],
+    "concepts": [
+     "concept:descriptive_statistics",
+     "concept:python_language",
+     "concept:excel_analytics",
+     "concept:quantitative_aptitude",
+     "concept:data_interpretation",
+     "concept:logical_reasoning"
+    ],
+    "hours": 20.0,
+    "starts_week": 1,
+    "ends_week": 4,
+    "due": "2026-12-26",
+    "done": 0
+   },
+   {
+    "index": 2,
+    "title": "Analytics and Aptitude: Data Visualisation and 4 more",
+    "areas": [
+     "analytics",
+     "aptitude",
+     "databases"
+    ],
+    "concepts": [
+     "concept:data_visualisation",
+     "concept:bi_dashboards",
+     "concept:exploratory_data_analysis",
+     "concept:guesstimates",
+     "concept:relational_model"
+    ],
+    "hours": 19.0,
+    "starts_week": 4,
+    "ends_week": 7,
+    "due": "2027-01-18",
+    "done": 0
+   },
+   {
+    "index": 3,
+    "title": "Behavioural and Cases: Teamwork and Collaboration and 5 more",
+    "areas": [
+     "behavioural",
+     "consulting",
+     "analytics"
+    ],
+    "concepts": [
+     "concept:teamwork_and_collaboration",
+     "concept:product_metrics",
+     "concept:learning_from_failure",
+     "concept:motivation_and_role_fit",
+     "concept:ownership_and_accountability",
+     "concept:stakeholder_communication"
+    ],
+    "hours": 22.0,
+    "starts_week": 7,
+    "ends_week": 11,
+    "due": "2027-02-12",
+    "done": 0
+   },
+   {
+    "index": 4,
+    "title": "Databases and Cases: SQL Queries and 3 more",
+    "areas": [
+     "databases",
+     "consulting",
+     "behavioural"
+    ],
+    "concepts": [
+     "concept:sql_queries",
+     "concept:conflict_resolution",
+     "concept:joins",
+     "concept:business_case_analysis"
+    ],
+    "hours": 23.0,
+    "starts_week": 11,
+    "ends_week": 14,
+    "due": "2027-03-11",
+    "done": 0
+   },
+   {
+    "index": 5,
+    "title": "Databases: Database Indexing and 2 more",
+    "areas": [
+     "databases"
+    ],
+    "concepts": [
+     "concept:indexing",
+     "concept:transactions_acid",
+     "concept:aggregation_and_grouping"
+    ],
+    "hours": 18.0,
+    "starts_week": 15,
+    "ends_week": 17,
+    "due": "2027-04-01",
+    "done": 0
+   },
+   {
+    "index": 6,
+    "title": "Behavioural and Analytics: SQL for Analytics and 5 more",
+    "areas": [
+     "behavioural",
+     "analytics"
+    ],
+    "concepts": [
+     "concept:sql_for_analytics",
+     "concept:leadership_and_initiative",
+     "concept:customer_focus",
+     "concept:adaptability_and_learning",
+     "concept:prioritisation_under_pressure",
+     "concept:integrity_and_ethics"
+    ],
+    "hours": 18.8,
+    "starts_week": 18,
+    "ends_week": 21,
+    "due": "2027-04-23",
+    "done": 0
+   },
+   {
+    "index": 7,
+    "title": "Analytics and Databases: Probability and Statistics for ML and 4 more",
+    "areas": [
+     "analytics",
+     "databases"
+    ],
+    "concepts": [
+     "concept:probability_for_ml",
+     "concept:hypothesis_testing",
+     "concept:ab_testing",
+     "concept:functional_dependencies",
+     "concept:normalisation"
+    ],
+    "hours": 20.6,
+    "starts_week": 21,
+    "ends_week": 24,
+    "due": "2027-05-17",
+    "done": 0
+   },
+   {
+    "index": 8,
+    "title": "Databases: Data Modelling and 3 more",
+    "areas": [
+     "databases"
+    ],
+    "concepts": [
+     "concept:data_modelling",
+     "concept:concurrency_control",
+     "concept:isolation_levels",
+     "concept:nosql_vs_relational"
+    ],
+    "hours": 18.2,
+    "starts_week": 24,
+    "ends_week": 27,
+    "due": "2027-06-07",
+    "done": 0
+   }
+  ]
+ },
+ "interview_mix": {
+  "analytics": 40,
+  "databases": 15,
+  "consulting": 10,
+  "aptitude": 15,
+  "behavioural": 20
+ },
+ "questions": {
+  "available": false
+ },
+ "areas": {
+  "analytics": {
+   "name": "Analytics and statistics",
+   "short": "Analytics",
+   "track": "analytics_verbal",
+   "weight": 0.4,
+   "concepts": [
+    "concept:excel_analytics",
+    "concept:bi_dashboards",
+    "concept:python_language",
+    "concept:data_visualisation",
+    "concept:descriptive_statistics",
+    "concept:exploratory_data_analysis",
+    "concept:hypothesis_testing",
+    "concept:sql_for_analytics",
+    "concept:product_metrics",
+    "concept:ab_testing",
+    "concept:probability_for_ml"
+   ],
+   "count": 11
+  },
+  "behavioural": {
+   "name": "Behavioural and HR",
+   "short": "Behavioural",
+   "track": "behavioural",
+   "weight": 0.2,
+   "concepts": [
+    "concept:conflict_resolution",
+    "concept:learning_from_failure",
+    "concept:motivation_and_role_fit",
+    "concept:ownership_and_accountability",
+    "concept:answer_structuring",
+    "concept:project_storytelling",
+    "concept:teamwork_and_collaboration",
+    "concept:adaptability_and_learning",
+    "concept:customer_focus",
+    "concept:integrity_and_ethics",
+    "concept:leadership_and_initiative",
+    "concept:prioritisation_under_pressure",
+    "concept:quantifying_impact"
+   ],
+   "count": 13
+  },
+  "databases": {
+   "name": "Databases and SQL",
+   "short": "Databases",
+   "track": "dbms_verbal",
+   "weight": 0.15,
+   "concepts": [
+    "concept:data_modelling",
+    "concept:sql_queries",
+    "concept:aggregation_and_grouping",
+    "concept:indexing",
+    "concept:joins",
+    "concept:normalisation",
+    "concept:relational_model",
+    "concept:transactions_acid",
+    "concept:concurrency_control",
+    "concept:functional_dependencies",
+    "concept:isolation_levels",
+    "concept:nosql_vs_relational",
+    "concept:query_optimisation"
+   ],
+   "count": 13
+  },
+  "aptitude": {
+   "name": "Aptitude and reasoning",
+   "short": "Aptitude",
+   "track": "aptitude_verbal",
+   "weight": 0.15,
+   "concepts": [
+    "concept:data_interpretation",
+    "concept:logical_reasoning",
+    "concept:quantitative_aptitude",
+    "concept:guesstimates"
+   ],
+   "count": 4
+  },
+  "consulting": {
+   "name": "Case solving and consulting",
+   "short": "Cases",
+   "track": "product_verbal",
+   "weight": 0.1,
+   "concepts": [
+    "concept:business_case_analysis",
+    "concept:stakeholder_communication"
+   ],
+   "count": 2
+  }
+ }
+}

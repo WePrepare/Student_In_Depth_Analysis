@@ -1,0 +1,22 @@
+{
+ "candidate_id": "22e2e000-0000-4000-8000-0000000000f8",
+ "display_name": "Varun",
+ "target_role": "Backend Developer",
+ "companies": [],
+ "drives": [],
+ "year": "Final year",
+ "branch": "AIE",
+ "curriculum_id": "amrita-btech-aie-2022",
+ "semester": 7,
+ "courses": [
+  "22AIE401",
+  "19LAW300",
+  "22AIE498",
+  "22AIE457"
+ ],
+ "weekly_goal": 3,
+ "reminder_time": "",
+ "onboarded_at": "2026-11-15T08:29:08.224187",
+ "updated_at": "2026-11-15T08:29:08.224187",
+ "photo": ""
+}

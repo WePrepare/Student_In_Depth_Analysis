@@ -1,0 +1,85 @@
+{
+ "states": [
+  {
+   "concept": "filler_reduction",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "pace_and_pausing",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "answer_structuring",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "summarising_concisely",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "thinking_aloud",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "explaining_tradeoffs",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "saying_i_dont_know",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "quantifying_impact",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "clarifying_questions",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "active_listening",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "disagreeing_respectfully",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "receiving_feedback",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "closing_questions",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "project_storytelling",
+   "state": "untested",
+   "evidence_count": 0
+  },
+  {
+   "concept": "handling_interruptions",
+   "state": "untested",
+   "evidence_count": 0
+  }
+ ],
+ "focus": null,
+ "spoken_answers": 0,
+ "message": "Not enough spoken answers yet: 0 of 3. Do a first interview or viva and this fills in. Nothing here counts against you.",
+ "articulation_signals": {},
+ "disposition": "coaching",
+ "candidate_id": "22e2e000-0000-4000-8000-0000000000f8"
+}

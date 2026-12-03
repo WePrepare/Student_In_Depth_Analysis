@@ -1,0 +1,2527 @@
+{
+ "goal_id": "c31a5a08-b6ec-4791-9aca-bd68d4675ae5",
+ "role": "Backend Developer",
+ "pace": {
+  "planned_hours_per_week": 14.0,
+  "measured_hours_per_week": 0.0,
+  "hours_per_week": 5.0,
+  "weeks_measured": 2.6,
+  "done_hours": 0.0,
+  "remaining_hours": 566.8,
+  "projected_finish": "2029-02-04",
+  "deadline": "2027-03-01",
+  "weeks_late": 100.9,
+  "status": "behind",
+  "note": "At your pace (0 h of plan a week, against 14 planned) the plan ends around 4 Feb 2029, 100.9 weeks after your deadline. Meeting the deadline needs about 45.1 hours a week for the work left.",
+  "needed_hours_per_week": 45.1
+ },
+ "path": [
+  {
+   "concept_id": "concept:relational_model",
+   "name": "The Relational Model",
+   "area": "databases",
+   "area_name": "Databases and SQL",
+   "status": "not_started",
+   "hours": 3.0,
+   "starts": "2026-12-03",
+   "ends": "2026-12-07",
+   "after": [],
+   "why": "Unlocks Data Modelling, Functional Dependencies, Database Indexing and 3 more"
+  },
+  {
+   "concept_id": "concept:teamwork_and_collaboration",
+   "name": "Teamwork and Collaboration",
+   "area": "behavioural",
+   "area_name": "Behavioural and HR",
+   "status": "not_started",
+   "hours": 3.0,
+   "starts": "2026-12-07",
+   "ends": "2026-12-11",
+   "after": [],
+   "why": "Unlocks Conflict Resolution"
+  },
+  {
+   "concept_id": "concept:transactions_acid",
+   "name": "Transactions and ACID",
+   "area": "databases",
+   "area_name": "Databases and SQL",
+   "status": "not_started",
+   "hours": 5.0,
+   "starts": "2026-12-11",
+   "ends": "2026-12-18",
+   "after": [
+    "The Relational Model"
+   ],
+   "why": "Unlocks Concurrency Control, Consistency in Distributed Systems, Database Replication"
+  },
+  {
+   "concept_id": "concept:sql_queries",
+   "name": "SQL Queries",
+   "area": "databases",
+   "area_name": "Databases and SQL",
+   "status": "not_started",
+   "hours": 5.0,
+   "starts": "2026-12-18",
+   "ends": "2026-12-25",
+   "after": [
+    "The Relational Model"
+   ],
+   "why": "Unlocks Aggregation and Grouping, Joins, PostgreSQL"
+  },
+  {
+   "concept_id": "concept:database_replication",
+   "name": "Database Replication",
+   "area": "system_design",
+   "area_name": "System design",
+   "status": "not_started",
+   "hours": 8.0,
+   "starts": "2026-12-25",
+   "ends": "2027-01-05",
+   "after": [
+    "Transactions and ACID"
+   ],
+   "why": "Unlocks Availability and Reliability, Consistency in Distributed Systems, Partitioning and Sharding"
+  },
+  {
+   "concept_id": "concept:motivation_and_role_fit",
+   "name": "Motivation and Role Fit",
+   "area": "behavioural",
+   "area_name": "Behavioural and HR",
+   "status": "not_started",
+   "hours": 3.0,
+   "starts": "2027-01-05",
+   "ends": "2027-01-09",
+   "after": [],
+   "why": "Behavioural \u00b7 core"
+  },
+  {
+   "concept_id": "concept:learning_from_failure",
+   "name": "Learning from Failure",
+   "area": "behavioural",
+   "area_name": "Behavioural and HR",
+   "status": "not_started",
+   "hours": 5.0,
+   "starts": "2027-01-09",
+   "ends": "2027-01-16",
+   "after": [],
+   "why": "Behavioural \u00b7 core"
+  },
+  {
+   "concept_id": "concept:ownership_and_accountability",
+   "name": "Ownership and Accountability",
+   "area": "behavioural",
+   "area_name": "Behavioural and HR",
+   "status": "not_started",
+   "hours": 3.0,
+   "starts": "2027-01-16",
+   "ends": "2027-01-20",
+   "after": [],
+   "why": "Behavioural \u00b7 core"
+  },
+  {
+   "concept_id": "concept:joins",
+   "name": "Joins",
+   "area": "databases",
+   "area_name": "Databases and SQL",
+   "status": "not_started",
+   "hours": 5.0,
+   "starts": "2027-01-21",
+   "ends": "2027-01-27",
+   "after": [
+    "SQL Queries"
+   ],
+   "why": "Unlocks Query Optimisation"
+  },
+  {
+   "concept_id": "concept:osi_and_tcp_ip_model",
+   "name": "Network Layer Models",
+   "area": "networking",
+   "area_name": "Computer networks",
+   "status": "not_started",
+   "hours": 3.0,
+   "starts": "2027-01-28",
+   "ends": "2027-02-01",
+   "after": [],
+   "why": "Unlocks DNS, IP Addressing, Load Balancing and 1 more"
+  },
+  {
+   "concept_id": "concept:conflict_resolution",
+   "name": "Conflict Resolution",
+   "area": "behavioural",
+   "area_name": "Behavioural and HR",
+   "status": "not_started",
+   "hours": 5.0,
+   "starts": "2027-02-01",
+   "ends": "2027-02-08",
+   "after": [
+    "Teamwork and Collaboration"
+   ],
+   "why": "Behavioural \u00b7 core"
+  },
+  {
+   "concept_id": "concept:postgresql",
+   "name": "PostgreSQL",
+   "area": "databases",
+   "area_name": "Databases and SQL",
+   "status": "not_started",
+   "hours": 5.0,
+   "starts": "2027-02-08",
+   "ends": "2027-02-15",
+   "after": [
+    "SQL Queries"
+   ],
+   "why": "Databases \u00b7 PostgreSQL (your stack)"
+  }
+ ],
+ "path_total": 120,
+ "topics": [
+  {
+   "area": "backend",
+   "name": "Backend engineering",
+   "weight": 0.3,
+   "counts": {
+    "weak": 0,
+    "average": 0,
+    "strong": 0,
+    "unassessed": 12
+   },
+   "topics": [
+    {
+     "concept_id": "concept:api_design",
+     "name": "API Design",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:authentication",
+     "name": "Authentication",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:authorization",
+     "name": "Authorization and Access Control",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:caching_strategies",
+     "name": "Caching Strategies",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:event_driven_architecture",
+     "name": "Event-Driven Architecture",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:fastapi",
+     "name": "FastAPI",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:graphql",
+     "name": "GraphQL",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:message_queues",
+     "name": "Message Queues and Asynchronous Processing",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:microservices",
+     "name": "Microservices",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:python_language",
+     "name": "Python",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:rate_limiting",
+     "name": "Rate Limiting and Throttling",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:web_application_security",
+     "name": "Web Application Security",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    }
+   ]
+  },
+  {
+   "area": "dsa",
+   "name": "Data structures and algorithms",
+   "weight": 0.15,
+   "counts": {
+    "weak": 0,
+    "average": 2,
+    "strong": 0,
+    "unassessed": 28
+   },
+   "topics": [
+    {
+     "concept_id": "concept:hashing",
+     "name": "Hashing",
+     "strength": "average",
+     "basis": "Shown, not yet at your target, from 1 marked answer",
+     "courses": [],
+     "current": 0.712,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:time_complexity",
+     "name": "Time Complexity",
+     "strength": "average",
+     "basis": "Shown, not yet at your target, from 1 marked answer",
+     "courses": [
+      "Data Structures & Algorithms 1 (semester 2)"
+     ],
+     "current": 0.8,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:amortized_analysis",
+     "name": "Amortized Analysis",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:arrays",
+     "name": "Arrays",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Big Data Analytics (semester 6)",
+      "Data Structures & Algorithms 2 (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:backtracking",
+     "name": "Backtracking",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:binary_search",
+     "name": "Binary Search",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)",
+      "Data Structures & Algorithms 1 (semester 2)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:binary_search_trees",
+     "name": "Binary Search Trees",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)",
+      "Data Structures & Algorithms 1 (semester 2)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:bit_manipulation",
+     "name": "Bit Manipulation",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Data Structures & Algorithms 2 (semester 3)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:graph_traversal_bfs",
+     "name": "Breadth-First Search",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:graph_traversal_dfs",
+     "name": "Depth-First Search",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:dynamic_programming",
+     "name": "Dynamic Programming",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)",
+      "Intelligence of Biological Systems 2 (semester 4)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:graphs_representation",
+     "name": "Graph Representation",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Big Data Analytics (semester 6)",
+      "Design and Analysis of Algorithms (semester 4)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:greedy",
+     "name": "Greedy Algorithms",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:heaps",
+     "name": "Heaps",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)",
+      "Data Structures & Algorithms 1 (semester 2)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:linked_lists",
+     "name": "Linked Lists",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Data Structures & Algorithms 1 (semester 2)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:prefix_sums",
+     "name": "Prefix Sums",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:queues",
+     "name": "Queues",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)",
+      "Data Structures & Algorithms 1 (semester 2)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:recursion",
+     "name": "Recursion",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Big Data Analytics (semester 6)",
+      "Design and Analysis of Algorithms (semester 4)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:shortest_paths",
+     "name": "Shortest Paths",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:sliding_window",
+     "name": "Sliding Window",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:sorting",
+     "name": "Sorting",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Big Data Analytics (semester 6)",
+      "Design and Analysis of Algorithms (semester 4)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:space_complexity",
+     "name": "Space Complexity",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Data Structures & Algorithms 1 (semester 2)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:stacks",
+     "name": "Stacks",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)",
+      "Data Structures & Algorithms 1 (semester 2)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:strings",
+     "name": "Strings",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)",
+      "Intelligence of Biological Systems 2 (semester 4)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:topological_sort",
+     "name": "Topological Sort",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:tree_traversals",
+     "name": "Tree Traversals",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:trees",
+     "name": "Trees",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Design and Analysis of Algorithms (semester 4)",
+      "Data Structures & Algorithms 2 (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:tries",
+     "name": "Tries",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Data Structures & Algorithms 2 (semester 3)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:two_pointers",
+     "name": "Two Pointers",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:union_find",
+     "name": "Union-Find",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    }
+   ]
+  },
+  {
+   "area": "databases",
+   "name": "Databases and SQL",
+   "weight": 0.15,
+   "counts": {
+    "weak": 0,
+    "average": 0,
+    "strong": 0,
+    "unassessed": 15
+   },
+   "topics": [
+    {
+     "concept_id": "concept:aggregation_and_grouping",
+     "name": "Aggregation and Grouping",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:concurrency_control",
+     "name": "Concurrency Control",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Database Management Systems (semester 5)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:data_modelling",
+     "name": "Data Modelling",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:indexing",
+     "name": "Database Indexing",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:functional_dependencies",
+     "name": "Functional Dependencies",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Database Management Systems (semester 5)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:isolation_levels",
+     "name": "Isolation Levels",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:joins",
+     "name": "Joins",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:nosql_vs_relational",
+     "name": "NoSQL and When to Use It",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Big Data Analytics (semester 6)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:normalisation",
+     "name": "Normalisation",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Database Management Systems (semester 5)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:postgresql",
+     "name": "PostgreSQL",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:query_optimisation",
+     "name": "Query Optimisation",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:redis",
+     "name": "Redis",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:sql_queries",
+     "name": "SQL Queries",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Big Data Analytics (semester 6)",
+      "Database Management Systems (semester 5)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:relational_model",
+     "name": "The Relational Model",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Database Management Systems (semester 5)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:transactions_acid",
+     "name": "Transactions and ACID",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Database Management Systems (semester 5)"
+     ],
+     "current": null,
+     "target": 0.62
+    }
+   ]
+  },
+  {
+   "area": "behavioural",
+   "name": "Behavioural and HR",
+   "weight": 0.12,
+   "counts": {
+    "weak": 0,
+    "average": 1,
+    "strong": 0,
+    "unassessed": 12
+   },
+   "topics": [
+    {
+     "concept_id": "concept:answer_structuring",
+     "name": "Structuring an Answer",
+     "strength": "average",
+     "basis": "Shown, not yet at your target, from 1 marked answer",
+     "courses": [],
+     "current": 0.5,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:adaptability_and_learning",
+     "name": "Adaptability and Learning Agility",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:conflict_resolution",
+     "name": "Conflict Resolution",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:customer_focus",
+     "name": "Customer Focus",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:integrity_and_ethics",
+     "name": "Integrity and Ethics",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:leadership_and_initiative",
+     "name": "Leadership and Initiative",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:learning_from_failure",
+     "name": "Learning from Failure",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:motivation_and_role_fit",
+     "name": "Motivation and Role Fit",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:ownership_and_accountability",
+     "name": "Ownership and Accountability",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:prioritisation_under_pressure",
+     "name": "Prioritising Under Pressure",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:quantifying_impact",
+     "name": "Quantifying Impact",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:project_storytelling",
+     "name": "Talking About Your Projects",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:teamwork_and_collaboration",
+     "name": "Teamwork and Collaboration",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    }
+   ]
+  },
+  {
+   "area": "system_design",
+   "name": "System design",
+   "weight": 0.12,
+   "counts": {
+    "weak": 0,
+    "average": 0,
+    "strong": 0,
+    "unassessed": 10
+   },
+   "topics": [
+    {
+     "concept_id": "concept:availability_and_reliability",
+     "name": "Availability and Reliability",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:consistency_models",
+     "name": "Consistency in Distributed Systems",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:database_replication",
+     "name": "Database Replication",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:distributed_systems_fundamentals",
+     "name": "Distributed Systems Fundamentals",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:fault_tolerance",
+     "name": "Fault Tolerance and Resilience",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:high_level_design",
+     "name": "High-Level System Design",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:load_balancing",
+     "name": "Load Balancing",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:low_level_design",
+     "name": "Low-Level Design",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:database_sharding",
+     "name": "Partitioning and Sharding",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:scalability",
+     "name": "Scalability",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    }
+   ]
+  },
+  {
+   "area": "devops",
+   "name": "DevOps and cloud",
+   "weight": 0.06,
+   "counts": {
+    "weak": 0,
+    "average": 0,
+    "strong": 0,
+    "unassessed": 10
+   },
+   "topics": [
+    {
+     "concept_id": "concept:aws",
+     "name": "Amazon Web Services",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:cloud_fundamentals",
+     "name": "Cloud Computing Fundamentals",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:ci_cd",
+     "name": "Continuous Integration and Delivery",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:deployment_strategies",
+     "name": "Deployment Strategies",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:docker",
+     "name": "Docker",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:infrastructure_as_code",
+     "name": "Infrastructure as Code",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:kubernetes",
+     "name": "Kubernetes",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:linux_fundamentals",
+     "name": "Linux and the Command Line",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:observability",
+     "name": "Monitoring, Logging and Observability",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:virtualisation_and_containers",
+     "name": "Virtual Machines and Containers",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    }
+   ]
+  },
+  {
+   "area": "networking",
+   "name": "Computer networks",
+   "weight": 0.05,
+   "counts": {
+    "weak": 0,
+    "average": 0,
+    "strong": 0,
+    "unassessed": 11
+   },
+   "topics": [
+    {
+     "concept_id": "concept:congestion_control",
+     "name": "Congestion Control",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:dns",
+     "name": "DNS",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:http_and_rest",
+     "name": "HTTP and REST",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Full Stack Development (semester 7)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:https_and_tls",
+     "name": "HTTPS and TLS",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Full Stack Development (semester 7)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:ip_addressing",
+     "name": "IP Addressing",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:osi_and_tcp_ip_model",
+     "name": "Network Layer Models",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Introduction to Computer Networks (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:routing",
+     "name": "Routing",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Introduction to Computer Networks (semester 3)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:sockets",
+     "name": "Sockets",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Introduction to Computer Networks (semester 3)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:subnetting",
+     "name": "Subnetting",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Introduction to Computer Networks (semester 3)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:tcp_reliability",
+     "name": "TCP Reliability",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:tcp_vs_udp",
+     "name": "TCP and UDP",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Introduction to Computer Networks (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    }
+   ]
+  },
+  {
+   "area": "operating_systems",
+   "name": "Operating systems",
+   "weight": 0.05,
+   "counts": {
+    "weak": 0,
+    "average": 0,
+    "strong": 0,
+    "unassessed": 12
+   },
+   "topics": [
+    {
+     "concept_id": "concept:process_scheduling",
+     "name": "CPU Scheduling",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:context_switching",
+     "name": "Context Switching",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:deadlocks",
+     "name": "Deadlocks",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Database Management Systems (semester 5)",
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:file_systems",
+     "name": "File Systems",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Big Data Analytics (semester 6)",
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:inter_process_communication",
+     "name": "Inter-process Communication",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:memory_management",
+     "name": "Memory Management",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:page_replacement",
+     "name": "Page Replacement",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:paging_and_segmentation",
+     "name": "Paging and Segmentation",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:process_vs_thread",
+     "name": "Processes and Threads",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Software Engineering (Project-Based) (semester 6)",
+      "Database Management Systems (semester 5)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:concurrency_synchronisation",
+     "name": "Synchronisation",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Database Management Systems (semester 5)",
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    },
+    {
+     "concept_id": "concept:system_calls",
+     "name": "System Calls",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.56
+    },
+    {
+     "concept_id": "concept:virtual_memory",
+     "name": "Virtual Memory",
+     "strength": "unassessed",
+     "basis": "Not asked yet: a goal interview will show where you stand",
+     "courses": [
+      "Operating Systems (semester 3)"
+     ],
+     "current": null,
+     "target": 0.62
+    }
+   ]
+  }
+ ],
+ "courses_read": true,
+ "problem_solving": {
+  "patterns": [
+   {
+    "concept_id": "concept:arrays",
+    "name": "Arrays",
+    "depth": 1,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Arrays problems",
+    "interview": "unassessed",
+    "after": []
+   },
+   {
+    "concept_id": "concept:bit_manipulation",
+    "name": "Bit Manipulation",
+    "depth": 1,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Bit Manipulation problems",
+    "interview": "unassessed",
+    "after": []
+   },
+   {
+    "concept_id": "concept:time_complexity",
+    "name": "Time Complexity",
+    "depth": 1,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Time Complexity problems",
+    "interview": "average",
+    "after": []
+   },
+   {
+    "concept_id": "concept:amortized_analysis",
+    "name": "Amortized Analysis",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Amortized Analysis problems",
+    "interview": "unassessed",
+    "after": [
+     "Time Complexity"
+    ]
+   },
+   {
+    "concept_id": "concept:binary_search",
+    "name": "Binary Search",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Binary Search problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays",
+     "Time Complexity"
+    ]
+   },
+   {
+    "concept_id": "concept:hashing",
+    "name": "Hashing",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Hashing problems",
+    "interview": "average",
+    "after": [
+     "Arrays"
+    ]
+   },
+   {
+    "concept_id": "concept:linked_lists",
+    "name": "Linked Lists",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Linked Lists problems",
+    "interview": "unassessed",
+    "after": []
+   },
+   {
+    "concept_id": "concept:prefix_sums",
+    "name": "Prefix Sums",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Prefix Sums problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays"
+    ]
+   },
+   {
+    "concept_id": "concept:queues",
+    "name": "Queues",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Queues problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays"
+    ]
+   },
+   {
+    "concept_id": "concept:recursion",
+    "name": "Recursion",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Recursion problems",
+    "interview": "unassessed",
+    "after": []
+   },
+   {
+    "concept_id": "concept:sorting",
+    "name": "Sorting",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Sorting problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays",
+     "Time Complexity"
+    ]
+   },
+   {
+    "concept_id": "concept:space_complexity",
+    "name": "Space Complexity",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Space Complexity problems",
+    "interview": "unassessed",
+    "after": [
+     "Time Complexity"
+    ]
+   },
+   {
+    "concept_id": "concept:stacks",
+    "name": "Stacks",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Stacks problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays"
+    ]
+   },
+   {
+    "concept_id": "concept:strings",
+    "name": "Strings",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Strings problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays"
+    ]
+   },
+   {
+    "concept_id": "concept:two_pointers",
+    "name": "Two Pointers",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Two Pointers problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays"
+    ]
+   },
+   {
+    "concept_id": "concept:union_find",
+    "name": "Union-Find",
+    "depth": 2,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Union-Find problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays"
+    ]
+   },
+   {
+    "concept_id": "concept:backtracking",
+    "name": "Backtracking",
+    "depth": 3,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Backtracking problems",
+    "interview": "unassessed",
+    "after": [
+     "Recursion"
+    ]
+   },
+   {
+    "concept_id": "concept:dynamic_programming",
+    "name": "Dynamic Programming",
+    "depth": 3,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Dynamic Programming problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays",
+     "Recursion"
+    ]
+   },
+   {
+    "concept_id": "concept:graphs_representation",
+    "name": "Graph Representation",
+    "depth": 3,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Graph Representation problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays",
+     "Hashing"
+    ]
+   },
+   {
+    "concept_id": "concept:greedy",
+    "name": "Greedy Algorithms",
+    "depth": 3,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Greedy Algorithms problems",
+    "interview": "unassessed",
+    "after": [
+     "Sorting",
+     "Time Complexity"
+    ]
+   },
+   {
+    "concept_id": "concept:heaps",
+    "name": "Heaps",
+    "depth": 3,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Heaps problems",
+    "interview": "unassessed",
+    "after": [
+     "Arrays",
+     "Sorting"
+    ]
+   },
+   {
+    "concept_id": "concept:sliding_window",
+    "name": "Sliding Window",
+    "depth": 3,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Sliding Window problems",
+    "interview": "unassessed",
+    "after": [
+     "Hashing",
+     "Two Pointers"
+    ]
+   },
+   {
+    "concept_id": "concept:trees",
+    "name": "Trees",
+    "depth": 3,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Trees problems",
+    "interview": "unassessed",
+    "after": [
+     "Recursion"
+    ]
+   },
+   {
+    "concept_id": "concept:binary_search_trees",
+    "name": "Binary Search Trees",
+    "depth": 4,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Binary Search Trees problems",
+    "interview": "unassessed",
+    "after": [
+     "Binary Search",
+     "Trees"
+    ]
+   },
+   {
+    "concept_id": "concept:graph_traversal_bfs",
+    "name": "Breadth-First Search",
+    "depth": 4,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Breadth-First Search problems",
+    "interview": "unassessed",
+    "after": [
+     "Graph Representation",
+     "Queues"
+    ]
+   },
+   {
+    "concept_id": "concept:graph_traversal_dfs",
+    "name": "Depth-First Search",
+    "depth": 4,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Depth-First Search problems",
+    "interview": "unassessed",
+    "after": [
+     "Graph Representation",
+     "Recursion"
+    ]
+   },
+   {
+    "concept_id": "concept:tree_traversals",
+    "name": "Tree Traversals",
+    "depth": 4,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Tree Traversals problems",
+    "interview": "unassessed",
+    "after": [
+     "Recursion",
+     "Trees"
+    ]
+   },
+   {
+    "concept_id": "concept:tries",
+    "name": "Tries",
+    "depth": 4,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Tries problems",
+    "interview": "unassessed",
+    "after": [
+     "Strings",
+     "Trees"
+    ]
+   },
+   {
+    "concept_id": "concept:shortest_paths",
+    "name": "Shortest Paths",
+    "depth": 5,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Shortest Paths problems",
+    "interview": "unassessed",
+    "after": [
+     "Breadth-First Search",
+     "Heaps"
+    ]
+   },
+   {
+    "concept_id": "concept:topological_sort",
+    "name": "Topological Sort",
+    "depth": 5,
+    "solved": {
+     "easy": 0,
+     "medium": 0,
+     "hard": 0
+    },
+    "unrated": 0,
+    "sources": [],
+    "level": "none",
+    "done": {
+     "easy": false,
+     "medium": false,
+     "hard": false
+    },
+    "next_step": "Solve 3 more Easy Topological Sort problems",
+    "interview": "unassessed",
+    "after": [
+     "Depth-First Search"
+    ]
+   }
+  ],
+  "reached": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "linked": false,
+  "focus": "Arrays",
+  "needs": {
+   "easy": 3,
+   "medium": 3,
+   "hard": 2
+  }
+ },
+ "practice_log": [],
+ "projects": {
+  "state": "unavailable",
+  "repos": [],
+  "shown": [],
+  "missing": [],
+  "summary": {
+   "shown": 0,
+   "total": 8,
+   "missing": [],
+   "hours": 0.0
+  }
+ },
+ "timetable": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "start": "19:00",
+  "session_minutes": 60,
+  "sessions_per_week": 14,
+  "hours_per_week": 14.0,
+  "plan": [
+   {
+    "day": "2026-12-03",
+    "weekday": "Thursday",
+    "sessions": [
+     {
+      "day": "2026-12-03",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "learn",
+      "title": "Learn: The Relational Model",
+      "detail": "Part 1 of 3 \u00b7 about 3 h in all",
+      "concept_id": "concept:relational_model",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-03",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: Teamwork and Collaboration",
+      "detail": "Part 1 of 3 \u00b7 about 3 h in all",
+      "concept_id": "concept:teamwork_and_collaboration",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-04",
+    "weekday": "Friday",
+    "sessions": [
+     {
+      "day": "2026-12-04",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "learn",
+      "title": "Learn: The Relational Model",
+      "detail": "Part 2 of 3 \u00b7 about 3 h in all",
+      "concept_id": "concept:relational_model",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-04",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: Teamwork and Collaboration",
+      "detail": "Part 2 of 3 \u00b7 about 3 h in all",
+      "concept_id": "concept:teamwork_and_collaboration",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-05",
+    "weekday": "Saturday",
+    "sessions": [
+     {
+      "day": "2026-12-05",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "practise",
+      "title": "Practise: Arrays",
+      "detail": "Solve 3 more Easy Arrays problems",
+      "concept_id": "concept:arrays",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=problems"
+     },
+     {
+      "day": "2026-12-05",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "interview",
+      "title": "Goal interview",
+      "detail": "Checks what you studied this week; the plan moves with what it shows",
+      "concept_id": null,
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=interviews"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-07",
+    "weekday": "Monday",
+    "sessions": [
+     {
+      "day": "2026-12-07",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "learn",
+      "title": "Learn: The Relational Model",
+      "detail": "Part 3 of 3 \u00b7 about 3 h in all",
+      "concept_id": "concept:relational_model",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-07",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: Teamwork and Collaboration",
+      "detail": "Part 3 of 3 \u00b7 about 3 h in all",
+      "concept_id": "concept:teamwork_and_collaboration",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-07",
+      "start": "21:30",
+      "end": "22:30",
+      "kind": "learn",
+      "title": "Learn: Transactions and ACID",
+      "detail": "Part 1 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:transactions_acid",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-08",
+    "weekday": "Tuesday",
+    "sessions": [
+     {
+      "day": "2026-12-08",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "learn",
+      "title": "Learn: SQL Queries",
+      "detail": "Part 1 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:sql_queries",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-08",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: Transactions and ACID",
+      "detail": "Part 2 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:transactions_acid",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-08",
+      "start": "21:30",
+      "end": "22:30",
+      "kind": "practise",
+      "title": "Practise: Bit Manipulation",
+      "detail": "Solve 3 more Easy Bit Manipulation problems",
+      "concept_id": "concept:bit_manipulation",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=problems"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-09",
+    "weekday": "Wednesday",
+    "sessions": [
+     {
+      "day": "2026-12-09",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "review",
+      "title": "Review",
+      "detail": "Say last week's answers out loud again \u2014 your question bank on Today",
+      "concept_id": null,
+      "link": "/"
+     },
+     {
+      "day": "2026-12-09",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: SQL Queries",
+      "detail": "Part 2 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:sql_queries",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-10",
+    "weekday": "Thursday",
+    "sessions": [
+     {
+      "day": "2026-12-10",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "learn",
+      "title": "Learn: Transactions and ACID",
+      "detail": "Part 3 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:transactions_acid",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-10",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: SQL Queries",
+      "detail": "Part 3 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:sql_queries",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-11",
+    "weekday": "Friday",
+    "sessions": [
+     {
+      "day": "2026-12-11",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "learn",
+      "title": "Learn: Transactions and ACID",
+      "detail": "Part 4 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:transactions_acid",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-11",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: SQL Queries",
+      "detail": "Part 4 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:sql_queries",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-12",
+    "weekday": "Saturday",
+    "sessions": [
+     {
+      "day": "2026-12-12",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "practise",
+      "title": "Practise: Time Complexity",
+      "detail": "Solve 3 more Easy Time Complexity problems",
+      "concept_id": "concept:time_complexity",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=problems"
+     },
+     {
+      "day": "2026-12-12",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "interview",
+      "title": "Goal interview",
+      "detail": "Checks what you studied this week; the plan moves with what it shows",
+      "concept_id": null,
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=interviews"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-14",
+    "weekday": "Monday",
+    "sessions": [
+     {
+      "day": "2026-12-14",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "learn",
+      "title": "Learn: Transactions and ACID",
+      "detail": "Part 5 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:transactions_acid",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-14",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: SQL Queries",
+      "detail": "Part 5 of 5 \u00b7 about 5 h in all",
+      "concept_id": "concept:sql_queries",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-14",
+      "start": "21:30",
+      "end": "22:30",
+      "kind": "learn",
+      "title": "Learn: Database Replication",
+      "detail": "Part 1 of 8 \u00b7 about 8 h in all",
+      "concept_id": "concept:database_replication",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-15",
+    "weekday": "Tuesday",
+    "sessions": [
+     {
+      "day": "2026-12-15",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "learn",
+      "title": "Learn: Motivation and Role Fit",
+      "detail": "Part 1 of 3 \u00b7 about 3 h in all",
+      "concept_id": "concept:motivation_and_role_fit",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-15",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: Database Replication",
+      "detail": "Part 2 of 8 \u00b7 about 8 h in all",
+      "concept_id": "concept:database_replication",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     },
+     {
+      "day": "2026-12-15",
+      "start": "21:30",
+      "end": "22:30",
+      "kind": "practise",
+      "title": "Practise: Amortized Analysis",
+      "detail": "Solve 3 more Easy Amortized Analysis problems",
+      "concept_id": "concept:amortized_analysis",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=problems"
+     }
+    ]
+   },
+   {
+    "day": "2026-12-16",
+    "weekday": "Wednesday",
+    "sessions": [
+     {
+      "day": "2026-12-16",
+      "start": "19:00",
+      "end": "20:00",
+      "kind": "review",
+      "title": "Review",
+      "detail": "Say last week's answers out loud again \u2014 your question bank on Today",
+      "concept_id": null,
+      "link": "/"
+     },
+     {
+      "day": "2026-12-16",
+      "start": "20:15",
+      "end": "21:15",
+      "kind": "learn",
+      "title": "Learn: Motivation and Role Fit",
+      "detail": "Part 2 of 3 \u00b7 about 3 h in all",
+      "concept_id": "concept:motivation_and_role_fit",
+      "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=roadmap&view=path"
+     }
+    ]
+   }
+  ],
+  "mix": {
+   "learn": 20,
+   "practise": 4,
+   "interview": 2,
+   "review": 2
+  },
+  "note": "At your pace (0 h of plan a week, against 14 planned) the plan ends around 4 Feb 2029, 100.9 weeks after your deadline. Meeting the deadline needs about 45.1 hours a week for the work left."
+ },
+ "sources": [
+  {
+   "module": "M04",
+   "name": "Skill graph",
+   "ok": true,
+   "note": "8 topics measured"
+  },
+  {
+   "module": "M01",
+   "name": "Resume",
+   "ok": false,
+   "note": "Resume claims can't be read right now."
+  },
+  {
+   "module": "M03",
+   "name": "Coding profiles",
+   "ok": false,
+   "note": "Coding-profile practice can't be read right now."
+  },
+  {
+   "module": "M06",
+   "name": "Interviews",
+   "ok": true,
+   "note": "8 interviews"
+  }
+ ]
+}

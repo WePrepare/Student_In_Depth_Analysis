@@ -1,0 +1,121 @@
+{
+ "candidate_id": "22e2e000-0000-4000-8000-0000000000f8",
+ "disposition": "coaching",
+ "how_to_read": "This card compares you with your own earlier answers only. It is not a score or a level, nobody else is shown, and a measure marked \"not measured\" means there was nothing to count, not a low result.",
+ "answers": {
+  "spoken": 0,
+  "needed_for_baseline": 3,
+  "needed_for_recheck": 6
+ },
+ "baseline": null,
+ "latest": null,
+ "changes": [],
+ "changes_note": "Your baseline appears after 3 spoken answers; you have 0. Nothing here counts against you.",
+ "habits": {
+  "seen": [],
+  "steady": []
+ },
+ "focus": null,
+ "path": [
+  {
+   "stage": "foundation",
+   "title": "Foundation",
+   "blurb": "The basics of saying it clearly: answer first, keep it short, leave silent beats, buy thinking time.",
+   "drills": [
+    {
+     "id": "answer_first",
+     "name": "Answer first",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "sixty_seconds",
+     "name": "Sixty seconds",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "pause_dont_fill",
+     "name": "Pause, don't fill",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "buy_thinking_time",
+     "name": "Buy thinking time",
+     "attempts": 0,
+     "done": false
+    }
+   ]
+  },
+  {
+   "stage": "intermediate",
+   "title": "Building",
+   "blurb": "Thinking out loud, weighing options, asking before answering, saying you do not know and what you would do.",
+   "drills": [
+    {
+     "id": "clarify_first",
+     "name": "Clarify first",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "think_aloud",
+     "name": "Think aloud",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "trade_off",
+     "name": "Trade-off",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "i_dont_know_but",
+     "name": "I don't know, but",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "re_answer",
+     "name": "Re-answer",
+     "attempts": 0,
+     "done": false
+    }
+   ]
+  },
+  {
+   "stage": "advanced",
+   "title": "Under pressure",
+   "blurb": "Telling a project story with numbers, holding your thread when cut in on, and answering against a clock.",
+   "drills": [
+    {
+     "id": "tell_the_project",
+     "name": "Tell the project",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "hold_the_floor",
+     "name": "Hold the floor",
+     "attempts": 0,
+     "done": false
+    },
+    {
+     "id": "under_the_clock",
+     "name": "Under the clock",
+     "attempts": 0,
+     "done": false
+    }
+   ]
+  }
+ ],
+ "drills_done": 0,
+ "drills_total": 12,
+ "next_drill": {
+  "id": "answer_first",
+  "name": "Answer first",
+  "why": "The next one on the path you have not tried yet."
+ }
+}

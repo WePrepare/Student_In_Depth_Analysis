@@ -1,0 +1,8 @@
+{
+ "measure": "time_to_first_word_ms",
+ "label": "Time to first word (ms)",
+ "segments": [],
+ "answers": 0,
+ "not_measured": 0,
+ "disposition": "coaching"
+}

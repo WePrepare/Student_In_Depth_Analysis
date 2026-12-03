@@ -1,0 +1,96 @@
+{
+  "module": "M24",
+  "name": "Student In-Depth Analysis",
+  "spec": "plan_in_depth/M24_Student_In_Depth_Analysis.md",
+  "repo": "https://github.com/WePrepare/Student_In_Depth_Analysis",
+  "owner": "TBD",
+  "phase": "4",
+  "ports": {
+    "backend": 8124,
+    "frontend": 5224
+  },
+  "core": {
+    "repo": "https://github.com/WePrepare/Platform_Core",
+    "version": "v0.43.2"
+  },
+
+  "_comment_depends_on": [
+    "M24 writes the Fortnight and Monthly Reports by READING what every module already knows about a student;",
+    "it never writes evidence. Each source is optional: a module that is down narrows the report and is named",
+    "in it, it never stops it. M04 is the spine: without it a report can still be written, but only as the",
+    "two-page light edition. M21 delivers the notification; without it the report still publishes.",
+    "Override any base_url without editing this file: M04_BASE_URL=http://..."
+  ],
+  "depends_on": [
+    {
+      "module": "M04",
+      "name": "Skill Graph & MNEMOS Memory",
+      "repo": "https://github.com/WePrepare/Memory",
+      "reason": "every topic's state, its history, what blocks what, and when the student joined",
+      "on_missing": "Your skill graph didn't answer, so this report can't compare topics. The full one returns next time.",
+      "base_url": "http://127.0.0.1:8104",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M06",
+      "name": "Mock Interview Engine",
+      "repo": "https://github.com/WePrepare/Mock_Interview_Engine",
+      "reason": "the interviews in the window: what held, what broke, the student's own words",
+      "on_missing": "Your interviews didn't answer, so this report says nothing about them this time.",
+      "base_url": "http://127.0.0.1:8106",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M10",
+      "name": "Aptitude / OA Engine",
+      "repo": "https://github.com/WePrepare/Aptitude_OA_Engine",
+      "reason": "aptitude sections taken in the window",
+      "on_missing": "Aptitude is shown as not measured this time.",
+      "base_url": "http://127.0.0.1:8110",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M17",
+      "name": "Communication Coach",
+      "repo": "https://github.com/WePrepare/Communication_Coach",
+      "reason": "how the student sounds over time, the next drill, prescriptions kept and skipped",
+      "on_missing": "How you sounded is left out this time.",
+      "base_url": "http://127.0.0.1:8117",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M20",
+      "name": "Course Viva",
+      "repo": "https://github.com/WePrepare/Course_Viva",
+      "reason": "vivas on the student's own courses",
+      "on_missing": "Vivas are left out this time.",
+      "base_url": "http://127.0.0.1:8120",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M21",
+      "name": "Rovix",
+      "repo": "https://github.com/WePrepare/Rovix",
+      "reason": "the notification that a report is ready",
+      "on_missing": "The report is published without a notification; it still shows on Today.",
+      "base_url": "http://127.0.0.1:8121",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M22",
+      "name": "Follow Your Goal",
+      "repo": "https://github.com/WePrepare/Follow_Your_Goal",
+      "reason": "the goal, its plan and pace, and readiness for the goal and for other roles",
+      "on_missing": "Without your goal, this report can't say how far you are from it or which roles fit.",
+      "base_url": "http://127.0.0.1:8122",
+      "health_path": "/health",
+      "required": false
+    }
+  ]
+}

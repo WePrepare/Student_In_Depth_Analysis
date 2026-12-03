@@ -1,0 +1,100 @@
+{
+ "goals": [
+  {
+   "id": "c31a5a08-b6ec-4791-9aca-bd68d4675ae5",
+   "title": "Backend Developer",
+   "role_id": "backend_engineer",
+   "role": "Backend Developer",
+   "category": "backend",
+   "status": "active",
+   "priority": 2,
+   "target_level": "interview_ready",
+   "target_label": "Interview-ready",
+   "deadline": "2027-03-01",
+   "hours_per_week": 14.0,
+   "stack": {
+    "backend_stack": "python_fastapi",
+    "database": [
+     "postgresql",
+     "redis"
+    ],
+    "cloud": "aws"
+   },
+   "stack_label": "Python + FastAPI \u00b7 PostgreSQL \u00b7 Redis \u00b7 AWS",
+   "slots": [
+    "backend_stack",
+    "database",
+    "cloud"
+   ],
+   "version": 1,
+   "counters": {
+    "goal": 1,
+    "stack": 1,
+    "graph": 1,
+    "roadmap": 1,
+    "interview": 1
+   },
+   "created_at": "2026-11-15T12:52:29.230144",
+   "updated_at": "2026-11-15T12:52:29.230144",
+   "outside_scope": null,
+   "readiness": 1.0,
+   "next_action": {
+    "kind": "baseline",
+    "title": "Take your first goal interview",
+    "body": "A baseline across the role's areas tells the plan where you really stand.",
+    "link": "/goals/c31a5a08-b6ec-4791-9aca-bd68d4675ae5?tab=interviews&start=default"
+   },
+   "feasibility": "over",
+   "gaps": 0,
+   "hours_left": 566.8
+  }
+ ],
+ "shared": [],
+ "shared_hours_saved": 0.0,
+ "week": {
+  "hours": 14.0,
+  "plan": [
+   {
+    "concept_id": "concept:relational_model",
+    "name": "The Relational Model",
+    "hours": 3.0,
+    "goals": [
+     "Backend Developer"
+    ],
+    "status": "not_started",
+    "band": "medium"
+   },
+   {
+    "concept_id": "concept:teamwork_and_collaboration",
+    "name": "Teamwork and Collaboration",
+    "hours": 3.0,
+    "goals": [
+     "Backend Developer"
+    ],
+    "status": "not_started",
+    "band": "low"
+   },
+   {
+    "concept_id": "concept:normalisation",
+    "name": "Normalisation",
+    "hours": 4.0,
+    "goals": [
+     "Backend Developer"
+    ],
+    "status": "not_started",
+    "band": "low"
+   },
+   {
+    "concept_id": "concept:learning_from_failure",
+    "name": "Learning from Failure",
+    "hours": 4.0,
+    "goals": [
+     "Backend Developer"
+    ],
+    "status": "not_started",
+    "band": "low"
+   }
+  ]
+ },
+ "profile_role": null
+}

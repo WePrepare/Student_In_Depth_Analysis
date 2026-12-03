@@ -1,0 +1,122 @@
+{
+ "versions": [
+  {
+   "number": 1,
+   "counters": {
+    "goal": 1,
+    "stack": 1,
+    "graph": 1,
+    "roadmap": 1,
+    "interview": 1
+   },
+   "change_kind": "created",
+   "reason": "Goal set",
+   "summary": {
+    "competencies": 120,
+    "readiness": 1.0,
+    "notes": [
+     "Target: Interview-ready \u2014 Solid on the core: you could sit the interview this week."
+    ]
+   },
+   "role": "Backend Developer",
+   "stack_label": "Python + FastAPI \u00b7 PostgreSQL \u00b7 Redis \u00b7 AWS",
+   "target_level": "interview_ready",
+   "deadline": "2027-03-01",
+   "readiness": 1.0,
+   "total_hours": 566.8,
+   "ontology_version": "1.0",
+   "catalogue_version": "2026.11.12",
+   "created_at": "2026-11-15T12:52:29.230144"
+  }
+ ],
+ "events": [
+  {
+   "id": "ed4ea632-39a2-473c-bce5-bb7fc0f73704",
+   "type": "INTERVIEW_CONFIG_CHANGED",
+   "goal_id": "c31a5a08-b6ec-4791-9aca-bd68d4675ae5",
+   "payload": {
+    "config_id": "52e0d89b-dbd2-4dd2-9461-8350302a2dae",
+    "series": "85ee3843-b2f9-4d2c-a959-ff2688ef9952",
+    "version": 1,
+    "mix": {
+     "backend": 30,
+     "databases": 15,
+     "dsa": 15,
+     "system_design": 12,
+     "devops": 6,
+     "operating_systems": 5,
+     "networking": 5,
+     "behavioural": 12
+    },
+    "mode": "role"
+   },
+   "source": "M22",
+   "at": "2026-11-15T12:52:29.245445"
+  },
+  {
+   "id": "fbc671b5-bbd1-4288-86de-3f22c1bd36f3",
+   "type": "GOAL_CREATED",
+   "goal_id": "c31a5a08-b6ec-4791-9aca-bd68d4675ae5",
+   "payload": {
+    "role_id": "backend_engineer",
+    "stack": {
+     "backend_stack": "python_fastapi",
+     "database": [
+      "postgresql",
+      "redis"
+     ],
+     "cloud": "aws"
+    },
+    "target_level": "interview_ready"
+   },
+   "source": "M22",
+   "at": "2026-11-15T12:52:29.245445"
+  }
+ ],
+ "workflows": [
+  {
+   "id": "851f59be-556a-425e-874a-fe7b076b94d9",
+   "workflow": "create_goal",
+   "status": "committed",
+   "steps": [
+    {
+     "step": "understand",
+     "agent": "Goal Understanding",
+     "status": "ok",
+     "ms": 0,
+     "summary": "backend_engineer (student)"
+    },
+    {
+     "step": "analysis",
+     "agent": "Role Intelligence + Knowledge Graph + Candidate Profiling + Roadmap Planning",
+     "status": "ok",
+     "ms": 12,
+     "summary": "120 competencies, 10 milestones, readiness 1%"
+    },
+    {
+     "step": "duplicate_check",
+     "agent": "Goal Understanding",
+     "status": "ok",
+     "ms": 0,
+     "summary": ""
+    },
+    {
+     "step": "validate",
+     "agent": "Validation",
+     "status": "ok",
+     "ms": 0,
+     "summary": "6 checks passed"
+    },
+    {
+     "step": "commit",
+     "agent": "Commit",
+     "status": "ok",
+     "ms": 22,
+     "summary": "goal c31a5a08-b6ec-4791-9aca-bd68d4675ae5 v1"
+    }
+   ],
+   "started_at": "2026-11-15T12:52:29.209618",
+   "error": null
+  }
+ ]
+}

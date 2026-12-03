@@ -1,0 +1,202 @@
+{
+ "session_id": "692e3dac-eff3-4ac1-a5cd-7980f2cd60a1",
+ "kind": "mock",
+ "mode": "practice",
+ "status": "ended",
+ "end_reason": "ended_by_student",
+ "started_at": "2026-11-18T15:37:20.901392Z",
+ "ended_at": "2026-11-18T15:37:32.045874Z",
+ "minutes_used": 0.2,
+ "minutes_planned": 10,
+ "framing": "A short warm-up. Nothing here counts against you \u2014 come back for a full session.",
+ "questions": [
+  {
+   "question": "Your team is debugging a deadlock that occurs only when two worker threads update separate files and then signal each other. Explain how the difference between process-level and thread-level isolation affects the likelihood of such a deadlock.",
+   "source": "m05_draft",
+   "scored": false,
+   "not_scored_reason": "A newly written practice question nobody has reviewed yet, so it is not scored \u2014 the notes show what a strong answer covers.",
+   "scoring_status": "not_scored",
+   "exchanges": [
+    {
+     "role": "interviewer",
+     "text": "Hi, I'm Aditi. We'll keep this practical. Let's start with something easy. Your team is debugging a deadlock that occurs only when two worker threads update separate files and then signal each other. Explain how the difference between process-level and thread-level isolation affects the likelihood of such a deadlock.",
+     "move": null,
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "A process has its own address space; threads share the process's memory but each has its own stack and registers.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "1b719693-25ea-5c35-8798-88016015ddd9",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "Can you describe what must happen with the locks on those shared buffers for the deadlock to arise?",
+     "move": "probe_missing",
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "Context switching between threads is cheaper because the address space does not change, so no TLB flush is needed.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "1b834ad9-f25e-5580-9486-610829e897f8",
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "interviewer",
+     "text": "Could you say that a little differently? I want to make sure I follow.",
+     "move": "clarify",
+     "depth": 0,
+     "turn_id": null,
+     "retry": false,
+     "unsure": []
+    },
+    {
+     "role": "candidate",
+     "text": "A deadlock needs mutual exclusion, hold and wait, no preemption and circular wait; breaking any one prevents it.",
+     "move": null,
+     "depth": 0,
+     "turn_id": "98cf2d99-fef4-585c-a7a5-cf3d4f4ba326",
+     "retry": false,
+     "unsure": []
+    }
+   ],
+   "depth_reached": 0,
+   "break_depth": null,
+   "ceiling": null,
+   "hints_used": 0,
+   "strong_answer_covers": [
+    "Threads share the same address space, so mutexes protecting file buffers are visible to both, making circular wait possible.",
+    "Separate processes would need explicit IPC mechanisms; each would have its own file descriptor table, reducing accidental sharing of locks.",
+    "Even with processes, deadlock can still happen if they coordinate via OS-level locks, but the scope of resources is narrower."
+   ],
+   "asked_by": "Aditi, Infrastructure Engineer",
+   "steelman_claim": null,
+   "steelman_reply": null,
+   "steelman_feedback": [],
+   "retried": false,
+   "moved_on": false,
+   "skipped": null,
+   "feedback": [],
+   "concept_id": "concept:process_vs_thread",
+   "topic": "",
+   "turn_id": "1b719693-25ea-5c35-8798-88016015ddd9",
+   "went_well": [],
+   "went_wrong": [],
+   "unsupported": [],
+   "contradictions": [],
+   "corrected": null,
+   "outcome": "no_answer",
+   "outcome_words": "No attempt",
+   "misconception": null,
+   "how_it_went": [
+    "right as far as it went: ask about what it did not reach",
+    "could be read two ways: clarify",
+    "no attempt at the question"
+   ],
+   "one_strong_answer": "Because threads live in the same address space, any synchronization primitive\u2014like a mutex around a file buffer\u2014is shared automatically. If thread A locks file X then waits for a lock on file Y held by thread B, while thread B does the opposite, they form a circular wait and deadlock. With separate processes, each has its own virtual memory and its own file descriptor table, so they would only contend for a lock if they explicitly used a named semaphore or lock file. Thus, thread-level isolation makes it easier to inadvertently create a circular wait, whereas process isolation forces the designers to use explicit inter-process communication, reducing the chance of accidental deadlocks.",
+   "strong_answer_reviewed": false,
+   "study": [
+    "Be ready to cover: Threads share the same address space, so mutexes protecting file buffers are visible to both, making circular wait possible.",
+    "Be ready to cover: Separate processes would need explicit IPC mechanisms; each would have its own file descriptor table, reducing accidental sharing of locks."
+   ],
+   "last_time": null,
+   "question_key": "q:7364008c-aeb4-5e1a-99ff-922d558bc08b",
+   "starred": false,
+   "flagged": false,
+   "claim_check": null,
+   "status": "partial",
+   "status_label": "Partly correct",
+   "status_detail": "Part of a strong answer was there; part was missing.",
+   "status_qualifier": null,
+   "key_points": [
+    {
+     "statement": "Threads share the same address space, so mutexes protecting file buffers are visible to both, making circular wait possible.",
+     "covered": false
+    },
+    {
+     "statement": "Separate processes would need explicit IPC mechanisms; each would have its own file descriptor table, reducing accidental sharing of locks.",
+     "covered": false
+    },
+    {
+     "statement": "Even with processes, deadlock can still happen if they coordinate via OS-level locks, but the scope of resources is narrower.",
+     "covered": false
+    }
+   ],
+   "writeup": {
+    "headline": "You identified the shared address space and the deadlock conditions, but did not connect them to the file locks or explain how process isolation changes the risk.",
+    "strengths": [
+     {
+      "point": "You correctly distinguished process and thread memory models.",
+      "evidence": "A process has its own address space; threads share the process's memory but each has its own stack and registers.",
+      "fix": ""
+     },
+     {
+      "point": "You correctly named the four conditions needed for deadlock.",
+      "evidence": "A deadlock needs mutual exclusion, hold and wait, no preemption and circular wait; breaking any one prevents it.",
+      "fix": ""
+     }
+    ],
+    "gaps": [
+     {
+      "point": "You did not explain that shared memory makes mutexes protecting file buffers visible to both threads, which enables the circular wait.",
+      "evidence": "A deadlock needs mutual exclusion, hold and wait, no preemption and circular wait; breaking any one prevents it.",
+      "fix": "Explain the concrete sequence: thread A locks file X and waits for file Y, while thread B locks file Y and waits for file X. Because both threads share the same address space, they can see and wait on the same mutexes, so the circular wait forms."
+     },
+     {
+      "point": "You did not explain how separate processes change the situation.",
+      "evidence": "A process has its own address space; threads share the process's memory but each has its own stack and registers.",
+      "fix": "State that separate processes have their own file descriptor tables and do not automatically share in-memory mutexes. They would need explicit IPC such as named semaphores or lock files to contend for the same resource."
+     },
+     {
+      "point": "You did not note that process isolation reduces but does not eliminate deadlock risk.",
+      "evidence": "",
+      "fix": "Add that processes can still deadlock if they coordinate through OS-level locks, such as file locks or named semaphores, but the scope of shared resources is narrower and accidental sharing is less likely."
+     }
+    ],
+    "misconception": "",
+    "correction": "",
+    "model_answer": "Threads in one process share an address space, so a mutex protecting a file buffer is visible to every thread in that process. If thread A locks file X and waits for file Y while thread B locks file Y and waits for file X, the circular wait produces deadlock. Separate processes have their own file descriptor tables and do not automatically share in-memory mutexes; they must use explicit IPC such as named semaphores or lock files to contend for the same resource. Process isolation therefore reduces accidental deadlocks, but deadlock is still possible when processes coordinate through OS-level locks.",
+    "next_steps": [
+     "Write out the exact lock-and-wait sequence for thread A and thread B using the two files.",
+     "For each of the four deadlock conditions, identify which one your two-thread scenario satisfies.",
+     "Compare the same scenario across two processes: list what is shared by default and what requires explicit IPC."
+    ],
+    "model": "minimaxai/minimax-m3.1-flash"
+   }
+  }
+ ],
+ "your_questions": [],
+ "your_questions_feedback": [],
+ "plan_changes": [],
+ "notes": [],
+ "summary": {
+  "held": [],
+  "gaps": [],
+  "corrected": [],
+  "repeated_misconceptions": [],
+  "unsupported_claims": [],
+  "topics": [],
+  "communication": [],
+  "status_counts": {
+   "partial": 1
+  },
+  "focus": [
+   "process vs thread \u2014 partly correct"
+  ]
+ },
+ "writeups": "ready",
+ "goal_line": "Toward Backend Developer: this interview asked about 1 of the 80 topics your goal still needs (Processes and Threads). 88 days to go.",
+ "persona_note": "The interviewer's manner never changes the standard: a friendly interviewer and a bar-raiser judge the same answer against the same rubric. Practice checks each answer once rather than three times, so it is less precise \u2014 not more generous."
+}

@@ -1,0 +1,692 @@
+{
+ "role": "Backend Developer",
+ "stack": {
+  "backend_stack": "java_spring",
+  "database": [
+   "postgresql",
+   "redis"
+  ],
+  "cloud": "aws"
+ },
+ "stack_label": "Java + Spring Boot \u00b7 PostgreSQL \u00b7 Redis \u00b7 AWS",
+ "competencies": 120,
+ "by_tier": {
+  "core": 69,
+  "stack": 5,
+  "supporting": 39,
+  "foundation": 7
+ },
+ "shared": [
+  {
+   "concept_id": "concept:api_design",
+   "name": "API Design",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:caching_strategies",
+   "name": "Caching Strategies",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:authentication",
+   "name": "Authentication",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:authorization",
+   "name": "Authorization and Access Control",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:message_queues",
+   "name": "Message Queues and Asynchronous Processing",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:microservices",
+   "name": "Microservices",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:event_driven_architecture",
+   "name": "Event-Driven Architecture",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:rate_limiting",
+   "name": "Rate Limiting and Throttling",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:graphql",
+   "name": "GraphQL",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:web_application_security",
+   "name": "Web Application Security",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:aggregation_and_grouping",
+   "name": "Aggregation and Grouping",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:conflict_resolution",
+   "name": "Conflict Resolution",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:data_modelling",
+   "name": "Data Modelling",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:indexing",
+   "name": "Database Indexing",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:joins",
+   "name": "Joins",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:learning_from_failure",
+   "name": "Learning from Failure",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:motivation_and_role_fit",
+   "name": "Motivation and Role Fit",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:normalisation",
+   "name": "Normalisation",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:ownership_and_accountability",
+   "name": "Ownership and Accountability",
+   "with": [
+    "Backend Developer"
+   ]
+  },
+  {
+   "concept_id": "concept:postgresql",
+   "name": "PostgreSQL",
+   "with": [
+    "Backend Developer"
+   ]
+  }
+ ],
+ "readiness": {
+  "score": 1.0,
+  "demonstrated": 0.0,
+  "in_progress": 2.3,
+  "claimed": 0.0,
+  "unassessed": 97.7,
+  "confidence": 0.002,
+  "prerequisites_in_place": 0.0,
+  "by_area": {
+   "backend": {
+    "weight": 0.327,
+    "demonstrated": 0,
+    "total": 12,
+    "readiness": 0.0,
+    "name": "Backend"
+   },
+   "databases": {
+    "weight": 0.148,
+    "demonstrated": 0,
+    "total": 15,
+    "readiness": 0.0,
+    "name": "Databases"
+   },
+   "behavioural": {
+    "weight": 0.118,
+    "demonstrated": 0,
+    "total": 13,
+    "readiness": 4.0,
+    "name": "Behavioural"
+   },
+   "system_design": {
+    "weight": 0.101,
+    "demonstrated": 0,
+    "total": 10,
+    "readiness": 0.0,
+    "name": "System design"
+   },
+   "devops": {
+    "weight": 0.059,
+    "demonstrated": 0,
+    "total": 10,
+    "readiness": 0.0,
+    "name": "DevOps"
+   },
+   "networking": {
+    "weight": 0.049,
+    "demonstrated": 0,
+    "total": 11,
+    "readiness": 0.0,
+    "name": "Networks"
+   },
+   "dsa": {
+    "weight": 0.148,
+    "demonstrated": 0,
+    "total": 30,
+    "readiness": 3.8,
+    "name": "DSA"
+   },
+   "operating_systems": {
+    "weight": 0.049,
+    "demonstrated": 0,
+    "total": 12,
+    "readiness": 0.0,
+    "name": "OS"
+   }
+  },
+  "explanation": [
+   "0% of the role's weight is demonstrated at your target in marked answers.",
+   "2% is measured but below target, and counts in proportion.",
+   "98% has not been assessed yet and counts nothing \u2014 not zero skill, just no evidence.",
+   "Furthest behind: Backend at 0%."
+  ]
+ },
+ "roadmap": {
+  "total_hours": 566.8,
+  "feasibility": "open",
+  "note": "About 567 hours of work: roughly 95 weeks at 6 hours a week.",
+  "milestones": [
+   {
+    "index": 1,
+    "title": "Databases and Behavioural: Java and 13 more",
+    "areas": [
+     "databases",
+     "behavioural",
+     "system_design",
+     "backend",
+     "networking"
+    ],
+    "concepts": [
+     "concept:java_language",
+     "concept:relational_model",
+     "concept:teamwork_and_collaboration",
+     "concept:transactions_acid",
+     "concept:sql_queries",
+     "concept:database_replication",
+     "concept:motivation_and_role_fit",
+     "concept:learning_from_failure",
+     "concept:ownership_and_accountability",
+     "concept:joins",
+     "concept:osi_and_tcp_ip_model",
+     "concept:conflict_resolution",
+     "concept:postgresql",
+     "concept:aggregation_and_grouping"
+    ],
+    "hours": 61.0,
+    "starts_week": 1,
+    "ends_week": 11,
+    "due": "2027-02-12",
+    "done": 0
+   },
+   {
+    "index": 2,
+    "title": "Backend and Networks: Continuous Integration and Delivery and 11 more",
+    "areas": [
+     "backend",
+     "networking",
+     "system_design",
+     "devops"
+    ],
+    "concepts": [
+     "concept:ci_cd",
+     "concept:consistency_models",
+     "concept:ip_addressing",
+     "concept:tcp_vs_udp",
+     "concept:http_and_rest",
+     "concept:api_design",
+     "concept:caching_strategies",
+     "concept:authentication",
+     "concept:authorization",
+     "concept:spring_boot",
+     "concept:rate_limiting",
+     "concept:web_application_security"
+    ],
+    "hours": 60.8,
+    "starts_week": 11,
+    "ends_week": 21,
+    "due": "2027-04-24",
+    "done": 0
+   },
+   {
+    "index": 3,
+    "title": "Databases and System design: GraphQL and 13 more",
+    "areas": [
+     "databases",
+     "system_design",
+     "behavioural",
+     "devops",
+     "backend"
+    ],
+    "concepts": [
+     "concept:graphql",
+     "concept:load_balancing",
+     "concept:scalability",
+     "concept:redis",
+     "concept:availability_and_reliability",
+     "concept:leadership_and_initiative",
+     "concept:customer_focus",
+     "concept:integrity_and_ethics",
+     "concept:adaptability_and_learning",
+     "concept:prioritisation_under_pressure",
+     "concept:observability",
+     "concept:functional_dependencies",
+     "concept:normalisation",
+     "concept:data_modelling"
+    ],
+    "hours": 60.6,
+    "starts_week": 21,
+    "ends_week": 31,
+    "due": "2027-07-04",
+    "done": 0
+   },
+   {
+    "index": 4,
+    "title": "DSA and Behavioural: High-Level System Design and 11 more",
+    "areas": [
+     "dsa",
+     "behavioural",
+     "networking",
+     "system_design",
+     "databases"
+    ],
+    "concepts": [
+     "concept:high_level_design",
+     "concept:nosql_vs_relational",
+     "concept:dns",
+     "concept:https_and_tls",
+     "concept:answer_structuring",
+     "concept:quantifying_impact",
+     "concept:project_storytelling",
+     "concept:control_flow",
+     "concept:arrays",
+     "concept:two_pointers",
+     "concept:queues",
+     "concept:strings"
+    ],
+    "hours": 57.2,
+    "starts_week": 31,
+    "ends_week": 40,
+    "due": "2027-09-09",
+    "done": 0
+   },
+   {
+    "index": 5,
+    "title": "OS and DSA: Stacks and 13 more",
+    "areas": [
+     "operating_systems",
+     "dsa",
+     "networking",
+     "databases",
+     "devops",
+     "system_design"
+    ],
+    "concepts": [
+     "concept:stacks",
+     "concept:tcp_reliability",
+     "concept:congestion_control",
+     "concept:deployment_strategies",
+     "concept:variables_and_types",
+     "concept:abstraction_and_interfaces",
+     "concept:pointers_and_references",
+     "concept:memory_management",
+     "concept:process_vs_thread",
+     "concept:concurrency_synchronisation",
+     "concept:concurrency_control",
+     "concept:isolation_levels",
+     "concept:virtual_memory",
+     "concept:paging_and_segmentation"
+    ],
+    "hours": 63.4,
+    "starts_week": 40,
+    "ends_week": 51,
+    "due": "2027-11-21",
+    "done": 0
+   },
+   {
+    "index": 6,
+    "title": "DevOps and OS: Linked Lists and 11 more",
+    "areas": [
+     "devops",
+     "operating_systems",
+     "dsa"
+    ],
+    "concepts": [
+     "concept:linked_lists",
+     "concept:process_scheduling",
+     "concept:deadlocks",
+     "concept:virtualisation_and_containers",
+     "concept:cloud_fundamentals",
+     "concept:aws",
+     "concept:infrastructure_as_code",
+     "concept:file_systems",
+     "concept:linux_fundamentals",
+     "concept:docker",
+     "concept:kubernetes",
+     "concept:inter_process_communication"
+    ],
+    "hours": 58.4,
+    "starts_week": 51,
+    "ends_week": 61,
+    "due": "2028-01-29",
+    "done": 0
+   },
+   {
+    "index": 7,
+    "title": "Backend and Networks: Message Queues and Asynchronous Processing and 12 more",
+    "areas": [
+     "backend",
+     "networking",
+     "system_design",
+     "dsa",
+     "operating_systems"
+    ],
+    "concepts": [
+     "concept:message_queues",
+     "concept:microservices",
+     "concept:event_driven_architecture",
+     "concept:distributed_systems_fundamentals",
+     "concept:fault_tolerance",
+     "concept:routing",
+     "concept:subnetting",
+     "concept:sockets",
+     "concept:union_find",
+     "concept:prefix_sums",
+     "concept:bit_manipulation",
+     "concept:solid_principles",
+     "concept:context_switching"
+    ],
+    "hours": 59.2,
+    "starts_week": 61,
+    "ends_week": 71,
+    "due": "2028-04-07",
+    "done": 0
+   },
+   {
+    "index": 8,
+    "title": "DSA and Databases: System Calls and 11 more",
+    "areas": [
+     "dsa",
+     "databases",
+     "operating_systems",
+     "system_design"
+    ],
+    "concepts": [
+     "concept:system_calls",
+     "concept:page_replacement",
+     "concept:functions_and_scope",
+     "concept:recursion",
+     "concept:trees",
+     "concept:indexing",
+     "concept:query_optimisation",
+     "concept:dynamic_programming",
+     "concept:tree_traversals",
+     "concept:backtracking",
+     "concept:tries",
+     "concept:design_patterns"
+    ],
+    "hours": 59.8,
+    "starts_week": 71,
+    "ends_week": 81,
+    "due": "2028-06-15",
+    "done": 0
+   }
+  ]
+ },
+ "interview_mix": {
+  "backend": 30,
+  "databases": 15,
+  "dsa": 15,
+  "system_design": 12,
+  "devops": 6,
+  "operating_systems": 5,
+  "networking": 5,
+  "behavioural": 12
+ },
+ "questions": {
+  "available": false
+ },
+ "areas": {
+  "backend": {
+   "name": "Backend engineering",
+   "short": "Backend",
+   "track": "backend_verbal",
+   "weight": 0.3,
+   "concepts": [
+    "concept:api_design",
+    "concept:caching_strategies",
+    "concept:authentication",
+    "concept:authorization",
+    "concept:java_language",
+    "concept:message_queues",
+    "concept:microservices",
+    "concept:spring_boot",
+    "concept:event_driven_architecture",
+    "concept:rate_limiting",
+    "concept:graphql",
+    "concept:web_application_security"
+   ],
+   "count": 12
+  },
+  "databases": {
+   "name": "Databases and SQL",
+   "short": "Databases",
+   "track": "dbms_verbal",
+   "weight": 0.15,
+   "concepts": [
+    "concept:aggregation_and_grouping",
+    "concept:data_modelling",
+    "concept:indexing",
+    "concept:joins",
+    "concept:normalisation",
+    "concept:postgresql",
+    "concept:redis",
+    "concept:sql_queries",
+    "concept:relational_model",
+    "concept:transactions_acid",
+    "concept:concurrency_control",
+    "concept:functional_dependencies",
+    "concept:isolation_levels",
+    "concept:nosql_vs_relational",
+    "concept:query_optimisation"
+   ],
+   "count": 15
+  },
+  "dsa": {
+   "name": "Data structures and algorithms",
+   "short": "DSA",
+   "track": "dsa_verbal",
+   "weight": 0.15,
+   "concepts": [
+    "concept:arrays",
+    "concept:binary_search",
+    "concept:binary_search_trees",
+    "concept:graph_traversal_bfs",
+    "concept:graph_traversal_dfs",
+    "concept:dynamic_programming",
+    "concept:graphs_representation",
+    "concept:greedy",
+    "concept:hashing",
+    "concept:heaps",
+    "concept:linked_lists",
+    "concept:queues",
+    "concept:recursion",
+    "concept:sliding_window",
+    "concept:sorting",
+    "concept:space_complexity",
+    "concept:stacks",
+    "concept:strings",
+    "concept:time_complexity",
+    "concept:tree_traversals",
+    "concept:trees",
+    "concept:two_pointers",
+    "concept:amortized_analysis",
+    "concept:backtracking",
+    "concept:bit_manipulation",
+    "concept:prefix_sums",
+    "concept:shortest_paths",
+    "concept:topological_sort",
+    "concept:tries",
+    "concept:union_find",
+    "concept:control_flow",
+    "concept:functions_and_scope",
+    "concept:pointers_and_references",
+    "concept:variables_and_types"
+   ],
+   "count": 34
+  },
+  "system_design": {
+   "name": "System design",
+   "short": "System design",
+   "track": "system_design_verbal",
+   "weight": 0.12,
+   "concepts": [
+    "concept:availability_and_reliability",
+    "concept:consistency_models",
+    "concept:database_replication",
+    "concept:high_level_design",
+    "concept:load_balancing",
+    "concept:low_level_design",
+    "concept:database_sharding",
+    "concept:scalability",
+    "concept:distributed_systems_fundamentals",
+    "concept:fault_tolerance",
+    "concept:abstraction_and_interfaces",
+    "concept:design_patterns",
+    "concept:solid_principles"
+   ],
+   "count": 13
+  },
+  "behavioural": {
+   "name": "Behavioural and HR",
+   "short": "Behavioural",
+   "track": "behavioural",
+   "weight": 0.12,
+   "concepts": [
+    "concept:conflict_resolution",
+    "concept:learning_from_failure",
+    "concept:motivation_and_role_fit",
+    "concept:ownership_and_accountability",
+    "concept:answer_structuring",
+    "concept:project_storytelling",
+    "concept:teamwork_and_collaboration",
+    "concept:adaptability_and_learning",
+    "concept:customer_focus",
+    "concept:integrity_and_ethics",
+    "concept:leadership_and_initiative",
+    "concept:prioritisation_under_pressure",
+    "concept:quantifying_impact"
+   ],
+   "count": 13
+  },
+  "devops": {
+   "name": "DevOps and cloud",
+   "short": "DevOps",
+   "track": "devops_verbal",
+   "weight": 0.06,
+   "concepts": [
+    "concept:aws",
+    "concept:cloud_fundamentals",
+    "concept:ci_cd",
+    "concept:docker",
+    "concept:linux_fundamentals",
+    "concept:observability",
+    "concept:deployment_strategies",
+    "concept:infrastructure_as_code",
+    "concept:kubernetes",
+    "concept:virtualisation_and_containers"
+   ],
+   "count": 10
+  },
+  "operating_systems": {
+   "name": "Operating systems",
+   "short": "OS",
+   "track": "os_verbal",
+   "weight": 0.05,
+   "concepts": [
+    "concept:process_scheduling",
+    "concept:deadlocks",
+    "concept:memory_management",
+    "concept:paging_and_segmentation",
+    "concept:process_vs_thread",
+    "concept:concurrency_synchronisation",
+    "concept:virtual_memory",
+    "concept:context_switching",
+    "concept:file_systems",
+    "concept:inter_process_communication",
+    "concept:page_replacement",
+    "concept:system_calls"
+   ],
+   "count": 12
+  },
+  "networking": {
+   "name": "Computer networks",
+   "short": "Networks",
+   "track": "cn_verbal",
+   "weight": 0.05,
+   "concepts": [
+    "concept:dns",
+    "concept:http_and_rest",
+    "concept:https_and_tls",
+    "concept:ip_addressing",
+    "concept:osi_and_tcp_ip_model",
+    "concept:tcp_vs_udp",
+    "concept:congestion_control",
+    "concept:routing",
+    "concept:sockets",
+    "concept:subnetting",
+    "concept:tcp_reliability"
+   ],
+   "count": 11
+  }
+ }
+}

@@ -1,0 +1,3805 @@
+{
+ "items": [
+  {
+   "concept_id": "concept:relational_model",
+   "name": "The Relational Model",
+   "area": "databases",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 35.5,
+   "band": "medium",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Databases \u00b7 core",
+    "Unlocks Data Modelling, Functional Dependencies, Database Indexing and 3 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:teamwork_and_collaboration",
+   "name": "Teamwork and Collaboration",
+   "area": "behavioural",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 21.5,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Behavioural \u00b7 core",
+    "Unlocks Conflict Resolution"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:sql_queries",
+   "name": "SQL Queries",
+   "area": "databases",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 20.3,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:relational_model"
+   ],
+   "waiting_on": [
+    "concept:relational_model"
+   ],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Databases \u00b7 core",
+    "Unlocks Aggregation and Grouping, Joins, PostgreSQL"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:transactions_acid",
+   "name": "Transactions and ACID",
+   "area": "databases",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 20.3,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:relational_model"
+   ],
+   "waiting_on": [
+    "concept:relational_model"
+   ],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Databases \u00b7 core",
+    "Unlocks Concurrency Control, Consistency in Distributed Systems, Database Replication"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:database_replication",
+   "name": "Database Replication",
+   "area": "system_design",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 19.4,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:transactions_acid"
+   ],
+   "waiting_on": [
+    "concept:transactions_acid"
+   ],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "System design \u00b7 core",
+    "Unlocks Availability and Reliability, Consistency in Distributed Systems, Partitioning and Sharding"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:learning_from_failure",
+   "name": "Learning from Failure",
+   "area": "behavioural",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 18.7,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Behavioural \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:motivation_and_role_fit",
+   "name": "Motivation and Role Fit",
+   "area": "behavioural",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 18.7,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Behavioural \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:ownership_and_accountability",
+   "name": "Ownership and Accountability",
+   "area": "behavioural",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 18.7,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Behavioural \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:joins",
+   "name": "Joins",
+   "area": "databases",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 16.1,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:sql_queries"
+   ],
+   "waiting_on": [
+    "concept:sql_queries"
+   ],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Databases \u00b7 core",
+    "Unlocks Query Optimisation"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:osi_and_tcp_ip_model",
+   "name": "Network Layer Models",
+   "area": "networking",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 14.7,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Networks \u00b7 core",
+    "Unlocks DNS, IP Addressing, Load Balancing and 1 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:aggregation_and_grouping",
+   "name": "Aggregation and Grouping",
+   "area": "databases",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 14.0,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:sql_queries"
+   ],
+   "waiting_on": [
+    "concept:sql_queries"
+   ],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Databases \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:conflict_resolution",
+   "name": "Conflict Resolution",
+   "area": "behavioural",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 14.0,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:teamwork_and_collaboration"
+   ],
+   "waiting_on": [
+    "concept:teamwork_and_collaboration"
+   ],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Behavioural \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:postgresql",
+   "name": "PostgreSQL",
+   "area": "databases",
+   "tier": "stack",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 14.0,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:sql_queries"
+   ],
+   "waiting_on": [
+    "concept:sql_queries"
+   ],
+   "shared_with": [],
+   "milestone": 1,
+   "why": [
+    "Databases \u00b7 PostgreSQL (your stack)"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:api_design",
+   "name": "API Design",
+   "area": "backend",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 100.0,
+   "band": "high",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:http_and_rest"
+   ],
+   "waiting_on": [
+    "concept:http_and_rest"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Backend \u00b7 core",
+    "Asked for in 1 of 1 postings for this role",
+    "Unlocks FastAPI, GraphQL, High-Level System Design and 3 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:caching_strategies",
+   "name": "Caching Strategies",
+   "area": "backend",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 60.6,
+   "band": "high",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:http_and_rest"
+   ],
+   "waiting_on": [
+    "concept:http_and_rest"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Backend \u00b7 core",
+    "Unlocks Rate Limiting and Throttling, Redis, Scalability"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:authentication",
+   "name": "Authentication",
+   "area": "backend",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 40.4,
+   "band": "medium",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:http_and_rest"
+   ],
+   "waiting_on": [
+    "concept:http_and_rest"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Backend \u00b7 core",
+    "Unlocks Authorization and Access Control"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:authorization",
+   "name": "Authorization and Access Control",
+   "area": "backend",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 35.1,
+   "band": "medium",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:authentication"
+   ],
+   "waiting_on": [
+    "concept:authentication"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Backend \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:rate_limiting",
+   "name": "Rate Limiting and Throttling",
+   "area": "backend",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 24.2,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:api_design",
+    "concept:caching_strategies"
+   ],
+   "waiting_on": [
+    "concept:api_design",
+    "concept:caching_strategies"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Backend \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:graphql",
+   "name": "GraphQL",
+   "area": "backend",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 17.5,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:api_design"
+   ],
+   "waiting_on": [
+    "concept:api_design"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Backend \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:web_application_security",
+   "name": "Web Application Security",
+   "area": "backend",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 17.5,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:http_and_rest"
+   ],
+   "waiting_on": [
+    "concept:http_and_rest"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Backend \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:http_and_rest",
+   "name": "HTTP and REST",
+   "area": "networking",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 13.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:tcp_vs_udp"
+   ],
+   "waiting_on": [
+    "concept:tcp_vs_udp"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Networks \u00b7 core",
+    "Unlocks API Design, Authentication, Caching Strategies and 4 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:ci_cd",
+   "name": "Continuous Integration and Delivery",
+   "area": "devops",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 13.5,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "DevOps \u00b7 core",
+    "Unlocks Deployment Strategies"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:consistency_models",
+   "name": "Consistency in Distributed Systems",
+   "area": "system_design",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 13.4,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:database_replication",
+    "concept:transactions_acid"
+   ],
+   "waiting_on": [
+    "concept:database_replication",
+    "concept:transactions_acid"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "System design \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:ip_addressing",
+   "name": "IP Addressing",
+   "area": "networking",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 10.0,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:osi_and_tcp_ip_model"
+   ],
+   "waiting_on": [
+    "concept:osi_and_tcp_ip_model"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Networks \u00b7 core",
+    "Unlocks Cloud Computing Fundamentals, Routing, Subnetting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:tcp_vs_udp",
+   "name": "TCP and UDP",
+   "area": "networking",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 10.0,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:osi_and_tcp_ip_model"
+   ],
+   "waiting_on": [
+    "concept:osi_and_tcp_ip_model"
+   ],
+   "shared_with": [],
+   "milestone": 2,
+   "why": [
+    "Networks \u00b7 core",
+    "Unlocks HTTP and REST, Sockets, TCP Reliability"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:normalisation",
+   "name": "Normalisation",
+   "area": "databases",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 21.5,
+   "band": "low",
+   "effort_hours": 6.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:functional_dependencies"
+   ],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Databases \u00b7 core",
+    "Unlocks Data Modelling",
+    "What it builds on is already in place, so it should come faster"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:scalability",
+   "name": "Scalability",
+   "area": "system_design",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 17.4,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:caching_strategies",
+    "concept:load_balancing"
+   ],
+   "waiting_on": [
+    "concept:caching_strategies",
+    "concept:load_balancing"
+   ],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "System design \u00b7 core",
+    "Unlocks Availability and Reliability, High-Level System Design"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:data_modelling",
+   "name": "Data Modelling",
+   "area": "databases",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 16.1,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:normalisation",
+    "concept:relational_model"
+   ],
+   "waiting_on": [
+    "concept:normalisation",
+    "concept:relational_model"
+   ],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Databases \u00b7 core",
+    "Unlocks High-Level System Design"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:load_balancing",
+   "name": "Load Balancing",
+   "area": "system_design",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 15.4,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:http_and_rest",
+    "concept:osi_and_tcp_ip_model"
+   ],
+   "waiting_on": [
+    "concept:http_and_rest",
+    "concept:osi_and_tcp_ip_model"
+   ],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "System design \u00b7 core",
+    "Unlocks Scalability"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:redis",
+   "name": "Redis",
+   "area": "databases",
+   "tier": "stack",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 14.0,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:caching_strategies"
+   ],
+   "waiting_on": [
+    "concept:caching_strategies"
+   ],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Databases \u00b7 Redis (your stack)"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:availability_and_reliability",
+   "name": "Availability and Reliability",
+   "area": "system_design",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 13.4,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:database_replication",
+    "concept:scalability"
+   ],
+   "waiting_on": [
+    "concept:database_replication",
+    "concept:scalability"
+   ],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "System design \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:high_level_design",
+   "name": "High-Level System Design",
+   "area": "system_design",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 13.4,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:api_design",
+    "concept:data_modelling",
+    "concept:scalability"
+   ],
+   "waiting_on": [
+    "concept:api_design",
+    "concept:data_modelling",
+    "concept:scalability"
+   ],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "System design \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:adaptability_and_learning",
+   "name": "Adaptability and Learning Agility",
+   "area": "behavioural",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 9.4,
+   "band": "low",
+   "effort_hours": 1.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Behavioural \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:customer_focus",
+   "name": "Customer Focus",
+   "area": "behavioural",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 9.4,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Behavioural \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:integrity_and_ethics",
+   "name": "Integrity and Ethics",
+   "area": "behavioural",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 9.4,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Behavioural \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:leadership_and_initiative",
+   "name": "Leadership and Initiative",
+   "area": "behavioural",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 9.4,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Behavioural \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:prioritisation_under_pressure",
+   "name": "Prioritising Under Pressure",
+   "area": "behavioural",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 9.4,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Behavioural \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:observability",
+   "name": "Monitoring, Logging and Observability",
+   "area": "devops",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 8.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:http_and_rest"
+   ],
+   "waiting_on": [
+    "concept:http_and_rest"
+   ],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "DevOps \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:functional_dependencies",
+   "name": "Functional Dependencies",
+   "area": "databases",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 8.1,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:relational_model"
+   ],
+   "waiting_on": [
+    "concept:relational_model"
+   ],
+   "shared_with": [],
+   "milestone": 3,
+   "why": [
+    "Databases \u00b7 supporting",
+    "Unlocks Normalisation"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:project_storytelling",
+   "name": "Talking About Your Projects",
+   "area": "behavioural",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 14.0,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:answer_structuring",
+    "concept:quantifying_impact"
+   ],
+   "waiting_on": [
+    "concept:answer_structuring"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Behavioural \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:arrays",
+   "name": "Arrays",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 13.5,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:control_flow"
+   ],
+   "waiting_on": [
+    "concept:control_flow"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Binary Search, Dynamic Programming, Graph Representation and 9 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:quantifying_impact",
+   "name": "Quantifying Impact",
+   "area": "behavioural",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 8.1,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:answer_structuring"
+   ],
+   "waiting_on": [
+    "concept:answer_structuring"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Behavioural \u00b7 supporting",
+    "Unlocks Talking About Your Projects"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:queues",
+   "name": "Queues",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 7.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays"
+   ],
+   "waiting_on": [
+    "concept:arrays"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Breadth-First Search"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:strings",
+   "name": "Strings",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 7.8,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays"
+   ],
+   "waiting_on": [
+    "concept:arrays"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Tries"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:two_pointers",
+   "name": "Two Pointers",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 7.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays"
+   ],
+   "waiting_on": [
+    "concept:arrays"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Sliding Window"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:nosql_vs_relational",
+   "name": "NoSQL and When to Use It",
+   "area": "databases",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 7.0,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:relational_model"
+   ],
+   "waiting_on": [
+    "concept:relational_model"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Databases \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:dns",
+   "name": "DNS",
+   "area": "networking",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.9,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:osi_and_tcp_ip_model"
+   ],
+   "waiting_on": [
+    "concept:osi_and_tcp_ip_model"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Networks \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:https_and_tls",
+   "name": "HTTPS and TLS",
+   "area": "networking",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.9,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:http_and_rest"
+   ],
+   "waiting_on": [
+    "concept:http_and_rest"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Networks \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:stacks",
+   "name": "Stacks",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays"
+   ],
+   "waiting_on": [
+    "concept:arrays"
+   ],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "DSA \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:control_flow",
+   "name": "Control Flow",
+   "area": "dsa",
+   "tier": "foundation",
+   "status": "not_started",
+   "current": null,
+   "target": 0.52,
+   "gap": 1.0,
+   "priority": 5.1,
+   "band": "low",
+   "effort_hours": 1.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Comes before Time Complexity, Space Complexity",
+    "Unlocks Arrays, Functions and Scope, Time Complexity"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:answer_structuring",
+   "name": "Structuring an Answer",
+   "area": "behavioural",
+   "tier": "core",
+   "status": "in_progress",
+   "current": 0.5,
+   "target": 0.62,
+   "gap": 0.194,
+   "priority": 4.7,
+   "band": "low",
+   "effort_hours": 0.8,
+   "confidence": 0.0,
+   "last_evaluated": "2026-11-15T09:17:44.644215Z",
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Behavioural \u00b7 core",
+    "Unlocks Talking About Your Projects, Quantifying Impact"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:abstraction_and_interfaces",
+   "name": "Abstraction and Interfaces",
+   "area": "system_design",
+   "tier": "foundation",
+   "status": "not_started",
+   "current": null,
+   "target": 0.52,
+   "gap": 1.0,
+   "priority": 4.6,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Comes before Low-Level Design",
+    "Unlocks Low-Level Design, SOLID Principles"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:variables_and_types",
+   "name": "Variables and Types",
+   "area": "dsa",
+   "tier": "foundation",
+   "status": "not_started",
+   "current": null,
+   "target": 0.52,
+   "gap": 1.0,
+   "priority": 4.6,
+   "band": "low",
+   "effort_hours": 1.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 4,
+   "why": [
+    "Comes before Linked Lists",
+    "Unlocks Bit Manipulation, Pointers and References"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:process_vs_thread",
+   "name": "Processes and Threads",
+   "area": "operating_systems",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 12.3,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:memory_management"
+   ],
+   "waiting_on": [
+    "concept:memory_management"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "OS \u00b7 core",
+    "Unlocks Synchronisation, Context Switching, Inter-process Communication and 4 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:isolation_levels",
+   "name": "Isolation Levels",
+   "area": "databases",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 9.4,
+   "band": "low",
+   "effort_hours": 3.6,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:concurrency_control"
+   ],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "Databases \u00b7 supporting",
+    "What it builds on is already in place, so it should come faster"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:memory_management",
+   "name": "Memory Management",
+   "area": "operating_systems",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 8.9,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:pointers_and_references"
+   ],
+   "waiting_on": [
+    "concept:pointers_and_references"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "OS \u00b7 core",
+    "Unlocks File Systems, Processes and Threads, Virtual Memory"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:concurrency_synchronisation",
+   "name": "Synchronisation",
+   "area": "operating_systems",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 8.9,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:process_vs_thread"
+   ],
+   "waiting_on": [
+    "concept:process_vs_thread"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "OS \u00b7 core",
+    "Unlocks Concurrency Control, Deadlocks, Distributed Systems Fundamentals"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:concurrency_control",
+   "name": "Concurrency Control",
+   "area": "databases",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 8.1,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:concurrency_synchronisation",
+    "concept:transactions_acid"
+   ],
+   "waiting_on": [
+    "concept:concurrency_synchronisation",
+    "concept:transactions_acid"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "Databases \u00b7 supporting",
+    "Unlocks Isolation Levels"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:virtual_memory",
+   "name": "Virtual Memory",
+   "area": "operating_systems",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 8.0,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:memory_management"
+   ],
+   "waiting_on": [
+    "concept:memory_management"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "OS \u00b7 core",
+    "Unlocks Paging and Segmentation, Virtual Machines and Containers"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:paging_and_segmentation",
+   "name": "Paging and Segmentation",
+   "area": "operating_systems",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 7.1,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:virtual_memory"
+   ],
+   "waiting_on": [
+    "concept:virtual_memory"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "OS \u00b7 core",
+    "Unlocks Page Replacement"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:linked_lists",
+   "name": "Linked Lists",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:pointers_and_references"
+   ],
+   "waiting_on": [
+    "concept:pointers_and_references"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "DSA \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:congestion_control",
+   "name": "Congestion Control",
+   "area": "networking",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 4.6,
+   "band": "low",
+   "effort_hours": 3.6,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:tcp_reliability"
+   ],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "Networks \u00b7 supporting",
+    "What it builds on is already in place, so it should come faster"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:tcp_reliability",
+   "name": "TCP Reliability",
+   "area": "networking",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 4.5,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:tcp_vs_udp"
+   ],
+   "waiting_on": [
+    "concept:tcp_vs_udp"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "Networks \u00b7 supporting",
+    "Unlocks Congestion Control, Distributed Systems Fundamentals"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:deployment_strategies",
+   "name": "Deployment Strategies",
+   "area": "devops",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 4.4,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:ci_cd"
+   ],
+   "waiting_on": [
+    "concept:ci_cd"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "DevOps \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:pointers_and_references",
+   "name": "Pointers and References",
+   "area": "dsa",
+   "tier": "foundation",
+   "status": "not_started",
+   "current": null,
+   "target": 0.52,
+   "gap": 1.0,
+   "priority": 3.8,
+   "band": "low",
+   "effort_hours": 1.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:variables_and_types"
+   ],
+   "waiting_on": [
+    "concept:variables_and_types"
+   ],
+   "shared_with": [],
+   "milestone": 5,
+   "why": [
+    "Comes before Linked Lists",
+    "Unlocks Linked Lists, Memory Management, Trees"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:message_queues",
+   "name": "Message Queues and Asynchronous Processing",
+   "area": "backend",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 50.9,
+   "band": "medium",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:api_design",
+    "concept:inter_process_communication"
+   ],
+   "waiting_on": [
+    "concept:api_design"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "Backend \u00b7 core",
+    "Unlocks Distributed Systems Fundamentals, Event-Driven Architecture, Microservices"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:cloud_fundamentals",
+   "name": "Cloud Computing Fundamentals",
+   "area": "devops",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 11.4,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:ip_addressing",
+    "concept:virtualisation_and_containers"
+   ],
+   "waiting_on": [
+    "concept:ip_addressing"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "DevOps \u00b7 core",
+    "Unlocks Amazon Web Services, Infrastructure as Code"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:docker",
+   "name": "Docker",
+   "area": "devops",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 10.1,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:linux_fundamentals",
+    "concept:virtualisation_and_containers"
+   ],
+   "waiting_on": [
+    "concept:linux_fundamentals"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "DevOps \u00b7 core",
+    "Unlocks Kubernetes"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:linux_fundamentals",
+   "name": "Linux and the Command Line",
+   "area": "devops",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 10.1,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:file_systems",
+    "concept:process_vs_thread"
+   ],
+   "waiting_on": [
+    "concept:process_vs_thread"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "DevOps \u00b7 core",
+    "Unlocks Docker"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:aws",
+   "name": "Amazon Web Services",
+   "area": "devops",
+   "tier": "stack",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 8.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:cloud_fundamentals"
+   ],
+   "waiting_on": [
+    "concept:cloud_fundamentals"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "DevOps \u00b7 AWS (your stack)"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:process_scheduling",
+   "name": "CPU Scheduling",
+   "area": "operating_systems",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.2,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:process_vs_thread"
+   ],
+   "waiting_on": [
+    "concept:process_vs_thread"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "OS \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:deadlocks",
+   "name": "Deadlocks",
+   "area": "operating_systems",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.2,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:concurrency_synchronisation"
+   ],
+   "waiting_on": [
+    "concept:concurrency_synchronisation"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "OS \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:virtualisation_and_containers",
+   "name": "Virtual Machines and Containers",
+   "area": "devops",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 5.7,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:process_vs_thread",
+    "concept:virtual_memory"
+   ],
+   "waiting_on": [
+    "concept:process_vs_thread",
+    "concept:virtual_memory"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "DevOps \u00b7 supporting",
+    "Unlocks Cloud Computing Fundamentals, Docker"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:infrastructure_as_code",
+   "name": "Infrastructure as Code",
+   "area": "devops",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 4.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:cloud_fundamentals"
+   ],
+   "waiting_on": [
+    "concept:cloud_fundamentals"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "DevOps \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:kubernetes",
+   "name": "Kubernetes",
+   "area": "devops",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 4.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:docker"
+   ],
+   "waiting_on": [
+    "concept:docker"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "DevOps \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:file_systems",
+   "name": "File Systems",
+   "area": "operating_systems",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.5,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:memory_management"
+   ],
+   "waiting_on": [
+    "concept:memory_management"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "OS \u00b7 supporting",
+    "Unlocks Linux and the Command Line"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:inter_process_communication",
+   "name": "Inter-process Communication",
+   "area": "operating_systems",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.5,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:process_vs_thread"
+   ],
+   "waiting_on": [
+    "concept:process_vs_thread"
+   ],
+   "shared_with": [],
+   "milestone": 6,
+   "why": [
+    "OS \u00b7 supporting",
+    "Unlocks Message Queues and Asynchronous Processing"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:python_language",
+   "name": "Python",
+   "area": "backend",
+   "tier": "stack",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 40.4,
+   "band": "medium",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:functions_and_scope"
+   ],
+   "waiting_on": [
+    "concept:functions_and_scope"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Backend \u00b7 Python + FastAPI (your stack)",
+    "Unlocks FastAPI"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:fastapi",
+   "name": "FastAPI",
+   "area": "backend",
+   "tier": "stack",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 35.1,
+   "band": "medium",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:api_design",
+    "concept:python_language"
+   ],
+   "waiting_on": [
+    "concept:api_design",
+    "concept:python_language"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Backend \u00b7 Python + FastAPI (your stack)"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:microservices",
+   "name": "Microservices",
+   "area": "backend",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 35.1,
+   "band": "medium",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:api_design",
+    "concept:message_queues"
+   ],
+   "waiting_on": [
+    "concept:api_design",
+    "concept:message_queues"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Backend \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:event_driven_architecture",
+   "name": "Event-Driven Architecture",
+   "area": "backend",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 24.2,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:message_queues"
+   ],
+   "waiting_on": [
+    "concept:message_queues"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Backend \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:indexing",
+   "name": "Database Indexing",
+   "area": "databases",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 18.2,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:relational_model",
+    "concept:trees"
+   ],
+   "waiting_on": [
+    "concept:relational_model",
+    "concept:trees"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Databases \u00b7 core",
+    "Unlocks Partitioning and Sharding, Query Optimisation"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:recursion",
+   "name": "Recursion",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 11.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:functions_and_scope"
+   ],
+   "waiting_on": [
+    "concept:functions_and_scope"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Backtracking, Dynamic Programming, Depth-First Search and 2 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:trees",
+   "name": "Trees",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 10.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:pointers_and_references",
+    "concept:recursion"
+   ],
+   "waiting_on": [
+    "concept:pointers_and_references",
+    "concept:recursion"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Binary Search Trees, Database Indexing, Tree Traversals and 1 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:fault_tolerance",
+   "name": "Fault Tolerance and Resilience",
+   "area": "system_design",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 8.9,
+   "band": "low",
+   "effort_hours": 3.6,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:distributed_systems_fundamentals"
+   ],
+   "waiting_on": [],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "System design \u00b7 supporting",
+    "What it builds on is already in place, so it should come faster"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:distributed_systems_fundamentals",
+   "name": "Distributed Systems Fundamentals",
+   "area": "system_design",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 7.7,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:concurrency_synchronisation",
+    "concept:message_queues",
+    "concept:tcp_reliability"
+   ],
+   "waiting_on": [
+    "concept:concurrency_synchronisation",
+    "concept:message_queues"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "System design \u00b7 supporting",
+    "Unlocks Fault Tolerance and Resilience"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:routing",
+   "name": "Routing",
+   "area": "networking",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:ip_addressing"
+   ],
+   "waiting_on": [
+    "concept:ip_addressing"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Networks \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:sockets",
+   "name": "Sockets",
+   "area": "networking",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:tcp_vs_udp"
+   ],
+   "waiting_on": [
+    "concept:tcp_vs_udp"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Networks \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:subnetting",
+   "name": "Subnetting",
+   "area": "networking",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:ip_addressing"
+   ],
+   "waiting_on": [
+    "concept:ip_addressing"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Networks \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:functions_and_scope",
+   "name": "Functions and Scope",
+   "area": "dsa",
+   "tier": "foundation",
+   "status": "not_started",
+   "current": null,
+   "target": 0.52,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 1.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:control_flow"
+   ],
+   "waiting_on": [
+    "concept:control_flow"
+   ],
+   "shared_with": [],
+   "milestone": 7,
+   "why": [
+    "Comes before Recursion, Trees",
+    "Unlocks Python, Recursion"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:query_optimisation",
+   "name": "Query Optimisation",
+   "area": "databases",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 7.0,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:indexing",
+    "concept:joins"
+   ],
+   "waiting_on": [
+    "concept:indexing",
+    "concept:joins"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "Databases \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:dynamic_programming",
+   "name": "Dynamic Programming",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.8,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays",
+    "concept:recursion"
+   ],
+   "waiting_on": [
+    "concept:arrays",
+    "concept:recursion"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "DSA \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:tree_traversals",
+   "name": "Tree Traversals",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:recursion",
+    "concept:trees"
+   ],
+   "waiting_on": [
+    "concept:recursion",
+    "concept:trees"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "DSA \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:backtracking",
+   "name": "Backtracking",
+   "area": "dsa",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:recursion"
+   ],
+   "waiting_on": [
+    "concept:recursion"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "DSA \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:bit_manipulation",
+   "name": "Bit Manipulation",
+   "area": "dsa",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:variables_and_types"
+   ],
+   "waiting_on": [
+    "concept:variables_and_types"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "DSA \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:prefix_sums",
+   "name": "Prefix Sums",
+   "area": "dsa",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays"
+   ],
+   "waiting_on": [
+    "concept:arrays"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "DSA \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:tries",
+   "name": "Tries",
+   "area": "dsa",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:strings",
+    "concept:trees"
+   ],
+   "waiting_on": [
+    "concept:strings",
+    "concept:trees"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "DSA \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:union_find",
+   "name": "Union-Find",
+   "area": "dsa",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays"
+   ],
+   "waiting_on": [
+    "concept:arrays"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "DSA \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:solid_principles",
+   "name": "SOLID Principles",
+   "area": "system_design",
+   "tier": "foundation",
+   "status": "not_started",
+   "current": null,
+   "target": 0.52,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:abstraction_and_interfaces"
+   ],
+   "waiting_on": [
+    "concept:abstraction_and_interfaces"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "Comes before Low-Level Design",
+    "Unlocks Design Patterns, Low-Level Design"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:context_switching",
+   "name": "Context Switching",
+   "area": "operating_systems",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.1,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:process_vs_thread"
+   ],
+   "waiting_on": [
+    "concept:process_vs_thread"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "OS \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:page_replacement",
+   "name": "Page Replacement",
+   "area": "operating_systems",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.1,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:paging_and_segmentation"
+   ],
+   "waiting_on": [
+    "concept:paging_and_segmentation"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "OS \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:system_calls",
+   "name": "System Calls",
+   "area": "operating_systems",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.1,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:process_vs_thread"
+   ],
+   "waiting_on": [
+    "concept:process_vs_thread"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "OS \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:design_patterns",
+   "name": "Design Patterns",
+   "area": "system_design",
+   "tier": "foundation",
+   "status": "not_started",
+   "current": null,
+   "target": 0.52,
+   "gap": 1.0,
+   "priority": 3.0,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:solid_principles"
+   ],
+   "waiting_on": [
+    "concept:solid_principles"
+   ],
+   "shared_with": [],
+   "milestone": 8,
+   "why": [
+    "Comes before Low-Level Design",
+    "Unlocks Low-Level Design"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:low_level_design",
+   "name": "Low-Level Design",
+   "area": "system_design",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 13.4,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:abstraction_and_interfaces",
+    "concept:design_patterns",
+    "concept:solid_principles"
+   ],
+   "waiting_on": [
+    "concept:abstraction_and_interfaces",
+    "concept:design_patterns",
+    "concept:solid_principles"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "System design \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:database_sharding",
+   "name": "Partitioning and Sharding",
+   "area": "system_design",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 13.4,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:database_replication",
+    "concept:hashing",
+    "concept:indexing"
+   ],
+   "waiting_on": [
+    "concept:database_replication",
+    "concept:hashing",
+    "concept:indexing"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "System design \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:sorting",
+   "name": "Sorting",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 8.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays",
+    "concept:time_complexity"
+   ],
+   "waiting_on": [
+    "concept:arrays",
+    "concept:time_complexity"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Greedy Algorithms, Heaps"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:binary_search",
+   "name": "Binary Search",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 7.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays",
+    "concept:time_complexity"
+   ],
+   "waiting_on": [
+    "concept:arrays",
+    "concept:time_complexity"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Binary Search Trees"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:heaps",
+   "name": "Heaps",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 7.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays",
+    "concept:sorting"
+   ],
+   "waiting_on": [
+    "concept:arrays",
+    "concept:sorting"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Shortest Paths"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:binary_search_trees",
+   "name": "Binary Search Trees",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.8,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:binary_search",
+    "concept:trees"
+   ],
+   "waiting_on": [
+    "concept:binary_search",
+    "concept:trees"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:greedy",
+   "name": "Greedy Algorithms",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.8,
+   "band": "low",
+   "effort_hours": 8.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:sorting",
+    "concept:time_complexity"
+   ],
+   "waiting_on": [
+    "concept:sorting",
+    "concept:time_complexity"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:space_complexity",
+   "name": "Space Complexity",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.8,
+   "band": "low",
+   "effort_hours": 3.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:time_complexity"
+   ],
+   "waiting_on": [
+    "concept:time_complexity"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:amortized_analysis",
+   "name": "Amortized Analysis",
+   "area": "dsa",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:time_complexity"
+   ],
+   "waiting_on": [
+    "concept:time_complexity"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:hashing",
+   "name": "Hashing",
+   "area": "dsa",
+   "tier": "core",
+   "status": "in_progress",
+   "current": 0.712,
+   "target": 0.62,
+   "gap": 0.0,
+   "priority": 0.0,
+   "band": "low",
+   "effort_hours": 1.2,
+   "confidence": 0.109,
+   "last_evaluated": "2026-11-15T08:46:01.101731Z",
+   "prerequisites": [
+    "concept:arrays"
+   ],
+   "waiting_on": [
+    "concept:arrays"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Partitioning and Sharding, Graph Representation, Sliding Window"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:time_complexity",
+   "name": "Time Complexity",
+   "area": "dsa",
+   "tier": "core",
+   "status": "in_progress",
+   "current": 0.8,
+   "target": 0.62,
+   "gap": 0.0,
+   "priority": 0.0,
+   "band": "low",
+   "effort_hours": 0.8,
+   "confidence": 0.206,
+   "last_evaluated": "2026-11-15T08:47:05.316067Z",
+   "prerequisites": [
+    "concept:control_flow"
+   ],
+   "waiting_on": [
+    "concept:control_flow"
+   ],
+   "shared_with": [],
+   "milestone": 9,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Amortized Analysis, Binary Search, Greedy Algorithms and 2 more"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:graphs_representation",
+   "name": "Graph Representation",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 8.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:arrays",
+    "concept:hashing"
+   ],
+   "waiting_on": [
+    "concept:arrays",
+    "concept:hashing"
+   ],
+   "shared_with": [],
+   "milestone": 10,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Breadth-First Search, Depth-First Search"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:graph_traversal_bfs",
+   "name": "Breadth-First Search",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 7.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:graphs_representation",
+    "concept:queues"
+   ],
+   "waiting_on": [
+    "concept:graphs_representation",
+    "concept:queues"
+   ],
+   "shared_with": [],
+   "milestone": 10,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Shortest Paths"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:graph_traversal_dfs",
+   "name": "Depth-First Search",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 7.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:graphs_representation",
+    "concept:recursion"
+   ],
+   "waiting_on": [
+    "concept:graphs_representation",
+    "concept:recursion"
+   ],
+   "shared_with": [],
+   "milestone": 10,
+   "why": [
+    "DSA \u00b7 core",
+    "Unlocks Topological Sort"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:sliding_window",
+   "name": "Sliding Window",
+   "area": "dsa",
+   "tier": "core",
+   "status": "not_started",
+   "current": null,
+   "target": 0.62,
+   "gap": 1.0,
+   "priority": 6.8,
+   "band": "low",
+   "effort_hours": 5.0,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:hashing",
+    "concept:two_pointers"
+   ],
+   "waiting_on": [
+    "concept:hashing",
+    "concept:two_pointers"
+   ],
+   "shared_with": [],
+   "milestone": 10,
+   "why": [
+    "DSA \u00b7 core"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:shortest_paths",
+   "name": "Shortest Paths",
+   "area": "dsa",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:graph_traversal_bfs",
+    "concept:heaps"
+   ],
+   "waiting_on": [
+    "concept:graph_traversal_bfs",
+    "concept:heaps"
+   ],
+   "shared_with": [],
+   "milestone": 10,
+   "why": [
+    "DSA \u00b7 supporting"
+   ],
+   "reassess": false
+  },
+  {
+   "concept_id": "concept:topological_sort",
+   "name": "Topological Sort",
+   "area": "dsa",
+   "tier": "supporting",
+   "status": "not_started",
+   "current": null,
+   "target": 0.56,
+   "gap": 1.0,
+   "priority": 3.4,
+   "band": "low",
+   "effort_hours": 4.8,
+   "confidence": 0.0,
+   "last_evaluated": null,
+   "prerequisites": [
+    "concept:graph_traversal_dfs"
+   ],
+   "waiting_on": [
+    "concept:graph_traversal_dfs"
+   ],
+   "shared_with": [],
+   "milestone": 10,
+   "why": [
+    "DSA \u00b7 supporting"
+   ],
+   "reassess": false
+  }
+ ],
+ "milestones": [
+  {
+   "index": 1,
+   "title": "Databases and Behavioural: The Relational Model and 12 more",
+   "areas": [
+    "databases",
+    "behavioural",
+    "system_design",
+    "networking"
+   ],
+   "concepts": [
+    "concept:relational_model",
+    "concept:teamwork_and_collaboration",
+    "concept:transactions_acid",
+    "concept:sql_queries",
+    "concept:database_replication",
+    "concept:motivation_and_role_fit",
+    "concept:learning_from_failure",
+    "concept:ownership_and_accountability",
+    "concept:joins",
+    "concept:osi_and_tcp_ip_model",
+    "concept:conflict_resolution",
+    "concept:postgresql",
+    "concept:aggregation_and_grouping"
+   ],
+   "hours": 58.0,
+   "starts_week": 1,
+   "ends_week": 5,
+   "due": "2027-01-01",
+   "done": 0
+  },
+  {
+   "index": 2,
+   "title": "Backend and Networks: Continuous Integration and Delivery and 11 more",
+   "areas": [
+    "backend",
+    "networking",
+    "system_design",
+    "devops"
+   ],
+   "concepts": [
+    "concept:ci_cd",
+    "concept:consistency_models",
+    "concept:ip_addressing",
+    "concept:tcp_vs_udp",
+    "concept:http_and_rest",
+    "concept:api_design",
+    "concept:caching_strategies",
+    "concept:authentication",
+    "concept:authorization",
+    "concept:rate_limiting",
+    "concept:web_application_security",
+    "concept:graphql"
+   ],
+   "hours": 60.6,
+   "starts_week": 5,
+   "ends_week": 9,
+   "due": "2027-01-31",
+   "done": 0
+  },
+  {
+   "index": 3,
+   "title": "System design and Databases: Load Balancing and 13 more",
+   "areas": [
+    "system_design",
+    "databases",
+    "behavioural",
+    "devops"
+   ],
+   "concepts": [
+    "concept:load_balancing",
+    "concept:scalability",
+    "concept:redis",
+    "concept:availability_and_reliability",
+    "concept:leadership_and_initiative",
+    "concept:customer_focus",
+    "concept:integrity_and_ethics",
+    "concept:adaptability_and_learning",
+    "concept:prioritisation_under_pressure",
+    "concept:observability",
+    "concept:functional_dependencies",
+    "concept:normalisation",
+    "concept:data_modelling",
+    "concept:high_level_design"
+   ],
+   "hours": 63.8,
+   "starts_week": 9,
+   "ends_week": 14,
+   "due": "2027-03-01",
+   "done": 0
+  },
+  {
+   "index": 4,
+   "title": "DSA and Behavioural: NoSQL and When to Use It and 13 more",
+   "areas": [
+    "dsa",
+    "behavioural",
+    "networking",
+    "databases",
+    "system_design"
+   ],
+   "concepts": [
+    "concept:nosql_vs_relational",
+    "concept:dns",
+    "concept:https_and_tls",
+    "concept:control_flow",
+    "concept:arrays",
+    "concept:two_pointers",
+    "concept:queues",
+    "concept:strings",
+    "concept:stacks",
+    "concept:answer_structuring",
+    "concept:quantifying_impact",
+    "concept:project_storytelling",
+    "concept:variables_and_types",
+    "concept:abstraction_and_interfaces"
+   ],
+   "hours": 59.0,
+   "starts_week": 14,
+   "ends_week": 18,
+   "due": "2027-03-01",
+   "done": 0
+  },
+  {
+   "index": 5,
+   "title": "OS and Networks: TCP Reliability and 11 more",
+   "areas": [
+    "operating_systems",
+    "networking",
+    "databases",
+    "dsa",
+    "devops"
+   ],
+   "concepts": [
+    "concept:tcp_reliability",
+    "concept:congestion_control",
+    "concept:deployment_strategies",
+    "concept:pointers_and_references",
+    "concept:memory_management",
+    "concept:process_vs_thread",
+    "concept:concurrency_synchronisation",
+    "concept:concurrency_control",
+    "concept:isolation_levels",
+    "concept:virtual_memory",
+    "concept:paging_and_segmentation",
+    "concept:linked_lists"
+   ],
+   "hours": 58.6,
+   "starts_week": 18,
+   "ends_week": 22,
+   "due": "2027-03-01",
+   "done": 0
+  },
+  {
+   "index": 6,
+   "title": "DevOps and OS: CPU Scheduling and 11 more",
+   "areas": [
+    "devops",
+    "operating_systems",
+    "backend"
+   ],
+   "concepts": [
+    "concept:process_scheduling",
+    "concept:deadlocks",
+    "concept:virtualisation_and_containers",
+    "concept:cloud_fundamentals",
+    "concept:aws",
+    "concept:infrastructure_as_code",
+    "concept:file_systems",
+    "concept:linux_fundamentals",
+    "concept:docker",
+    "concept:kubernetes",
+    "concept:inter_process_communication",
+    "concept:message_queues"
+   ],
+   "hours": 58.4,
+   "starts_week": 22,
+   "ends_week": 26,
+   "due": "2027-03-01",
+   "done": 0
+  },
+  {
+   "index": 7,
+   "title": "Backend and Networks: Microservices and 12 more",
+   "areas": [
+    "backend",
+    "networking",
+    "dsa",
+    "system_design",
+    "databases"
+   ],
+   "concepts": [
+    "concept:microservices",
+    "concept:event_driven_architecture",
+    "concept:distributed_systems_fundamentals",
+    "concept:fault_tolerance",
+    "concept:routing",
+    "concept:subnetting",
+    "concept:sockets",
+    "concept:functions_and_scope",
+    "concept:python_language",
+    "concept:fastapi",
+    "concept:recursion",
+    "concept:trees",
+    "concept:indexing"
+   ],
+   "hours": 63.4,
+   "starts_week": 26,
+   "ends_week": 31,
+   "due": "2027-03-01",
+   "done": 0
+  },
+  {
+   "index": 8,
+   "title": "DSA and OS: Query Optimisation and 12 more",
+   "areas": [
+    "dsa",
+    "operating_systems",
+    "system_design",
+    "databases"
+   ],
+   "concepts": [
+    "concept:query_optimisation",
+    "concept:dynamic_programming",
+    "concept:tree_traversals",
+    "concept:union_find",
+    "concept:prefix_sums",
+    "concept:bit_manipulation",
+    "concept:solid_principles",
+    "concept:backtracking",
+    "concept:tries",
+    "concept:context_switching",
+    "concept:system_calls",
+    "concept:page_replacement",
+    "concept:design_patterns"
+   ],
+   "hours": 58.6,
+   "starts_week": 31,
+   "ends_week": 35,
+   "due": "2027-03-01",
+   "done": 0
+  },
+  {
+   "index": 9,
+   "title": "DSA and System design: Low-Level Design and 10 more",
+   "areas": [
+    "dsa",
+    "system_design"
+   ],
+   "concepts": [
+    "concept:low_level_design",
+    "concept:time_complexity",
+    "concept:sorting",
+    "concept:binary_search",
+    "concept:heaps",
+    "concept:space_complexity",
+    "concept:greedy",
+    "concept:binary_search_trees",
+    "concept:amortized_analysis",
+    "concept:hashing",
+    "concept:database_sharding"
+   ],
+   "hours": 56.8,
+   "starts_week": 35,
+   "ends_week": 39,
+   "due": "2027-03-01",
+   "done": 0
+  },
+  {
+   "index": 10,
+   "title": "DSA: Graph Representation and 5 more",
+   "areas": [
+    "dsa"
+   ],
+   "concepts": [
+    "concept:graphs_representation",
+    "concept:graph_traversal_dfs",
+    "concept:graph_traversal_bfs",
+    "concept:sliding_window",
+    "concept:topological_sort",
+    "concept:shortest_paths"
+   ],
+   "hours": 29.6,
+   "starts_week": 39,
+   "ends_week": 41,
+   "due": "2027-03-01",
+   "done": 0
+  }
+ ],
+ "total_hours": 566.8,
+ "available_hours": 176.0,
+ "weeks_left": 12.6,
+ "feasibility": "over",
+ "feasibility_note": "567 hours of work but only 176 before your deadline. About 46 hours a week would fit it \u2014 or move the date, or aim for \u201cGet started\u201d first.",
+ "generated_at": "2026-12-03T16:52:30.313308Z",
+ "gaps": [],
+ "areas": {
+  "backend": {
+   "name": "Backend engineering",
+   "short": "Backend",
+   "track": "backend_verbal",
+   "weight": 0.3,
+   "concepts": [
+    "concept:api_design",
+    "concept:caching_strategies",
+    "concept:authentication",
+    "concept:authorization",
+    "concept:fastapi",
+    "concept:message_queues",
+    "concept:microservices",
+    "concept:python_language",
+    "concept:event_driven_architecture",
+    "concept:rate_limiting",
+    "concept:graphql",
+    "concept:web_application_security"
+   ],
+   "count": 12
+  },
+  "databases": {
+   "name": "Databases and SQL",
+   "short": "Databases",
+   "track": "dbms_verbal",
+   "weight": 0.15,
+   "concepts": [
+    "concept:aggregation_and_grouping",
+    "concept:data_modelling",
+    "concept:indexing",
+    "concept:joins",
+    "concept:normalisation",
+    "concept:postgresql",
+    "concept:redis",
+    "concept:sql_queries",
+    "concept:relational_model",
+    "concept:transactions_acid",
+    "concept:concurrency_control",
+    "concept:functional_dependencies",
+    "concept:isolation_levels",
+    "concept:nosql_vs_relational",
+    "concept:query_optimisation"
+   ],
+   "count": 15
+  },
+  "dsa": {
+   "name": "Data structures and algorithms",
+   "short": "DSA",
+   "track": "dsa_verbal",
+   "weight": 0.15,
+   "concepts": [
+    "concept:arrays",
+    "concept:binary_search",
+    "concept:binary_search_trees",
+    "concept:graph_traversal_bfs",
+    "concept:graph_traversal_dfs",
+    "concept:dynamic_programming",
+    "concept:graphs_representation",
+    "concept:greedy",
+    "concept:hashing",
+    "concept:heaps",
+    "concept:linked_lists",
+    "concept:queues",
+    "concept:recursion",
+    "concept:sliding_window",
+    "concept:sorting",
+    "concept:space_complexity",
+    "concept:stacks",
+    "concept:strings",
+    "concept:time_complexity",
+    "concept:tree_traversals",
+    "concept:trees",
+    "concept:two_pointers",
+    "concept:amortized_analysis",
+    "concept:backtracking",
+    "concept:bit_manipulation",
+    "concept:prefix_sums",
+    "concept:shortest_paths",
+    "concept:topological_sort",
+    "concept:tries",
+    "concept:union_find",
+    "concept:control_flow",
+    "concept:functions_and_scope",
+    "concept:pointers_and_references",
+    "concept:variables_and_types"
+   ],
+   "count": 34
+  },
+  "system_design": {
+   "name": "System design",
+   "short": "System design",
+   "track": "system_design_verbal",
+   "weight": 0.12,
+   "concepts": [
+    "concept:availability_and_reliability",
+    "concept:consistency_models",
+    "concept:database_replication",
+    "concept:high_level_design",
+    "concept:load_balancing",
+    "concept:low_level_design",
+    "concept:database_sharding",
+    "concept:scalability",
+    "concept:distributed_systems_fundamentals",
+    "concept:fault_tolerance",
+    "concept:abstraction_and_interfaces",
+    "concept:design_patterns",
+    "concept:solid_principles"
+   ],
+   "count": 13
+  },
+  "behavioural": {
+   "name": "Behavioural and HR",
+   "short": "Behavioural",
+   "track": "behavioural",
+   "weight": 0.12,
+   "concepts": [
+    "concept:conflict_resolution",
+    "concept:learning_from_failure",
+    "concept:motivation_and_role_fit",
+    "concept:ownership_and_accountability",
+    "concept:answer_structuring",
+    "concept:project_storytelling",
+    "concept:teamwork_and_collaboration",
+    "concept:adaptability_and_learning",
+    "concept:customer_focus",
+    "concept:integrity_and_ethics",
+    "concept:leadership_and_initiative",
+    "concept:prioritisation_under_pressure",
+    "concept:quantifying_impact"
+   ],
+   "count": 13
+  },
+  "devops": {
+   "name": "DevOps and cloud",
+   "short": "DevOps",
+   "track": "devops_verbal",
+   "weight": 0.06,
+   "concepts": [
+    "concept:aws",
+    "concept:cloud_fundamentals",
+    "concept:ci_cd",
+    "concept:docker",
+    "concept:linux_fundamentals",
+    "concept:observability",
+    "concept:deployment_strategies",
+    "concept:infrastructure_as_code",
+    "concept:kubernetes",
+    "concept:virtualisation_and_containers"
+   ],
+   "count": 10
+  },
+  "operating_systems": {
+   "name": "Operating systems",
+   "short": "OS",
+   "track": "os_verbal",
+   "weight": 0.05,
+   "concepts": [
+    "concept:process_scheduling",
+    "concept:deadlocks",
+    "concept:memory_management",
+    "concept:paging_and_segmentation",
+    "concept:process_vs_thread",
+    "concept:concurrency_synchronisation",
+    "concept:virtual_memory",
+    "concept:context_switching",
+    "concept:file_systems",
+    "concept:inter_process_communication",
+    "concept:page_replacement",
+    "concept:system_calls"
+   ],
+   "count": 12
+  },
+  "networking": {
+   "name": "Computer networks",
+   "short": "Networks",
+   "track": "cn_verbal",
+   "weight": 0.05,
+   "concepts": [
+    "concept:dns",
+    "concept:http_and_rest",
+    "concept:https_and_tls",
+    "concept:ip_addressing",
+    "concept:osi_and_tcp_ip_model",
+    "concept:tcp_vs_udp",
+    "concept:congestion_control",
+    "concept:routing",
+    "concept:sockets",
+    "concept:subnetting",
+    "concept:tcp_reliability"
+   ],
+   "count": 11
+  }
+ },
+ "marks": {},
+ "since_version": {
+  "number": 1,
+  "at": "2026-11-15T12:52:29.230144",
+  "changes": []
+ },
+ "version": 1
+}

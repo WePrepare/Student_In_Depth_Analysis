@@ -1,0 +1,4 @@
+{
+ "_error": 422,
+ "_body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"measure\"],\"msg\":\"Field required\",\"input\":null}]}"
+}

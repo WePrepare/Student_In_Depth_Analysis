@@ -1,0 +1,57 @@
+{
+ "candidate_id": "22e2e000-0000-4000-8000-0000000000f8",
+ "ontology_version": "1.0",
+ "series": [
+  {
+   "concept_id": "concept:hashing",
+   "name": "Hashing",
+   "points": [
+    {
+     "observed_at": "2026-11-15T08:46:01.101731",
+     "theta": 0.8673870653309931,
+     "se": 1.301443808802915,
+     "kind": "answer_scored",
+     "estimator_version": "1.0",
+     "ontology_version": "1.0"
+    }
+   ]
+  },
+  {
+   "concept_id": "concept:hashing_internals",
+   "name": "Hash Function Design",
+   "points": [
+    {
+     "observed_at": "2026-11-15T08:46:01.101731",
+     "theta": 0.8673870653309931,
+     "se": 1.301443808802915,
+     "kind": "answer_scored",
+     "estimator_version": "1.0",
+     "ontology_version": "1.0"
+    },
+    {
+     "observed_at": "2026-11-15T08:47:05.316067",
+     "theta": 1.7833867133102064,
+     "se": 1.094264547723087,
+     "kind": "answer_scored",
+     "estimator_version": "1.0",
+     "ontology_version": "1.0"
+    }
+   ]
+  },
+  {
+   "concept_id": "concept:time_complexity",
+   "name": "Time Complexity",
+   "points": [
+    {
+     "observed_at": "2026-11-15T08:47:05.316067",
+     "theta": 1.3869198658786406,
+     "se": 1.2361373792596713,
+     "kind": "answer_scored",
+     "estimator_version": "1.0",
+     "ontology_version": "1.0"
+    }
+   ]
+  }
+ ],
+ "reason": null
+}

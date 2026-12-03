@@ -1,0 +1,1430 @@
+{
+ "id": "backend_engineer",
+ "name": "Backend Developer",
+ "category": "backend",
+ "summary": "APIs, data and the services behind them \u2014 designed to stay up under load.",
+ "outside_scope": null,
+ "m02": "backend_engineer",
+ "stack": {
+  "backend_stack": "java_spring",
+  "database": [
+   "postgresql",
+   "redis"
+  ],
+  "cloud": "aws"
+ },
+ "stack_label": "Java + Spring Boot \u00b7 PostgreSQL \u00b7 Redis \u00b7 AWS",
+ "areas": [
+  {
+   "id": "backend",
+   "name": "Backend engineering",
+   "short": "Backend",
+   "track": "backend_verbal",
+   "weight": 0.3,
+   "competencies": [
+    {
+     "concept_id": "concept:api_design",
+     "name": "API Design",
+     "tier": "core",
+     "weight": 0.0443,
+     "asked_in": 1,
+     "facets": [
+      "modelling resources",
+      "status codes and error contracts",
+      "pagination and filtering",
+      "idempotency",
+      "versioning"
+     ]
+    },
+    {
+     "concept_id": "concept:caching_strategies",
+     "name": "Caching Strategies",
+     "tier": "core",
+     "weight": 0.0352,
+     "asked_in": 0,
+     "facets": [
+      "what to cache and where",
+      "cache-aside and write-behind",
+      "expiry and eviction",
+      "keeping a cache correct",
+      "CDNs"
+     ]
+    },
+    {
+     "concept_id": "concept:authentication",
+     "name": "Authentication",
+     "tier": "core",
+     "weight": 0.0296,
+     "asked_in": 0,
+     "facets": [
+      "sessions versus tokens",
+      "JWT",
+      "OAuth 2.0 and OpenID Connect",
+      "storing credentials",
+      "refresh and revocation"
+     ]
+    },
+    {
+     "concept_id": "concept:authorization",
+     "name": "Authorization and Access Control",
+     "tier": "core",
+     "weight": 0.0296,
+     "asked_in": 0,
+     "facets": [
+      "roles and permissions",
+      "checking access on every request",
+      "attribute-based rules",
+      "least privilege in practice"
+     ]
+    },
+    {
+     "concept_id": "concept:message_queues",
+     "name": "Message Queues and Asynchronous Processing",
+     "tier": "core",
+     "weight": 0.0296,
+     "asked_in": 0,
+     "facets": [
+      "queues versus topics",
+      "delivery guarantees",
+      "retries and dead letters",
+      "ordering",
+      "backpressure"
+     ]
+    },
+    {
+     "concept_id": "concept:microservices",
+     "name": "Microservices",
+     "tier": "core",
+     "weight": 0.0296,
+     "asked_in": 0,
+     "facets": [
+      "drawing a service boundary",
+      "how services talk",
+      "who owns which data",
+      "the API gateway",
+      "when a monolith is the better answer"
+     ]
+    },
+    {
+     "concept_id": "concept:java_language",
+     "name": "Java",
+     "tier": "stack",
+     "weight": 0.0296,
+     "asked_in": 0,
+     "facets": [
+      "the JVM and memory",
+      "collections",
+      "equals and hashCode",
+      "concurrency in Java",
+      "streams and lambdas"
+     ]
+    },
+    {
+     "concept_id": "concept:spring_boot",
+     "name": "Spring Boot",
+     "tier": "stack",
+     "weight": 0.0296,
+     "asked_in": 0,
+     "facets": [
+      "dependency injection and beans",
+      "REST controllers",
+      "Spring Data and JPA",
+      "transactions",
+      "Spring Security"
+     ]
+    },
+    {
+     "concept_id": "concept:rate_limiting",
+     "name": "Rate Limiting and Throttling",
+     "tier": "supporting",
+     "weight": 0.0204,
+     "asked_in": 0,
+     "facets": [
+      "token bucket and sliding window",
+      "where to enforce a limit",
+      "limiting across many servers"
+     ]
+    },
+    {
+     "concept_id": "concept:event_driven_architecture",
+     "name": "Event-Driven Architecture",
+     "tier": "supporting",
+     "weight": 0.0204,
+     "asked_in": 0,
+     "facets": [
+      "events versus commands",
+      "eventual consistency between services",
+      "the outbox pattern",
+      "event sourcing"
+     ]
+    },
+    {
+     "concept_id": "concept:graphql",
+     "name": "GraphQL",
+     "tier": "supporting",
+     "weight": 0.0148,
+     "asked_in": 0,
+     "facets": [
+      "schemas and resolvers",
+      "the N+1 problem",
+      "GraphQL versus REST",
+      "caching GraphQL"
+     ]
+    },
+    {
+     "concept_id": "concept:web_application_security",
+     "name": "Web Application Security",
+     "tier": "supporting",
+     "weight": 0.0148,
+     "asked_in": 0,
+     "facets": [
+      "injection",
+      "cross-site scripting",
+      "cross-site request forgery",
+      "broken access control",
+      "validating input"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "databases",
+   "name": "Databases and SQL",
+   "short": "Databases",
+   "track": "dbms_verbal",
+   "weight": 0.15,
+   "competencies": [
+    {
+     "concept_id": "concept:relational_model",
+     "name": "The Relational Model",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:sql_queries",
+     "name": "SQL Queries",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:joins",
+     "name": "Joins",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:aggregation_and_grouping",
+     "name": "Aggregation and Grouping",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:normalisation",
+     "name": "Normalisation",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:indexing",
+     "name": "Database Indexing",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:transactions_acid",
+     "name": "Transactions and ACID",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:data_modelling",
+     "name": "Data Modelling",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": [
+      "entities and relationships",
+      "modelling for how data is read",
+      "relational versus document models",
+      "evolving a schema"
+     ]
+    },
+    {
+     "concept_id": "concept:postgresql",
+     "name": "PostgreSQL",
+     "tier": "stack",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": [
+      "MVCC and vacuum",
+      "index types",
+      "reading EXPLAIN",
+      "JSONB",
+      "extensions"
+     ]
+    },
+    {
+     "concept_id": "concept:redis",
+     "name": "Redis",
+     "tier": "stack",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": [
+      "data structures",
+      "expiry and eviction",
+      "persistence",
+      "Redis as a cache lock and queue"
+     ]
+    },
+    {
+     "concept_id": "concept:query_optimisation",
+     "name": "Query Optimisation",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:isolation_levels",
+     "name": "Isolation Levels",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:concurrency_control",
+     "name": "Concurrency Control",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:nosql_vs_relational",
+     "name": "NoSQL and When to Use It",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:functional_dependencies",
+     "name": "Functional Dependencies",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": []
+    }
+   ]
+  },
+  {
+   "id": "dsa",
+   "name": "Data structures and algorithms",
+   "short": "DSA",
+   "track": "dsa_verbal",
+   "weight": 0.15,
+   "competencies": [
+    {
+     "concept_id": "concept:time_complexity",
+     "name": "Time Complexity",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:space_complexity",
+     "name": "Space Complexity",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:arrays",
+     "name": "Arrays",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:strings",
+     "name": "Strings",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:hashing",
+     "name": "Hashing",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:two_pointers",
+     "name": "Two Pointers",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:sliding_window",
+     "name": "Sliding Window",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:linked_lists",
+     "name": "Linked Lists",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:stacks",
+     "name": "Stacks",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:queues",
+     "name": "Queues",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:heaps",
+     "name": "Heaps",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:sorting",
+     "name": "Sorting",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:binary_search",
+     "name": "Binary Search",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:recursion",
+     "name": "Recursion",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:trees",
+     "name": "Trees",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:tree_traversals",
+     "name": "Tree Traversals",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:binary_search_trees",
+     "name": "Binary Search Trees",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:graphs_representation",
+     "name": "Graph Representation",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:graph_traversal_bfs",
+     "name": "Breadth-First Search",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:graph_traversal_dfs",
+     "name": "Depth-First Search",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:dynamic_programming",
+     "name": "Dynamic Programming",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:greedy",
+     "name": "Greedy Algorithms",
+     "tier": "core",
+     "weight": 0.0057,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:prefix_sums",
+     "name": "Prefix Sums",
+     "tier": "supporting",
+     "weight": 0.0028,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:backtracking",
+     "name": "Backtracking",
+     "tier": "supporting",
+     "weight": 0.0028,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:topological_sort",
+     "name": "Topological Sort",
+     "tier": "supporting",
+     "weight": 0.0028,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:shortest_paths",
+     "name": "Shortest Paths",
+     "tier": "supporting",
+     "weight": 0.0028,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:union_find",
+     "name": "Union-Find",
+     "tier": "supporting",
+     "weight": 0.0028,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:tries",
+     "name": "Tries",
+     "tier": "supporting",
+     "weight": 0.0028,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:bit_manipulation",
+     "name": "Bit Manipulation",
+     "tier": "supporting",
+     "weight": 0.0028,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:amortized_analysis",
+     "name": "Amortized Analysis",
+     "tier": "supporting",
+     "weight": 0.0028,
+     "asked_in": 0,
+     "facets": []
+    }
+   ]
+  },
+  {
+   "id": "system_design",
+   "name": "System design",
+   "short": "System design",
+   "track": "system_design_verbal",
+   "weight": 0.12,
+   "competencies": [
+    {
+     "concept_id": "concept:high_level_design",
+     "name": "High-Level System Design",
+     "tier": "core",
+     "weight": 0.0113,
+     "asked_in": 0,
+     "facets": [
+      "pinning down requirements",
+      "back-of-envelope estimation",
+      "components and data flow",
+      "the data store",
+      "bottlenecks and trade-offs"
+     ]
+    },
+    {
+     "concept_id": "concept:low_level_design",
+     "name": "Low-Level Design",
+     "tier": "core",
+     "weight": 0.0113,
+     "asked_in": 0,
+     "facets": [
+      "finding the classes",
+      "responsibilities and interfaces",
+      "designing for change",
+      "concurrency in the design"
+     ]
+    },
+    {
+     "concept_id": "concept:scalability",
+     "name": "Scalability",
+     "tier": "core",
+     "weight": 0.0113,
+     "asked_in": 0,
+     "facets": [
+      "scaling up versus out",
+      "statelessness",
+      "finding the bottleneck",
+      "scaling reads and writes"
+     ]
+    },
+    {
+     "concept_id": "concept:load_balancing",
+     "name": "Load Balancing",
+     "tier": "core",
+     "weight": 0.0113,
+     "asked_in": 0,
+     "facets": [
+      "layer 4 versus layer 7",
+      "balancing algorithms",
+      "health checks",
+      "session affinity"
+     ]
+    },
+    {
+     "concept_id": "concept:consistency_models",
+     "name": "Consistency in Distributed Systems",
+     "tier": "core",
+     "weight": 0.0113,
+     "asked_in": 0,
+     "facets": [
+      "strong versus eventual consistency",
+      "the availability trade-off under a partition",
+      "quorums",
+      "choosing per feature"
+     ]
+    },
+    {
+     "concept_id": "concept:availability_and_reliability",
+     "name": "Availability and Reliability",
+     "tier": "core",
+     "weight": 0.0113,
+     "asked_in": 0,
+     "facets": [
+      "removing single points of failure",
+      "redundancy and failover",
+      "measuring with SLOs",
+      "degrading gracefully",
+      "recovering from disaster"
+     ]
+    },
+    {
+     "concept_id": "concept:database_sharding",
+     "name": "Partitioning and Sharding",
+     "tier": "core",
+     "weight": 0.0113,
+     "asked_in": 0,
+     "facets": [
+      "choosing a shard key",
+      "consistent hashing",
+      "rebalancing",
+      "queries that cross shards"
+     ]
+    },
+    {
+     "concept_id": "concept:database_replication",
+     "name": "Database Replication",
+     "tier": "core",
+     "weight": 0.0113,
+     "asked_in": 0,
+     "facets": [
+      "leader and followers",
+      "synchronous versus asynchronous",
+      "replication lag",
+      "failover"
+     ]
+    },
+    {
+     "concept_id": "concept:distributed_systems_fundamentals",
+     "name": "Distributed Systems Fundamentals",
+     "tier": "supporting",
+     "weight": 0.0056,
+     "asked_in": 0,
+     "facets": [
+      "partial failure",
+      "time and ordering",
+      "consensus and leader election",
+      "idempotency and retries",
+      "distributed transactions"
+     ]
+    },
+    {
+     "concept_id": "concept:fault_tolerance",
+     "name": "Fault Tolerance and Resilience",
+     "tier": "supporting",
+     "weight": 0.0056,
+     "asked_in": 0,
+     "facets": [
+      "timeouts and retries with backoff",
+      "circuit breakers",
+      "bulkheads",
+      "stopping a failure from spreading"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behavioural",
+   "name": "Behavioural and HR",
+   "short": "Behavioural",
+   "track": "behavioural",
+   "weight": 0.12,
+   "competencies": [
+    {
+     "concept_id": "concept:motivation_and_role_fit",
+     "name": "Motivation and Role Fit",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": [
+      "tell me about yourself",
+      "why this role",
+      "why this company",
+      "where you are heading"
+     ]
+    },
+    {
+     "concept_id": "concept:ownership_and_accountability",
+     "name": "Ownership and Accountability",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": [
+      "owning an outcome end to end",
+      "admitting a mistake",
+      "going beyond the assignment"
+     ]
+    },
+    {
+     "concept_id": "concept:teamwork_and_collaboration",
+     "name": "Teamwork and Collaboration",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": [
+      "your role in a team",
+      "helping a struggling teammate",
+      "sharing credit",
+      "working with people unlike you"
+     ]
+    },
+    {
+     "concept_id": "concept:conflict_resolution",
+     "name": "Conflict Resolution",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": [
+      "a disagreement over a decision",
+      "a difficult person",
+      "conflict over workload",
+      "what changed afterwards"
+     ]
+    },
+    {
+     "concept_id": "concept:learning_from_failure",
+     "name": "Learning from Failure",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": [
+      "a real failure and your part in it",
+      "what you changed",
+      "bouncing back"
+     ]
+    },
+    {
+     "concept_id": "concept:project_storytelling",
+     "name": "Talking About Your Projects",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:answer_structuring",
+     "name": "Structuring an Answer",
+     "tier": "core",
+     "weight": 0.0118,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:leadership_and_initiative",
+     "name": "Leadership and Initiative",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": [
+      "leading without a title",
+      "starting something nobody asked for",
+      "mentoring",
+      "making a call under uncertainty"
+     ]
+    },
+    {
+     "concept_id": "concept:adaptability_and_learning",
+     "name": "Adaptability and Learning Agility",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": [
+      "learning something fast",
+      "a change of plan",
+      "working with ambiguity"
+     ]
+    },
+    {
+     "concept_id": "concept:prioritisation_under_pressure",
+     "name": "Prioritising Under Pressure",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": [
+      "competing deadlines",
+      "deciding what to drop",
+      "telling people early",
+      "sustaining quality under pressure"
+     ]
+    },
+    {
+     "concept_id": "concept:customer_focus",
+     "name": "Customer Focus",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": [
+      "understanding what the customer needed",
+      "an unhappy customer",
+      "a trade-off made for the user"
+     ]
+    },
+    {
+     "concept_id": "concept:integrity_and_ethics",
+     "name": "Integrity and Ethics",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": [
+      "an ethical dilemma",
+      "saying no to a shortcut",
+      "protecting user data",
+      "reporting a problem"
+     ]
+    },
+    {
+     "concept_id": "concept:quantifying_impact",
+     "name": "Quantifying Impact",
+     "tier": "supporting",
+     "weight": 0.0059,
+     "asked_in": 0,
+     "facets": []
+    }
+   ]
+  },
+  {
+   "id": "devops",
+   "name": "DevOps and cloud",
+   "short": "DevOps",
+   "track": "devops_verbal",
+   "weight": 0.06,
+   "competencies": [
+    {
+     "concept_id": "concept:linux_fundamentals",
+     "name": "Linux and the Command Line",
+     "tier": "core",
+     "weight": 0.0074,
+     "asked_in": 0,
+     "facets": [
+      "files and permissions",
+      "processes and services",
+      "shell scripting",
+      "networking tools",
+      "logs and troubleshooting"
+     ]
+    },
+    {
+     "concept_id": "concept:docker",
+     "name": "Docker",
+     "tier": "core",
+     "weight": 0.0074,
+     "asked_in": 0,
+     "facets": [
+      "images and layers",
+      "writing a Dockerfile",
+      "volumes and networks",
+      "compose",
+      "small and secure images"
+     ]
+    },
+    {
+     "concept_id": "concept:ci_cd",
+     "name": "Continuous Integration and Delivery",
+     "tier": "core",
+     "weight": 0.0074,
+     "asked_in": 0,
+     "facets": [
+      "what a pipeline does on each commit",
+      "stages and gates",
+      "artefacts and environments",
+      "keeping the pipeline fast"
+     ]
+    },
+    {
+     "concept_id": "concept:cloud_fundamentals",
+     "name": "Cloud Computing Fundamentals",
+     "tier": "core",
+     "weight": 0.0074,
+     "asked_in": 0,
+     "facets": [
+      "service models",
+      "regions and zones",
+      "compute storage and network building blocks",
+      "serverless",
+      "paying for what you use"
+     ]
+    },
+    {
+     "concept_id": "concept:observability",
+     "name": "Monitoring, Logging and Observability",
+     "tier": "core",
+     "weight": 0.0074,
+     "asked_in": 0,
+     "facets": [
+      "metrics logs and traces",
+      "what to alert on",
+      "latency percentiles",
+      "finding a fault from the outside"
+     ]
+    },
+    {
+     "concept_id": "concept:aws",
+     "name": "Amazon Web Services",
+     "tier": "stack",
+     "weight": 0.0074,
+     "asked_in": 0,
+     "facets": [
+      "compute choices",
+      "storage choices",
+      "networking in a VPC",
+      "IAM",
+      "managed services"
+     ]
+    },
+    {
+     "concept_id": "concept:virtualisation_and_containers",
+     "name": "Virtual Machines and Containers",
+     "tier": "supporting",
+     "weight": 0.0037,
+     "asked_in": 0,
+     "facets": [
+      "virtual machines and hypervisors",
+      "how a container isolates",
+      "containers versus virtual machines"
+     ]
+    },
+    {
+     "concept_id": "concept:kubernetes",
+     "name": "Kubernetes",
+     "tier": "supporting",
+     "weight": 0.0037,
+     "asked_in": 0,
+     "facets": [
+      "pods deployments and services",
+      "scheduling and resources",
+      "configuration and secrets",
+      "scaling and probes",
+      "networking and ingress"
+     ]
+    },
+    {
+     "concept_id": "concept:deployment_strategies",
+     "name": "Deployment Strategies",
+     "tier": "supporting",
+     "weight": 0.0037,
+     "asked_in": 0,
+     "facets": [
+      "rolling blue-green and canary",
+      "rolling back",
+      "feature flags",
+      "changing a database without downtime"
+     ]
+    },
+    {
+     "concept_id": "concept:infrastructure_as_code",
+     "name": "Infrastructure as Code",
+     "tier": "supporting",
+     "weight": 0.0037,
+     "asked_in": 0,
+     "facets": [
+      "declaring infrastructure",
+      "state and drift",
+      "modules and environments",
+      "reviewing an infrastructure change"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "operating_systems",
+   "name": "Operating systems",
+   "short": "OS",
+   "track": "os_verbal",
+   "weight": 0.05,
+   "competencies": [
+    {
+     "concept_id": "concept:process_vs_thread",
+     "name": "Processes and Threads",
+     "tier": "core",
+     "weight": 0.0052,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:process_scheduling",
+     "name": "CPU Scheduling",
+     "tier": "core",
+     "weight": 0.0052,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:concurrency_synchronisation",
+     "name": "Synchronisation",
+     "tier": "core",
+     "weight": 0.0052,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:deadlocks",
+     "name": "Deadlocks",
+     "tier": "core",
+     "weight": 0.0052,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:memory_management",
+     "name": "Memory Management",
+     "tier": "core",
+     "weight": 0.0052,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:virtual_memory",
+     "name": "Virtual Memory",
+     "tier": "core",
+     "weight": 0.0052,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:paging_and_segmentation",
+     "name": "Paging and Segmentation",
+     "tier": "core",
+     "weight": 0.0052,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:context_switching",
+     "name": "Context Switching",
+     "tier": "supporting",
+     "weight": 0.0026,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:page_replacement",
+     "name": "Page Replacement",
+     "tier": "supporting",
+     "weight": 0.0026,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:file_systems",
+     "name": "File Systems",
+     "tier": "supporting",
+     "weight": 0.0026,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:system_calls",
+     "name": "System Calls",
+     "tier": "supporting",
+     "weight": 0.0026,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:inter_process_communication",
+     "name": "Inter-process Communication",
+     "tier": "supporting",
+     "weight": 0.0026,
+     "asked_in": 0,
+     "facets": []
+    }
+   ]
+  },
+  {
+   "id": "networking",
+   "name": "Computer networks",
+   "short": "Networks",
+   "track": "cn_verbal",
+   "weight": 0.05,
+   "competencies": [
+    {
+     "concept_id": "concept:osi_and_tcp_ip_model",
+     "name": "Network Layer Models",
+     "tier": "core",
+     "weight": 0.0058,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:tcp_vs_udp",
+     "name": "TCP and UDP",
+     "tier": "core",
+     "weight": 0.0058,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:http_and_rest",
+     "name": "HTTP and REST",
+     "tier": "core",
+     "weight": 0.0058,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:dns",
+     "name": "DNS",
+     "tier": "core",
+     "weight": 0.0058,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:https_and_tls",
+     "name": "HTTPS and TLS",
+     "tier": "core",
+     "weight": 0.0058,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:ip_addressing",
+     "name": "IP Addressing",
+     "tier": "core",
+     "weight": 0.0058,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:tcp_reliability",
+     "name": "TCP Reliability",
+     "tier": "supporting",
+     "weight": 0.0029,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:sockets",
+     "name": "Sockets",
+     "tier": "supporting",
+     "weight": 0.0029,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:routing",
+     "name": "Routing",
+     "tier": "supporting",
+     "weight": 0.0029,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:congestion_control",
+     "name": "Congestion Control",
+     "tier": "supporting",
+     "weight": 0.0029,
+     "asked_in": 0,
+     "facets": []
+    },
+    {
+     "concept_id": "concept:subnetting",
+     "name": "Subnetting",
+     "tier": "supporting",
+     "weight": 0.0029,
+     "asked_in": 0,
+     "facets": []
+    }
+   ]
+  }
+ ],
+ "slots": [
+  {
+   "id": "backend_stack",
+   "name": "Backend stack",
+   "choose": "one",
+   "max": 1,
+   "options": [
+    {
+     "id": "java_spring",
+     "name": "Java + Spring Boot",
+     "why": "The enterprise default; heavily asked in campus drives.",
+     "watch": "Beans, JPA, transactions and Spring Security are probed.",
+     "postings": 0
+    },
+    {
+     "id": "python_django",
+     "name": "Python + Django",
+     "why": "Batteries included: ORM, admin and auth out of the box.",
+     "watch": "The ORM's queries (N+1) and the request cycle are asked.",
+     "postings": 1
+    },
+    {
+     "id": "python_fastapi",
+     "name": "Python + FastAPI",
+     "why": "Modern, typed, async APIs; common in AI product teams.",
+     "watch": "Async, dependency injection and Pydantic validation.",
+     "postings": 1
+    },
+    {
+     "id": "node_express",
+     "name": "Node.js + Express",
+     "why": "One language across the stack (MERN); quick to build with.",
+     "watch": "The event loop, middleware and async error handling.",
+     "postings": 3
+    },
+    {
+     "id": "node_nestjs",
+     "name": "Node.js + NestJS",
+     "why": "Structured, typed Node services in an Angular-like style.",
+     "watch": "Needs Node and TypeScript first.",
+     "postings": 0
+    },
+    {
+     "id": "go",
+     "name": "Go",
+     "why": "Fast, simple services; used by infrastructure-heavy teams.",
+     "watch": "Fewer frameworks: you build more yourself.",
+     "postings": 4
+    },
+    {
+     "id": "dotnet",
+     "name": "C# + ASP.NET Core",
+     "why": "Microsoft-stack enterprises and consultancies.",
+     "watch": "Fewer campus postings than Java.",
+     "postings": 2
+    }
+   ]
+  },
+  {
+   "id": "database",
+   "name": "Databases",
+   "choose": "many",
+   "max": 3,
+   "options": [
+    {
+     "id": "postgresql",
+     "name": "PostgreSQL",
+     "why": "The relational database most product teams reach for.",
+     "watch": "MVCC, index types and reading EXPLAIN.",
+     "postings": 0
+    },
+    {
+     "id": "mysql",
+     "name": "MySQL",
+     "why": "Widely deployed relational database.",
+     "watch": "InnoDB, clustered indexes and replication.",
+     "postings": 0
+    },
+    {
+     "id": "mongodb",
+     "name": "MongoDB",
+     "why": "Document store; the M in MERN.",
+     "watch": "Modelling by access pattern, not by entity.",
+     "postings": 1
+    },
+    {
+     "id": "redis",
+     "name": "Redis",
+     "why": "Caching, rate limits, sessions and queues.",
+     "watch": "Expiry, eviction and what happens on restart.",
+     "postings": 1
+    },
+    {
+     "id": "oracle",
+     "name": "Oracle / PL-SQL",
+     "why": "Banks and enterprise IT.",
+     "watch": "Stored procedures, cursors and triggers.",
+     "postings": 1
+    },
+    {
+     "id": "cassandra",
+     "name": "Cassandra / DynamoDB",
+     "why": "Write-heavy data at very large scale.",
+     "watch": "Model by query; joins do not exist.",
+     "postings": 1
+    }
+   ]
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud platform",
+   "choose": "one",
+   "max": 1,
+   "options": [
+    {
+     "id": "aws",
+     "name": "AWS",
+     "why": "The most asked-for cloud in postings.",
+     "watch": "IAM and VPC networking trip people up.",
+     "postings": 7
+    },
+    {
+     "id": "azure",
+     "name": "Azure",
+     "why": "Enterprises on the Microsoft stack.",
+     "watch": "Identity (Entra ID) and resource groups.",
+     "postings": 8
+    },
+    {
+     "id": "gcp",
+     "name": "Google Cloud",
+     "why": "Data and ML-heavy teams (BigQuery, Vertex AI).",
+     "watch": "Projects and IAM work differently from AWS.",
+     "postings": 6
+    }
+   ]
+  }
+ ],
+ "postings": {
+  "count": 1,
+  "companies": [
+   "Aquera"
+  ],
+  "names": [
+   "Backend Developer \u00a0 Frontend Developer QA Customer Support"
+  ],
+  "list": [
+   {
+    "file": "p4-20 Aquera _ Aquera is hiring B.Tech__CSE_ECE_EEE__ MCA_ BCA__M.Tech__CSE__ MSC- IT 2026 pob.txt",
+    "company": "Aquera",
+    "title": "Aquera is hiring B.Tech\u00a0(CSE/ECE/EEE), MCA, BCA,\u00a0M.Tech\u00a0(CSE), MSC- IT 2026 pob",
+    "role": "Backend Developer \u00a0 Frontend Developer QA Customer Support",
+    "ctc_lpa": 8.3,
+    "via": "role"
+   }
+  ],
+  "top_skills": [
+   {
+    "concept_id": "concept:test_design",
+    "name": "Test Case Design",
+    "count": 1
+   },
+   {
+    "concept_id": "concept:javascript",
+    "name": "JavaScript",
+    "count": 1
+   },
+   {
+    "concept_id": "concept:nodejs_express",
+    "name": "Node.js and Express",
+    "count": 1
+   },
+   {
+    "concept_id": "concept:angular",
+    "name": "Angular Framework",
+    "count": 1
+   },
+   {
+    "concept_id": "concept:api_design",
+    "name": "API Design",
+    "count": 1
+   },
+   {
+    "concept_id": "concept:component_architecture",
+    "name": "Component-Based UI Architecture",
+    "count": 1
+   }
+  ]
+ },
+ "interview_mix": {
+  "backend": 30,
+  "databases": 15,
+  "dsa": 15,
+  "system_design": 12,
+  "devops": 6,
+  "operating_systems": 5,
+  "networking": 5,
+  "behavioural": 12
+ }
+}

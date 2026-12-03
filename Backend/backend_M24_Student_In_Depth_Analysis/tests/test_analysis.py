@@ -196,3 +196,33 @@ def test_rates_are_per_week_whatever_the_window_length():
     )
     assert doc["activity"]["per_week"] == round(doc["activity"]["sessions"] / 3, 2)
     assert copy.deepcopy(doc)["window"]["days"] == 21
+
+
+def test_the_latest_interview_decides_a_topic_that_broke_then_held_is_a_comeback():
+    o = golden.meera()
+    first, later = o["m06_sessions"][0]["id"], o["m06_sessions"][3]["id"]
+    o[f"m06_report_{first}"]["summary"]["gaps"] = ["hashing internals: misunderstands load factor impact"]
+    window = schedule.window_for(golden.DUE, golden.PREVIOUS_DUE, None)
+    doc = phrasing.phrase(
+        analysis.analyse(
+            collect(FixtureReader(o), "meera", window), issue_no=3, kind="fortnight", now=golden.DUE
+        ),
+        seed="t",
+    )
+    assert "Came back on hashing internals" in " ".join(w["text"] for w in doc["wins"])
+    assert "hashing internals" not in [b["name"].lower() for b in doc["breaks"]]
+    assert later
+
+
+def test_a_topic_that_held_then_broke_is_a_break_not_a_win():
+    o = golden.meera()
+    last = o["m06_sessions"][4]["id"]
+    o[f"m06_report_{last}"]["summary"]["gaps"] = ["hashing internals: lost it on resizing"]
+    window = schedule.window_for(golden.DUE, golden.PREVIOUS_DUE, None)
+    doc = phrasing.phrase(
+        analysis.analyse(
+            collect(FixtureReader(o), "meera", window), issue_no=3, kind="fortnight", now=golden.DUE
+        ),
+        seed="t",
+    )
+    assert not any("hashing internals" in w["text"] for w in doc["wins"])

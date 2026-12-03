@@ -564,6 +564,7 @@ def _breaks(snap: Snapshot, facts: Facts, weights: dict[str, float]) -> list[dic
                 "at": m.get("last_evidence_at"),
             }
     # M06's own words for what didn't hold, this window: the summary's gaps and repeated misconceptions.
+    outcomes = _topic_outcomes(snap)
     for sid, rep in snap.m06_reports.items():
         summary = rep.get("summary") or {}
         for topic in (summary.get("gaps") or []) + (summary.get("repeated_misconceptions") or []):
@@ -571,6 +572,8 @@ def _breaks(snap: Snapshot, facts: Facts, weights: dict[str, float]) -> list[dic
             # M06 writes a gap as "topic: what happened", e.g. "Computer vision: answered a different one"
             name, _, detail = raw.partition(":")
             name = name.strip()
+            if outcomes.get(name.lower(), {}).get("last") == "held":
+                continue  # it broke, then held in a later interview: a comeback, counted as a win
             if name and not any(_same_topic(c["name"], name) for c in candidates.values()):
                 candidates[f"topic:{name}"] = {
                     "concept_id": None,
@@ -679,6 +682,23 @@ def _one_line(snap: Snapshot) -> dict | None:
     return None
 
 
+def _topic_outcomes(snap: Snapshot) -> dict[str, dict]:
+    """Per M06 topic in this window: its latest outcome ("held" or "broke") and when it last broke."""
+    out: dict[str, dict] = {}
+    for _sid, rep in sorted(snap.m06_reports.items(), key=lambda x: str(x[1].get("ended_at"))):
+        summary = rep.get("summary") or {}
+        for topic in (summary.get("gaps") or []) + (summary.get("repeated_misconceptions") or []):
+            raw = topic if isinstance(topic, str) else (topic.get("topic") or topic.get("name") or "")
+            name = raw.partition(":")[0].strip().lower()
+            if name:
+                out[name] = {"last": "broke", "broke_at": rep.get("ended_at")}
+        for topic in summary.get("held") or []:
+            name = (topic if isinstance(topic, str) else (topic.get("topic") or "")).strip().lower()
+            if name:
+                out[name] = {**out.get(name, {}), "last": "held"}
+    return out
+
+
 def _marked(snap: Snapshot) -> list[dict]:
     """Every topic the skill graph has marked, newest first: page 2's reference table, Core's words."""
     rows = [m for m in (snap.m04_mastery or {}).get("measured", []) if m.get("state") != "not_tested"]
@@ -731,11 +751,29 @@ def _wins(snap: Snapshot, facts: Facts, last: dict | None, commitments_last: lis
                     "fact": key,
                 }
             )
-    # 2. What held in an interview this window, in M06's words.
+    # 2. What held in an interview this window, in M06's words. The latest interview decides: a topic that
+    #    held and then broke is a break point, not a win; one that broke and then held is a comeback.
+    outcomes = _topic_outcomes(snap)
     for sid, rep in sorted(snap.m06_reports.items(), key=lambda x: str(x[1].get("ended_at"))):
         for topic in (rep.get("summary") or {}).get("held") or []:
             name = topic if isinstance(topic, str) else (topic.get("topic") or "")
-            if name:
+            seen = outcomes.get(name.lower(), {})
+            if name and seen.get("last") == "held" and seen.get("broke_at"):
+                key = facts.add(
+                    f"win.comeback.{name}",
+                    name,
+                    ev=[evidence("M06", "session", sid, f"/mock/{sid}/report", rep.get("ended_at"))],
+                )
+                wins.append(
+                    {
+                        "kind": "comeback",
+                        "text": f"Came back on {name}: it broke earlier in the window, then held",
+                        "short": f"You came back on {name}",
+                        "fact": key,
+                    }
+                )
+                continue
+            if name and seen.get("last") == "held":
                 key = facts.add(
                     f"win.held.{sid}.{name}",
                     name,
@@ -789,6 +827,9 @@ def _wins(snap: Snapshot, facts: Facts, last: dict | None, commitments_last: lis
         if w["text"] not in seen:
             seen.add(w["text"])
             out.append(w)
+    # The strongest first: a comeback, a topic newly solid, a commitment kept, then what held, then firsts.
+    rank = {"comeback": 0, "solid": 1, "kept": 2, "held": 3, "first": 4}
+    out.sort(key=lambda w: rank.get(w["kind"], 9))
     return out[:3]
 
 

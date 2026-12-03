@@ -729,7 +729,7 @@ def page_next(p: Pen) -> None:
     _qr(p, X1 - qr_size, fy - 6, qr_size, link(f"/reports/{d.get('issue_id', '')}"))
     p.para(t["method"], X0, fy + 30, CW - qr_size - 16, "Inter", SIZE["caption"], color=SOFT, max_lines=3)
     p.para(
-        t["visibility"] + " Open your access log in Settings.",
+        t["visibility"] + " Open your access log in Report settings.",
         X0,
         fy + 4,
         CW - qr_size - 16,
@@ -737,7 +737,7 @@ def page_next(p: Pen) -> None:
         SIZE["caption"],
         color=SOFT,
         max_lines=2,
-        href="/settings#reports",
+        href="/reports/settings#access",
     )
 
 

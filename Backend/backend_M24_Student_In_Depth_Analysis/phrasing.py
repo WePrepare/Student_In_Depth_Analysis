@@ -161,6 +161,9 @@ def closing(doc: dict, seed: str) -> str | None:
     )
     because = None
     for w in doc.get("wins") or []:
+        if w["kind"] == "comeback":
+            because = f"because {_fv(doc, w['fact'])} broke and you brought it back within the same fortnight"
+            break
         if w["kind"] == "held":
             because = f"because you held your answer on {_fv(doc, w['fact'])} when the interviewer pushed"
             break

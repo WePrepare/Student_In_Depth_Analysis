@@ -146,6 +146,77 @@ export function Spark({ values, label }: { values: number[]; label: string }) {
   );
 }
 
+/** The report's palette (render_pdf.py): forest for the colour fields, gold for what was earned. */
+export const FOREST = "#0E3B2E";
+export const FOREST_2 = "#1B5A46";
+export const GOLD = "#E0A526";
+export const MINT = "#A8E0C6";
+
+/** One number in a ring (WHOOP's device): arcs clockwise from twelve o'clock, each part a percent. */
+export function Ring({
+  parts,
+  size = 120,
+  stroke = 10,
+  track = "var(--color-line)",
+  label,
+  children,
+}: {
+  parts: { pct: number; color: string }[];
+  size?: number;
+  stroke?: number;
+  track?: string;
+  label: string;
+  children?: React.ReactNode;
+}) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  let offset = 0;
+  return (
+    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={label}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
+        {parts.map((p, i) => {
+          const len = (c * Math.max(0, Math.min(100, p.pct))) / 100;
+          const el = (
+            <circle
+              key={i}
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              stroke={p.color}
+              strokeWidth={stroke}
+              strokeLinecap="round"
+              strokeDasharray={`${len} ${c}`}
+              strokeDashoffset={-offset}
+            />
+          );
+          offset += len;
+          return len > 0.5 ? el : null;
+        })}
+      </svg>
+      <div className="absolute inset-0 flex items-center justify-center">{children}</div>
+    </div>
+  );
+}
+
+/** A numbered section strip, as in the PDF. */
+export function Strip({ n, title, tone = "brand", right }: { n: string; title: string; tone?: "brand" | "gold"; right?: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span
+        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+        style={{ background: tone === "gold" ? GOLD : "var(--color-brand)" }}
+      >
+        {n}
+      </span>
+      <span className="text-xs font-semibold uppercase tracking-wide text-ink">{title}</span>
+      <span className="h-px flex-1 bg-line" />
+      {right}
+    </div>
+  );
+}
+
 export function Eyebrow({ children, tone = "faint" }: { children: React.ReactNode; tone?: "faint" | "brand" | "warn" }) {
   const color = tone === "brand" ? "text-brand" : tone === "warn" ? "text-[var(--color-mastery-weak)]" : "text-ink-faint";
   return <p className={`text-xs font-semibold uppercase tracking-wide ${color}`}>{children}</p>;

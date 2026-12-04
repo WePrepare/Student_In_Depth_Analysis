@@ -1,15 +1,20 @@
 """The report, drawn (spec §6.5). One document in, a PDF out: 3 pages (fortnight), 6 (monthly), 2 (light).
 
-Typography is the platform's own, as in M06's question bank: Lora for display, headings and the student's
-quoted words; Inter for body and data; DejaVu Sans only for the few symbols Inter lacks (✓ ▸ ▲ ▼ ○ ◉).
-The type scale (pt) is fixed and never shrinks to make room (§6.5.4); blocks have item budgets instead:
+Design (revised 2026-12-04 from reference reports: Piktochart's student report card and monthly report,
+Visme's annual report card, WHOOP's ring metrics, Venngage's dark monthly report). What they share, and what
+this page takes from them:
 
-    hero 52 · headline 34 · h1 23 · quote 19 · h2 13 · body 10.5 · small 9 · caption 7.5
+- **A colour field that frames the page**: a deep-green hero band on page 1 and a title band on every page,
+  on warm paper, with white cards that sit on top. The four numbers ride on cards overlapping the band.
+- **One big number in a ring** (WHOOP): goal readiness on page 1, each role's readiness on page 3.
+- **Numbered section strips** (Piktochart), so a three-minute reader always knows where they are.
+- **Two-tone panels**: strengths on a green tint, break points on an amber tint, each with its accent bar.
+- **Chips and a day strip** instead of tables: every topic marked, and the fortnight day by day.
+- **Gold for what was earned**, amber for what needs work (Core's own state), green for the plan.
 
-The rhythm is deliberate: page 1 is a poster (three sizes, white space), page 2 an analyst's page (two
-columns, small multiples), page 3 a plan (one large action, the note). Every quote, action, role and win is a
-link into the platform, so the PDF is a remote control rather than a dead end; the outline has a bookmark per
-page, and a QR code opens the live report.
+Typography is the platform's own: Lora for display and the student's quoted words, Inter for everything
+else, DejaVu Sans only for symbols. The scale is fixed and never shrinks to make room (§6.5.4); blocks have
+item budgets instead. State is never colour alone: every bar and ring has its words.
 """
 
 from __future__ import annotations
@@ -37,18 +42,28 @@ M = 16 * 72 / 25.4  # 16 mm margins
 X0, X1 = M, W - M
 CW = X1 - X0
 
+# Colour: the platform's green, a deep forest for the bands, gold for what was earned, Core's amber for
+# "needs work". Paper is warm; cards are white.
 INK = HexColor("#15191E")
 SOFT = HexColor("#5B6570")
 FAINT = HexColor("#98A2AD")
-LINE = HexColor("#DDE2E7")
+LINE = HexColor("#E3E0D6")
+PAPER = HexColor("#F6F4EE")
+FOREST = HexColor("#0E3B2E")
+FOREST_2 = HexColor("#1B5A46")
 BRAND = HexColor("#1F7A5A")
 BRAND_MID = HexColor("#3D9A73")
-BRAND_SOFT = HexColor("#E7F3ED")
+MINT = HexColor("#A8E0C6")
+MINT_SOFT = HexColor("#E6F4EC")
+GOLD = HexColor("#E0A526")
+GOLD_SOFT = HexColor("#FBF1D8")
 AMBER = HexColor("#C98A1B")
-BAND = HexColor("#15191E")
-PAPER_TINT = HexColor("#F5F7F8")
+AMBER_SOFT = HexColor("#FBEEDC")
+NIGHT = HexColor("#15191E")
+BRAND_SOFT = MINT_SOFT
+PAPER_TINT = HexColor("#EEEBE2")
 
-SIZE = {"hero": 52, "headline": 34, "h1": 23, "quote": 19, "h2": 13, "body": 10.5, "small": 9, "caption": 7.5}
+SIZE = {"hero": 52, "headline": 30, "h1": 22, "quote": 16, "h2": 13, "body": 10.5, "small": 9, "caption": 7.5}
 
 _FONTS = {
     "Inter": "Inter-Regular.ttf",
@@ -77,12 +92,18 @@ def link(path: str) -> str:
     return path if path.startswith("http") else f"{config.PLATFORM_URL}{path}"
 
 
+def _lines(text: str, font: str, size: float, width: float) -> list[str]:
+    return simpleSplit(text or "", font, size, width)
+
+
 class Pen:
-    """A canvas with the page's house rules: margins, the type scale, links, wrapping."""
+    """A canvas with the house rules: margins, the type scale, cards, rings, links, wrapping."""
 
     def __init__(self, c: Canvas, doc: dict) -> None:
         self.c, self.doc = c, doc
         self.y = H - M
+
+    # ── text ─────────────────────────────────────────────────────────────────────────────────────
 
     def font(self, name: str, size: float, color: Color = INK) -> None:
         self.c.setFont(name, size)
@@ -98,11 +119,14 @@ class Pen:
         color: Color = INK,
         href: str | None = None,
         right: bool = False,
+        center: bool = False,
     ) -> float:
         self.font(name, size, color)
         w = pdfmetrics.stringWidth(s, name, size)
         if right:
             x -= w
+        if center:
+            x -= w / 2
         self.c.drawString(x, y, s)
         if href:
             self.c.linkURL(link(href), (x, y - 2, x + w, y + size * 0.8), relative=0, thickness=0)
@@ -116,10 +140,9 @@ class Pen:
         size: float = SIZE["caption"],
         color: Color = SOFT,
         name: str = "Inter-SemiBold",
+        right: bool = False,
     ) -> float:
-        self.font(name, size, color)
-        self.c.drawString(x, y, s.upper())
-        return pdfmetrics.stringWidth(s.upper(), name, size)
+        return self.text(x, y, s.upper(), name, size, color, right=right)
 
     def para(
         self,
@@ -136,7 +159,7 @@ class Pen:
     ) -> float:
         """Wrapped text from baseline y downwards; returns the y below the last line."""
         leading = leading or size * 1.42
-        lines = simpleSplit(s, name, size, width)
+        lines = _lines(s, name, size, width)
         if max_lines and len(lines) > max_lines:
             lines = lines[:max_lines]
             lines[-1] = lines[-1].rstrip(" .,;:") + "…"
@@ -149,10 +172,118 @@ class Pen:
             self.c.linkURL(link(href), (x, y + leading - 2, x + width, top + size), relative=0, thickness=0)
         return y
 
-    def rule(self, y: float, x0: float = X0, x1: float = X1, color: Color = LINE, width: float = 0.6) -> None:
-        self.c.setStrokeColor(color)
-        self.c.setLineWidth(width)
-        self.c.line(x0, y, x1, y)
+    # ── shapes ───────────────────────────────────────────────────────────────────────────────────
+
+    def paper(self, color: Color = PAPER) -> None:
+        self.c.setFillColor(color)
+        self.c.rect(0, 0, W, H, stroke=0, fill=1)
+
+    def card(
+        self,
+        x: float,
+        top: float,
+        w: float,
+        h: float,
+        fill: Color = white,
+        stroke: Color | None = LINE,
+        radius: float = 8,
+        shadow: bool = True,
+    ) -> None:
+        c = self.c
+        if shadow:
+            c.saveState()
+            c.setFillColor(HexColor("#0E3B2E"))
+            c.setFillAlpha(0.06)
+            c.roundRect(x + 1.2, top - h - 2.2, w, h, radius, stroke=0, fill=1)
+            c.restoreState()
+        c.setFillColor(fill)
+        if stroke is not None:
+            c.setStrokeColor(stroke)
+            c.setLineWidth(0.6)
+        c.roundRect(x, top - h, w, h, radius, stroke=1 if stroke is not None else 0, fill=1)
+
+    def accent(self, x: float, top: float, h: float, color: Color, width: float = 3.5) -> None:
+        self.c.setFillColor(color)
+        self.c.roundRect(x, top - h, width, h, width / 2, stroke=0, fill=1)
+
+    def pill(
+        self,
+        x: float,
+        y: float,
+        s: str,
+        fill: Color,
+        color: Color,
+        size: float = SIZE["caption"],
+        name: str = "Inter-SemiBold",
+        pad: float = 6,
+        href: str | None = None,
+    ) -> float:
+        w = pdfmetrics.stringWidth(s, name, size) + 2 * pad
+        self.c.setFillColor(fill)
+        self.c.roundRect(x, y - 3.5, w, size + 6, (size + 6) / 2, stroke=0, fill=1)
+        self.text(x + pad, y, s, name, size, color)
+        if href:
+            self.c.linkURL(link(href), (x, y - 3.5, x + w, y + size + 2.5), relative=0, thickness=0)
+        return w
+
+    def badge(self, x: float, y: float, s: str, fill: Color, color: Color = white, r: float = 8.5) -> None:
+        """A small filled circle with a glyph or a number in it, centred on (x, y)."""
+        self.c.setFillColor(fill)
+        self.c.circle(x, y, r, stroke=0, fill=1)
+        font = "Sym" if not s.isalnum() else "Inter-Bold"
+        size = r * 1.05
+        self.text(x, y - size * 0.36, s, font, size, color, center=True)
+
+    def ring(
+        self,
+        cx: float,
+        cy: float,
+        r: float,
+        width: float,
+        parts: list[tuple[float, Color]],
+        track: Color = LINE,
+    ) -> None:
+        """Arcs clockwise from twelve o'clock; each part is (percent, colour), drawn end to end."""
+        c = self.c
+        c.saveState()
+        c.setLineWidth(width)
+        c.setLineCap(1)
+        c.setStrokeColor(track)
+        c.circle(cx, cy, r, stroke=1, fill=0)
+        start = 90.0
+        for pct, color in parts:
+            extent = -360.0 * max(0.0, min(100.0, pct)) / 100.0
+            if abs(extent) < 0.5:
+                continue
+            c.setStrokeColor(color)
+            c.arc(cx - r, cy - r, cx + r, cy + r, startAng=start, extent=extent)
+            start += extent
+        c.restoreState()
+
+    def stripes(
+        self,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        color: Color = white,
+        alpha: float = 0.07,
+        step: float = 9,
+    ) -> None:
+        """A quiet diagonal pattern in a corner of a colour field (the reference reports' geometry)."""
+        c = self.c
+        p = c.beginPath()
+        p.rect(x, y, w, h)
+        c.saveState()
+        c.clipPath(p, stroke=0, fill=0)
+        c.setStrokeColor(color)
+        c.setStrokeAlpha(alpha)
+        c.setLineWidth(3)
+        k = -h
+        while k < w:
+            c.line(x + k, y, x + k + h, y + h)
+            k += step
+        c.restoreState()
 
     def hatch(
         self, x: float, y: float, w: float, h: float, color: Color, step: float = 3.2, width: float = 0.6
@@ -171,17 +302,17 @@ class Pen:
 
     def segment(self, x: float, y: float, w: float, h: float, texture: str) -> None:
         c = self.c
-        if texture in ("solid-green-full",):
+        if texture == "solid-green-full":
             c.setFillColor(BRAND)
             c.rect(x, y, w, h, stroke=0, fill=1)
-        elif texture in ("solid-green",):
+        elif texture == "solid-green":
             c.setFillColor(BRAND_MID)
             c.rect(x, y, w, h, stroke=0, fill=1)
         elif texture == "solid-amber":
             c.setFillColor(AMBER)
             c.rect(x, y, w, h, stroke=0, fill=1)
         elif texture == "hatched":
-            c.setFillColor(BRAND_SOFT)
+            c.setFillColor(MINT_SOFT)
             c.rect(x, y, w, h, stroke=0, fill=1)
             self.hatch(x, y, w, h, BRAND_MID)
         elif texture == "dashed":
@@ -197,115 +328,246 @@ class Pen:
             c.setFillColor(PAPER_TINT)
             c.rect(x, y, w, h, stroke=0, fill=1)
             self.hatch(x, y, w, h, FAINT, step=4.5, width=0.5)
-        # a hairline between segments keeps them countable in greyscale
         c.setStrokeColor(white)
         c.setLineWidth(0.8)
         c.line(x + w, y, x + w, y + h)
 
-    def masthead(self, label: str) -> None:
+    def bar(
+        self,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        segments: list[dict],
+        not_measured: bool,
+        pace_share: float | None = None,
+    ) -> None:
+        """An attribute's states end to end, in Core's textures; "not measured" hatched across it."""
+        if not_measured:
+            self.segment(x, y, w, h, "not_measured")
+            return
+        if not segments and pace_share is not None:
+            self.segment(x, y, w, h, "dashed")
+            share = max(0.0, min(1.0, pace_share))
+            if share > 0:
+                self.segment(x, y, w * share, h, "solid-green" if share >= 0.8 else "solid-amber")
+            return
+        total = sum(s["n"] for s in segments) or 1
+        cx = x
+        for s in segments:
+            sw = w * s["n"] / total
+            self.segment(cx, y, sw, h, s["texture"])
+            cx += sw
+
+    # ── page furniture ───────────────────────────────────────────────────────────────────────────
+
+    def who(self) -> str:
         d, t = self.doc, self.doc["text"]
-        y = H - M + 2
-        self.caps(X0, y, f"WePrepare · {label}", size=SIZE["caption"], color=BRAND)
-        who = " · ".join(x for x in (d.get("name"), f"Issue {d['issue_no']}", t["window"]) if x)
-        self.text(X1, y, who, "Inter-Medium", SIZE["caption"], SOFT, right=True)
-        self.rule(y - 7, color=INK, width=0.9)
-        self.y = y - 7
+        return " · ".join(x for x in (d.get("name"), f"Issue {d['issue_no']}", t["window"]) if x)
 
-    def footer(self, page: int, total: int, note: str | None = None, to: str | None = None) -> None:
-        y = M - 12
-        self.rule(y + 11)
-        self.text(X1, y, f"{page} / {total}", "Inter-Medium", SIZE["caption"], SOFT, right=True)
+    def title_band(self, number: str, title: str, label: str, h: float = 92) -> float:
+        """The colour field at the top of pages 2 and 3: a number, a title, who and when."""
+        c = self.c
+        c.setFillColor(FOREST)
+        c.rect(0, H - h, W, h, stroke=0, fill=1)
+        self.stripes(W * 0.62, H - h, W * 0.38, h)
+        self.caps(X0, H - M + 2, f"WePrepare · {label}", color=MINT)
+        self.text(X1, H - M + 2, self.who(), "Inter-Medium", SIZE["caption"], MINT, right=True)
+        offset = 0
+        if number:
+            self.text(X0, H - h + 22, number, "Inter-Bold", SIZE["h1"], GOLD)
+            offset = 34
+        self.text(X0 + offset, H - h + 22, title, "Lora-SemiBold", SIZE["h1"] + 2, white)
+        return H - h - 22
+
+    def strip(
+        self,
+        y: float,
+        number: str,
+        title: str,
+        color: Color = BRAND,
+        right: str | None = None,
+        reserve: float = 0,
+    ) -> float:
+        """A numbered section strip; returns the y to write under it."""
+        self.badge(X0 + 8.5, y + 3, number, color, white, r=8.5)
+        w = self.caps(X0 + 23, y, title, size=SIZE["caption"] + 1, color=INK)
+        c = self.c
+        c.setStrokeColor(LINE)
+        c.setLineWidth(0.8)
+        end = X1 - (pdfmetrics.stringWidth(right, "Inter", SIZE["caption"]) + 10 if right else 0) - reserve
+        c.line(X0 + 30 + w, y + 3, end, y + 3)
+        if right:
+            self.text(X1, y, right, "Inter", SIZE["caption"], SOFT, right=True)
+        return y - 18
+
+    def footer(
+        self, page: int, total: int, note: str | None = None, to: str | None = None, dark: bool = False
+    ) -> None:
+        y = M - 14
+        color = MINT if dark else SOFT
+        c = self.c
+        c.setStrokeColor(FOREST_2 if dark else LINE)
+        c.setLineWidth(0.6)
+        c.line(X0, y + 11, X1, y + 11)
+        self.text(X1, y, f"{page} / {total}", "Inter-Medium", SIZE["caption"], color, right=True)
         if note and to:
-            self.font("Inter-Medium", SIZE["caption"], BRAND)
-            w = pdfmetrics.stringWidth(note, "Inter-Medium", SIZE["caption"])
-            self.c.drawString(X0, y, note)
-            self.font("Sym", SIZE["caption"], BRAND)
-            self.c.drawString(X0 + w + 3, y, "▸")
-            self.c.linkAbsolute("", to, Rect=(X0, y - 2, X0 + w + 12, y + 8), thickness=0)
+            w = self.text(X0, y, note, "Inter-Medium", SIZE["caption"], GOLD if dark else BRAND)
+            self.text(X0 + w + 3, y, "▸", "Sym", SIZE["caption"], GOLD if dark else BRAND)
+            c.linkAbsolute("", to, Rect=(X0, y - 2, X0 + w + 12, y + 8), thickness=0)
 
 
-# ── page 1: how am I going (the poster) ─────────────────────────────────────────────────────────
+# ── page 1: how am I going ─────────────────────────────────────────────────────────────────────
+
+
+def _goal_role(d: dict) -> dict | None:
+    return next((r for r in d.get("roles") or [] if r["relation"] == "goal"), None)
 
 
 def page_glance(p: Pen) -> None:
     d, t = p.doc, p.doc["text"]
+    c = p.c
+    p.paper()
+    band_h = 300
+    c.setFillColor(FOREST)
+    c.rect(0, H - band_h, W, band_h, stroke=0, fill=1)
+    p.stripes(W * 0.55, H - band_h, W * 0.45, band_h)
     label = "Monthly report" if d["kind"] == "monthly" else "Fortnight report"
-    p.masthead(label)
-    y = p.y - 46
-    y = p.para(t["headline"], X0, y, CW, "Lora-SemiBold", SIZE["headline"], leading=38, max_lines=4)
-    if t.get("goal_line"):
-        y = p.para(t["goal_line"], X0, y - 4, CW, "Inter", SIZE["body"], color=SOFT)
-    for note in (t.get("first_note"), t.get("window_note")):
-        if note:
-            y = p.para(note, X0, y + 2, CW, "Inter-Italic", SIZE["small"], color=SOFT)
-    y -= 8
-    p.rule(y)
+    p.caps(X0, H - M + 2, f"WePrepare · {label}", color=MINT)
+    p.text(X1, H - M + 2, p.who(), "Inter-Medium", SIZE["caption"], MINT, right=True)
 
-    # The fortnight in four numbers.
+    # The headline, left; the ring, right (WHOOP's one number).
+    head_w = CW - 140
+    size = next(
+        (
+            s
+            for s in (SIZE["headline"], 27, 24)
+            if len(_lines(t["headline"], "Lora-SemiBold", s, head_w)) <= 4
+        ),
+        22,
+    )
+    y = p.para(
+        t["headline"],
+        X0,
+        H - 92,
+        head_w,
+        "Lora-SemiBold",
+        size,
+        leading=size * 1.17,
+        color=white,
+        max_lines=5,
+    )
+    if t.get("goal_line"):
+        y = p.para(t["goal_line"], X0, y - 2, head_w, "Inter", SIZE["small"] + 0.5, color=MINT, max_lines=2)
+    note = t.get("first_note") or t.get("window_note")
+    if note:
+        p.para(note, X0, y + 1, head_w, "Inter-Italic", SIZE["caption"] + 0.5, color=MINT, max_lines=2)
+
+    goal = _goal_role(d)
+    cx, cy, r = X1 - 62, H - 150, 50
+    if goal:
+        p.ring(cx, cy, r, 9, [(goal["demonstrated"], GOLD), (goal["in_progress"], MINT)], track=FOREST_2)
+        p.text(cx, cy - 6, f"{num(goal['readiness'])}%", "Inter-SemiBold", 22, white, center=True)
+        p.text(cx, cy - 62 - 6, "ready for", "Inter", SIZE["caption"], MINT, center=True)
+        p.para(
+            goal["name"],
+            cx - 62,
+            cy - 62 - 17,
+            124,
+            "Inter-SemiBold",
+            SIZE["caption"] + 0.5,
+            color=white,
+            max_lines=2,
+            href=goal.get("link"),
+        )
+    else:
+        days, of = d["activity"]["days"], d["window"]["days"]
+        p.ring(cx, cy, r, 9, [(100 * days / max(of, 1), GOLD)], track=FOREST_2)
+        p.text(cx, cy - 6, f"{days}/{of}", "Inter-SemiBold", 20, white, center=True)
+        p.text(cx, cy - 62 - 6, "days you practised", "Inter", SIZE["caption"], MINT, center=True)
+
+    # The four numbers, on cards riding the band's edge.
     a = d["activity"]
-    hero = [
+    stats = [
         (a["sessions"], "sessions"),
         (a["minutes"], "minutes in interviews"),
-        (len(a.get("new_concepts", [])), "topics marked for\nthe first time"),
-        (f"{a['days']}", f"days you practised\n(of {d['window']['days']})"),
+        (len(a.get("new_concepts", [])), "topics marked for the first time"),
+        (a["days"], f"days you practised, of {d['window']['days']}"),
     ]
-    colw = CW / 4
-    y -= 52
-    for i, (value, caption) in enumerate(hero):
-        x = X0 + i * colw
-        p.text(x, y, str(value), "Inter-SemiBold", SIZE["hero"], INK if value not in (0, "0") else FAINT)
-        cy = y - 14
-        for line in caption.split("\n"):
-            p.text(x + 2, cy, line, "Inter-Medium", SIZE["caption"], SOFT)
-            cy -= 9.5
-    y -= 44
+    gap = 10
+    cw = (CW - 3 * gap) / 4
+    top = H - band_h + 38
+    for i, (value, caption) in enumerate(stats):
+        x = X0 + i * (cw + gap)
+        p.card(x, top, cw, 76)
+        c.setFillColor(GOLD if i == 0 else BRAND)
+        c.roundRect(x + 12, top - 9, 22, 3, 1.5, stroke=0, fill=1)
+        p.text(x + 12, top - 44, str(value), "Inter-SemiBold", 30, INK if value not in (0, "0") else FAINT)
+        p.para(
+            caption,
+            x + 12,
+            top - 58,
+            cw - 20,
+            "Inter-Medium",
+            SIZE["caption"],
+            color=SOFT,
+            max_lines=2,
+            leading=9,
+        )
+    y = top - 76 - 26
 
-    # What you earned: wins first, always above the reality (Amabile).
-    p.caps(X0, y, "What you earned", size=SIZE["caption"] + 0.5)
-    y -= 15
+    # 01 · What you earned: wins first, always above the reality (Amabile).
+    y = p.strip(y, "1", "What you earned", GOLD)
     wins = d.get("wins") or []
     if wins:
         for w in wins[:3]:
             ev = (d["facts"].get(w["fact"]) or {}).get("evidence") or []
             href = ev[0]["link"] if ev else None
-            p.text(X0, y, "✓", "Sym", SIZE["body"], BRAND)
-            p.para(w["text"], X0 + 15, y, CW - 30, "Inter-Medium", SIZE["body"], max_lines=1, href=href)
+            p.badge(X0 + 7, y + 3, "✓", GOLD, white, r=7)
+            p.para(w["text"], X0 + 22, y, CW - 36, "Inter-Medium", SIZE["body"], max_lines=1, href=href)
             if href:
                 p.text(X1, y, "▸", "Sym", SIZE["small"], BRAND, right=True)
-            y -= 16
+            y -= 18
     else:
         line = (
             (
                 "Nothing to name yet: a win here is a topic that held or a commitment you kept, "
-                "and this window "
-                "didn't have one."
+                "and this window didn't have one."
             )
             if a["sessions"]
             else "Nothing this fortnight."
         )
-        y = p.para(line, X0, y, CW, "Inter", SIZE["small"], color=SOFT) - 2
-    y -= 6
+        y = p.para(line, X0 + 4, y, CW, "Inter", SIZE["small"], color=SOFT) - 2
+    y -= 8
 
-    # The one reality: a dark band, never first on the page, always with its evidence (§6.3.7).
+    # The one reality: a night card with a gold edge (§6.3.7).
     if t.get("reality"):
-        lines = simpleSplit(t["reality"], "Inter-Medium", SIZE["body"], CW - 36)[:4]
-        bh = 30 + len(lines) * 15
-        p.c.setFillColor(BAND)
-        p.c.roundRect(X0, y - bh, CW, bh, 3, stroke=0, fill=1)
-        p.caps(X0 + 18, y - 17, "The reality", size=SIZE["caption"], color=HexColor("#9FD8BF"))
-        ly = y - 33
+        lines = _lines(t["reality"], "Inter-Medium", SIZE["body"], CW - 44)[:4]
+        bh = 40 + len(lines) * 15
+        p.card(X0, y, CW, bh, fill=NIGHT, stroke=None)
+        p.accent(X0, y, bh, GOLD, width=5)
+        p.caps(X0 + 20, y - 18, "The reality", color=GOLD, size=SIZE["caption"] + 0.5)
+        p.text(
+            X1 - 16,
+            y - 18,
+            "the way through is on the last page ▸",
+            "Inter",
+            SIZE["caption"],
+            MINT,
+            right=True,
+        )
+        ly = y - 34
         for line in lines:
-            p.text(X0 + 18, ly, line, "Inter-Medium", SIZE["body"], white)
+            p.text(X0 + 20, ly, line, "Inter-Medium", SIZE["body"], white)
             ly -= 15
-        goal = d.get("goal") or {}
-        if goal.get("goal_id"):
-            p.c.linkURL(link(f"/goals/{goal['goal_id']}"), (X0, y - bh, X1, y), relative=0, thickness=0)
-        y -= bh + 18
+        goal_id = (d.get("goal") or {}).get("goal_id")
+        if goal_id:
+            c.linkURL(link(f"/goals/{goal_id}"), (X0, y - bh, X1, y), relative=0, thickness=0)
+        y -= bh + 20
     else:
         y -= 4
 
-    # The eight attributes, as Core's mastery states (texture as well as colour: they survive greyscale).
-    p.caps(X0, y, "Your eight attributes", size=SIZE["caption"] + 0.5)
+    # 02 · The eight attributes, as cards in two columns, Core's states as textures.
     legend = [
         ("strong", "solid-green-full"),
         ("solid", "solid-green"),
@@ -314,99 +576,48 @@ def page_glance(p: Pen) -> None:
         ("not measured", "not_measured"),
     ]
     lx = X1
-    for label, tex in reversed(legend):
-        lw = pdfmetrics.stringWidth(label, "Inter", SIZE["caption"])
+    for name, tex in reversed(legend):
+        lw = pdfmetrics.stringWidth(name, "Inter", SIZE["caption"])
         lx -= lw
-        p.text(lx, y, label, "Inter", SIZE["caption"], SOFT)
+        p.text(lx, y, name, "Inter", SIZE["caption"], SOFT)
         lx -= 11
         p.segment(lx, y - 1, 8, 7, tex)
         lx -= 9
-    y -= 18
-    label_w, bar_w = 150, 150
-    for attr in d["attributes"]:
-        p.text(X0, y, attr["name"], "Inter-Medium", SIZE["small"], INK)
-        bx, by, bh = X0 + label_w, y - 2.5, 10
-        if attr["not_measured"]:
-            p.segment(bx, by, bar_w, bh, "not_measured")
-        elif not attr["segments"] and attr.get("pace_share") is not None:
-            p.segment(bx, by, bar_w, bh, "dashed")
-            share = max(0.0, min(1.0, attr["pace_share"]))
-            if share > 0:
-                p.segment(bx, by, bar_w * share, bh, "solid-green" if share >= 0.8 else "solid-amber")
-        else:
-            total = sum(s["n"] for s in attr["segments"]) or 1
-            x = bx
-            for s in attr["segments"]:
-                w = bar_w * s["n"] / total
-                p.segment(x, by, w, bh, s["texture"])
-                x += w
-        note = attr.get("delta_text") or attr.get("note") or ""
-        p.para(
-            note,
-            bx + bar_w + 12,
-            y,
-            X1 - (bx + bar_w + 12),
-            "Inter",
-            SIZE["caption"] + 0.5,
-            color=SOFT,
-            max_lines=1,
-        )
-        y -= 19
-    if t.get("light_note"):
-        y = p.para(t["light_note"], X0, y - 4, CW, "Inter-Italic", SIZE["small"], color=SOFT)
-
-
-# ── page 2: what is behind it (the analyst's page) ──────────────────────────────────────────────
-
-
-def page_behind(p: Pen) -> None:
-    d, t = p.doc, p.doc["text"]
-    p.masthead("What is behind it")
-    y = p.y - 34
-    p.text(X0, y, "What is behind it", "Lora-SemiBold", SIZE["h1"])
-    y -= 26
-    gap = 18
-    colw = (CW - gap) / 2
-    lx, rx = X0, X0 + colw + gap
-    p.caps(lx, y, "Strengths (earned)", size=SIZE["caption"] + 0.5, color=BRAND)
-    p.caps(rx, y, "Where it breaks", size=SIZE["caption"] + 0.5, color=AMBER)
+    p.strip(y, "2", "Your eight attributes", BRAND, reserve=X1 - lx + 6)
     y -= 16
-    ly = ry = y
-    if d.get("strengths"):
-        for i, s in enumerate(d["strengths"], 1):
-            ly = p.para(
-                f"{i}  {s['name']}", lx, ly, colw, "Inter-SemiBold", SIZE["body"], max_lines=1, href="/skills"
-            )
+    colw = (CW - 10) / 2
+    cell_h = 50
+    for i, attr in enumerate(d["attributes"]):
+        col, row = i % 2, i // 2
+        x = X0 + col * (colw + 10)
+        top_ = y - row * (cell_h + 7)
+        p.card(x, top_, colw, cell_h, shadow=False)
+        p.text(x + 12, top_ - 15, attr["name"], "Inter-SemiBold", SIZE["small"] + 0.5, INK)
+        p.bar(x + 12, top_ - 28, colw - 24, 8, attr["segments"], attr["not_measured"], attr.get("pace_share"))
+        note = attr.get("delta_text") or attr.get("note") or ""
+        p.para(note, x + 12, top_ - 41, colw - 24, "Inter", SIZE["caption"], color=SOFT, max_lines=1)
+    y -= 4 * (cell_h + 7) + 4
+    if t.get("light_note"):
+        p.para(t["light_note"], X0, y, CW, "Inter-Italic", SIZE["small"], color=SOFT, max_lines=2)
+
+
+# ── page 2: what is behind it ──────────────────────────────────────────────────────────────────
+
+
+def _panel_items(d: dict, kind: str) -> list[tuple[str, list[tuple[str, str, float, Color]], str | None]]:
+    """(title, [(text, font, size, colour)], link) per item, so a panel can be measured before it is drawn."""
+    out = []
+    if kind == "strengths":
+        for i, s in enumerate(d.get("strengths") or [], 1):
+            rows = []
             if s.get("quote"):
-                ly = p.para(
-                    f"“{s['quote']['quote']}”",
-                    lx + 12,
-                    ly,
-                    colw - 12,
-                    "Lora-Italic",
-                    SIZE["small"] + 0.5,
-                    color=INK,
-                    max_lines=3,
-                    href=s["quote"]["link"],
-                )
-            ly = p.para(
-                f"Shown {s['observations']} times · {s['trend']}",
-                lx + 12,
-                ly,
-                colw - 12,
-                "Inter",
-                SIZE["caption"] + 0.5,
-                color=SOFT,
+                rows.append((f"“{s['quote']['quote']}”", "Lora-Italic", SIZE["small"] + 0.5, INK))
+            rows.append(
+                (f"Shown {s['observations']} times · {s['trend']}", "Inter", SIZE["caption"] + 0.5, SOFT)
             )
-            ly -= 6
+            out.append((f"{i}  {s['name']}", rows, (s.get("quote") or {}).get("link") or "/skills"))
     else:
-        ly = p.para(t["no_strength"], lx, ly, colw, "Inter", SIZE["small"], color=SOFT)
-    if d.get("breaks"):
-        for i, b in enumerate(d["breaks"], 1):
-            href = ((d["facts"].get(b["fact"]) or {}).get("evidence") or [{}])[0].get("link")
-            ry = p.para(
-                f"{i}  {b['name']}", rx, ry, colw, "Inter-SemiBold", SIZE["body"], max_lines=1, href=href
-            )
+        for i, b in enumerate(d.get("breaks") or [], 1):
             bits = []
             if b.get("session") and not b.get("concept_id"):
                 bits.append(
@@ -422,143 +633,199 @@ def page_behind(p: Pen) -> None:
                 bits.append(f"it blocks {b['blocks']} other topic{'s' if b['blocks'] != 1 else ''}")
             if b.get("weight"):
                 bits.append("it is core to your goal")
-            if bits:
-                ry = p.para(
-                    " · ".join(bits) + ".",
-                    rx + 12,
-                    ry,
-                    colw - 12,
-                    "Inter",
-                    SIZE["small"],
-                    color=SOFT,
-                    max_lines=3,
-                )
+            rows = [(" · ".join(bits) + ".", "Inter", SIZE["small"], SOFT)] if bits else []
             if b.get("quote"):
-                ry = p.para(
-                    f"“{b['quote']['quote']}”",
-                    rx + 12,
-                    ry,
-                    colw - 12,
-                    "Lora-Italic",
-                    SIZE["small"] + 0.5,
-                    max_lines=2,
-                    href=b["quote"]["link"],
-                )
-            ry -= 6
-    else:
-        ry = p.para(t["no_break"], rx, ry, colw, "Inter", SIZE["small"], color=SOFT)
-    y = min(ly, ry) - 14
-    p.rule(y + 6)
+                rows.append((f"“{b['quote']['quote']}”", "Lora-Italic", SIZE["small"] + 0.5, INK))
+            href = ((d["facts"].get(b["fact"]) or {}).get("evidence") or [{}])[0].get("link")
+            out.append((f"{i}  {b['name']}", rows, href))
+    return out
+
+
+def _panel_height(items, width: float) -> float:
+    h = 30
+    for _title, rows, _href in items:
+        h += 16
+        for text, font, size, _color in rows:
+            h += len(_lines(text, font, size, width)[:3]) * size * 1.42
+        h += 8
+    return h
+
+
+def _draw_panel(
+    p: Pen,
+    x: float,
+    top: float,
+    w: float,
+    h: float,
+    label: str,
+    tint: Color,
+    edge: Color,
+    items,
+    empty: str | None,
+) -> None:
+    p.card(x, top, w, h, fill=tint, stroke=None)
+    p.accent(x, top, h, edge, width=4)
+    p.caps(x + 16, top - 18, label, color=edge, size=SIZE["caption"] + 0.5)
+    y = top - 36
+    if not items:
+        p.para(empty or "", x + 16, y, w - 28, "Inter", SIZE["small"], color=SOFT)
+        return
+    for title, rows, href in items:
+        y = p.para(title, x + 16, y, w - 28, "Inter-SemiBold", SIZE["body"], max_lines=1, href=href)
+        for text, font, size, color in rows:
+            y = p.para(
+                text,
+                x + 28,
+                y + 1,
+                w - 40,
+                font,
+                size,
+                color=color,
+                max_lines=3,
+                href=href if font == "Lora-Italic" else None,
+            )
+        y -= 6
+
+
+def page_behind(p: Pen) -> None:
+    d, t = p.doc, p.doc["text"]
+    c = p.c
+    p.paper()
+    y = p.title_band("02", "What is behind it", "What is behind it")
+
+    # Two tinted panels side by side, measured so they share one height.
+    gap = 12
+    colw = (CW - gap) / 2
+    s_items, b_items = _panel_items(d, "strengths"), _panel_items(d, "breaks")
+    ph = max(_panel_height(s_items, colw - 40), _panel_height(b_items, colw - 40), 96)
+    ph = min(ph, 250)
+    _draw_panel(p, X0, y, colw, ph, "Strengths · earned", MINT_SOFT, BRAND, s_items, t.get("no_strength"))
+    _draw_panel(
+        p, X0 + colw + gap, y, colw, ph, "Where it breaks", AMBER_SOFT, AMBER, b_items, t.get("no_break")
+    )
+    y -= ph + 24
+
+    # Every topic marked so far: chips in Core's textures.
     marked = d.get("marked") or []
     if marked:
-        y -= 10
-        p.caps(X0, y, "Every topic marked so far", size=SIZE["caption"] + 0.5)
-        p.text(
-            X1,
+        y = p.strip(y, "◆", "Every topic marked so far", BRAND, right="your skill graph's own words")
+        x, rows = X0, 0
+        for m in marked:
+            label = f"{m['name']}  ·  {m['label']}"
+            w = pdfmetrics.stringWidth(label, "Inter-Medium", SIZE["caption"] + 0.5) + 30
+            if x + w > X1:
+                x, rows = X0, rows + 1
+                y -= 22
+                if rows == 3:
+                    break
+            p.card(x, y + 10, w, 17, fill=white, stroke=LINE, radius=8.5, shadow=False)
+            p.segment(x + 8, y - 1.5, 8, 8, m["texture"])
+            p.text(x + 21, y, label, "Inter-Medium", SIZE["caption"] + 0.5, INK)
+            c.linkURL(link("/skills"), (x, y - 7, x + w, y + 10), relative=0, thickness=0)
+            x += w + 6
+        y -= 30
+
+    # The fortnight, day by day (Piktochart's journey strip): a filled day is a day you practised.
+    dates = set(d["activity"].get("dates") or [])
+    end = as_utc(d["window"]["end"]).date()
+    n = min(d["window"]["days"], 21)
+    if n:
+        y = p.strip(
             y,
-            "your skill graph's own words ▸",
-            "Inter",
-            SIZE["caption"],
-            SOFT,
-            right=True,
-            href="/skills",
+            "◷",
+            "Your fortnight, day by day",
+            GOLD,
+            right=f"{d['activity']['days']} of {d['window']['days']} days",
         )
-        y -= 15
-        half = (len(marked) + 1) // 2
-        for col, items in enumerate((marked[:half], marked[half:])):
-            cy = y
-            cx = X0 + col * (colw + gap)
-            for m in items:
-                p.segment(cx, cy - 1.5, 9, 8, m["texture"])
-                p.para(
-                    m["name"],
-                    cx + 15,
-                    cy,
-                    colw - 120,
-                    "Inter-Medium",
-                    SIZE["small"],
-                    max_lines=1,
-                    href="/skills",
-                )
-                tail = f"{m['label']} · {m['answers']} answer{'s' if m['answers'] != 1 else ''}"
-                p.text(cx + colw, cy, tail, "Inter", SIZE["caption"] + 0.5, SOFT, right=True)
-                cy -= 14
-        y -= 14 * half + 8
-        p.rule(y + 6)
+        cell = min(22.0, (CW - (n - 1) * 3) / n)
+        for i in range(n):
+            dd = end - timedelta(days=n - i)
+            x = X0 + i * (cell + 3)
+            if dd.isoformat() in dates:
+                c.setFillColor(BRAND)
+                c.roundRect(x, y - 8, cell, cell, 4, stroke=0, fill=1)
+            else:
+                c.setFillColor(white)
+                c.setStrokeColor(LINE)
+                c.roundRect(x, y - 8, cell, cell, 4, stroke=1, fill=1)
+            p.text(x + cell / 2, y - 20, "MTWTFSS"[dd.weekday()], "Inter", 6.5, SOFT, center=True)
+        y -= 46
 
-    # Where answers drop: small multiples on one scale (§6.5.3).
-    for panel in (d.get("drops") or [])[:2]:
-        y -= 10
-        p.caps(X0, y, panel["title"], size=SIZE["caption"] + 0.5)
-        y -= 16
+    # Where answers drop: one card per panel.
+    for panel in (d.get("drops") or [])[:1]:
+        rows = len(panel["buckets"])
+        hh = 40 + rows * 15 + 16
+        p.card(X0, y, CW, hh, shadow=False)
+        p.caps(X0 + 14, y - 16, panel["title"], color=SOFT, size=SIZE["caption"] + 0.5)
+        yy = y - 32
         for b in panel["buckets"]:
-            p.text(X0, y, b["label"], "Inter", SIZE["small"], INK)
-            bw = 200 * b["rate"] / 100
-            p.c.setFillColor(BRAND_MID if b["label"] != panel["cliff"] else AMBER)
-            p.c.rect(X0 + 110, y - 2, bw, 9, stroke=0, fill=1)
-            p.text(X0 + 116 + bw, y, f"{b['rate']}%  ({b['n']})", "Inter-Medium", SIZE["caption"] + 0.5, SOFT)
-            y -= 14
-        y = (
-            p.para(
-                f"The cliff is at the {panel['cliff']}.",
-                X0,
-                y - 2,
-                CW,
-                "Inter-Italic",
-                SIZE["small"],
-                color=SOFT,
+            p.text(X0 + 14, yy, b["label"], "Inter", SIZE["small"], INK)
+            bw = 230 * b["rate"] / 100
+            c.setFillColor(AMBER if b["label"] == panel["cliff"] else BRAND_MID)
+            c.roundRect(X0 + 120, yy - 2, max(bw, 2), 9, 3, stroke=0, fill=1)
+            p.text(
+                X0 + 126 + bw, yy, f"{b['rate']}%  ({b['n']})", "Inter-Medium", SIZE["caption"] + 0.5, SOFT
             )
-            - 6
-        )
+            yy -= 15
+        p.text(X0 + 14, yy - 2, f"The cliff is at the {panel['cliff']}.", "Inter-Italic", SIZE["small"], SOFT)
+        y -= hh + 14
 
-    # The one line that cost the most (M19's signature element, per window).
+    # The one line that cost the most: a quote card, gold quote mark inside the padding.
     if d.get("one_line"):
         ol = d["one_line"]
-        y -= 12
-        p.caps(X0, y, "The one line that cost you most", size=SIZE["caption"] + 0.5)
-        y -= 26
-        top = y + 16
-        y = p.para(
-            f"“{ol['quote']}”",
-            X0 + 14,
-            y,
-            CW - 14,
+        qlines = _lines(f"{ol['quote']}”", "Lora-Italic", SIZE["quote"], CW - 74)[:3]
+        hh = 46 + len(qlines) * 21 + 16
+        p.card(X0, y, CW, hh)
+        p.accent(X0, y, hh, AMBER, width=4)
+        p.caps(X0 + 18, y - 17, "The one line that cost you most", color=AMBER, size=SIZE["caption"] + 0.5)
+        p.text(X0 + 16, y - 52, "“", "Lora-SemiBold", 40, GOLD)
+        yy = p.para(
+            f"{ol['quote']}”",
+            X0 + 44,
+            y - 38,
+            CW - 74,
             "Lora-Italic",
             SIZE["quote"],
-            leading=24,
+            leading=21,
             max_lines=3,
             href=ol["link"],
         )
-        y = (
-            p.para(
-                f"Asked: {ol['question']}",
-                X0 + 14,
-                y + 4,
-                CW - 14,
-                "Inter",
-                SIZE["caption"] + 0.5,
-                color=SOFT,
-                max_lines=2,
-            )
-            - 6
+        p.para(
+            f"Asked: {ol['question']}",
+            X0 + 44,
+            yy + 2,
+            CW - 74,
+            "Inter",
+            SIZE["caption"] + 0.5,
+            color=SOFT,
+            max_lines=1,
         )
-        p.c.setFillColor(AMBER)
-        p.c.rect(X0, y + 8, 3, top - y - 8, stroke=0, fill=1)
+        y -= hh + 14
 
-    # How you sounded: M17's habits over time.
-    y -= 10
-    p.caps(X0, y, "How you sounded", size=SIZE["caption"] + 0.5)
-    y -= 16
+    # How you sounded: M17's habits, one small card each.
     sounded = d.get("sounded") or {}
-    if sounded.get("series"):
-        x = X0
-        for measure, s in sounded["series"].items():
-            p.text(x, y, s["label"] or measure, "Inter", SIZE["caption"] + 0.5, SOFT)
-            _spark(p, x, y - 22, 120, 16, s["values"])
-            x += 170
-        y -= 34
-    if t.get("sounded"):
-        y = p.para(t["sounded"], X0, y, CW, "Inter", SIZE["small"], color=SOFT, href="/coach/card")
+    series = list((sounded.get("series") or {}).items())[:3]
+    if series and y > M + 70:
+        cw = (CW - 2 * 10) / 3
+        for i, (measure, s) in enumerate(series):
+            x = X0 + i * (cw + 10)
+            p.card(x, y, cw, 58, shadow=False)
+            p.caps(x + 12, y - 15, s["label"] or measure, color=SOFT, size=SIZE["caption"])
+            _spark(p, x + 12, y - 48, cw - 60, 20, s["values"])
+        y -= 70
+    elif t.get("sounded") and y > M + 40:
+        p.card(X0, y, CW, 38, fill=MINT_SOFT, stroke=None, shadow=False)
+        p.para(
+            t["sounded"],
+            X0 + 14,
+            y - 16,
+            CW - 28,
+            "Inter",
+            SIZE["small"],
+            color=INK,
+            max_lines=2,
+            href="/coach/card",
+        )
 
 
 def _spark(p: Pen, x: float, y: float, w: float, h: float, values: list[float]) -> None:
@@ -567,74 +834,84 @@ def _spark(p: Pen, x: float, y: float, w: float, h: float, values: list[float]) 
     lo, hi = min(values), max(values)
     span = (hi - lo) or 1
     pts = [(x + w * i / (len(values) - 1), y + h * (v - lo) / span) for i, v in enumerate(values)]
-    p.c.setStrokeColor(BRAND)
-    p.c.setLineWidth(1.2)
-    path = p.c.beginPath()
+    c = p.c
+    c.setStrokeColor(BRAND)
+    c.setLineWidth(1.6)
+    c.setLineCap(1)
+    path = c.beginPath()
     path.moveTo(*pts[0])
     for pt in pts[1:]:
         path.lineTo(*pt)
-    p.c.drawPath(path, stroke=1, fill=0)
-    p.c.setFillColor(BRAND)
-    p.c.circle(pts[-1][0], pts[-1][1], 1.8, stroke=0, fill=1)
-    p.text(pts[-1][0] + 4, pts[-1][1] - 2, num(values[-1]), "Inter-Medium", SIZE["caption"], INK)
+    c.drawPath(path, stroke=1, fill=0)
+    c.setFillColor(GOLD)
+    c.circle(pts[-1][0], pts[-1][1], 2.4, stroke=0, fill=1)
+    p.text(pts[-1][0] + 6, pts[-1][1] - 3, num(values[-1]), "Inter-SemiBold", SIZE["small"], INK)
 
 
-# ── page 3: where to next (the plan) ────────────────────────────────────────────────────────────
+# ── page 3: where to next ──────────────────────────────────────────────────────────────────────
 
 
 def page_next(p: Pen) -> None:
     d, t = p.doc, p.doc["text"]
-    p.masthead("Where to next")
-    y = p.y - 34
-    p.text(X0, y, "Where to next", "Lora-SemiBold", SIZE["h1"])
-    y -= 26
+    c = p.c
+    p.paper()
+    y = p.title_band("03", "Where to next", "Where to next")
 
-    # Roles: bullet graphs of M22's readiness, decomposed (§6.5.3).
-    roles = d.get("roles") or []
+    # Roles, as rings (WHOOP), up to four.
+    roles = (d.get("roles") or [])[:4]
     if roles:
-        p.caps(X0, y, "Roles your evidence fits today", size=SIZE["caption"] + 0.5)
-        y -= 17
-        bar_x, bar_w = X0 + 190, 220
-        for r in roles[:4]:
+        y = p.strip(y, "◎", "Roles your evidence fits today", BRAND)
+        gap = 10
+        cw = (CW - (len(roles) - 1) * gap) / len(roles) if len(roles) > 1 else CW / 2
+        for i, r in enumerate(roles):
+            x = X0 + i * (cw + gap)
+            p.card(x, y, cw, 128)
+            cx, cy = x + cw / 2, y - 44
+            p.ring(
+                cx,
+                cy,
+                26,
+                7,
+                [(r["demonstrated"], BRAND), (r["in_progress"], MINT), (r["claimed"], GOLD_SOFT)],
+            )
+            p.text(cx, cy - 5, f"{num(r['readiness'])}%", "Inter-SemiBold", 14, INK, center=True)
+            p.para(
+                r["name"],
+                x + 10,
+                y - 86,
+                cw - 20,
+                "Inter-SemiBold",
+                SIZE["small"],
+                max_lines=2,
+                href=r["link"],
+            )
             tag = {"goal": "your goal", "within_reach": "within reach", "stretch": "stretch"}.get(
                 r["relation"], ""
             )
-            p.para(r["name"], X0, y, 182, "Inter-SemiBold", SIZE["small"] + 0.5, max_lines=1, href=r["link"])
-            p.text(X0, y - 10, tag, "Inter", SIZE["caption"], BRAND if r["relation"] == "goal" else SOFT)
-            p.c.setStrokeColor(LINE)
-            p.c.setLineWidth(0.6)
-            p.c.rect(bar_x, y - 3, bar_w, 11, stroke=1, fill=0)
-            x = bar_x
-            for key, tex in (
-                ("demonstrated", "solid-green-full"),
-                ("in_progress", "hatched"),
-                ("claimed", "dashed"),
-                ("unassessed", "dotted"),
-            ):
-                w = bar_w * max(0.0, r.get(key) or 0) / 100
-                if w > 0.4:
-                    p.segment(x, y - 3, w, 11, tex)
-                    x += w
-            p.c.setStrokeColor(INK)
-            p.c.setLineWidth(1.4)
-            p.c.line(bar_x + bar_w, y - 6, bar_x + bar_w, y + 11)
-            p.text(bar_x + bar_w + 8, y, f"{num(r['readiness'])}%", "Inter-SemiBold", SIZE["body"], INK)
+            if tag:
+                p.pill(
+                    x + 10,
+                    y - 116,
+                    tag,
+                    BRAND if r["relation"] == "goal" else MINT_SOFT,
+                    white if r["relation"] == "goal" else BRAND,
+                )
             if r.get("postings"):
                 plural = "s" if r["postings"] != 1 else ""
                 p.text(
-                    X1,
-                    y - 10,
-                    f"in {r['postings']} campus posting{plural}",
+                    x + cw - 10,
+                    y - 116,
+                    f"{r['postings']} posting{plural}",
                     "Inter",
                     SIZE["caption"],
                     SOFT,
                     right=True,
                 )
-            y -= 27
+        y -= 128 + 12
         y = (
             p.para(
-                "Readiness counts what you have shown at your target level, not what is on your resume. "
-                "Solid: shown · hatched: on its way · outline: only claimed.",
+                "Rings count what you have shown at your target level, not what is on your resume. "
+                "Green: shown · light: on its way · gold: only claimed.",
                 X0,
                 y,
                 CW,
@@ -642,102 +919,149 @@ def page_next(p: Pen) -> None:
                 SIZE["caption"] + 0.5,
                 color=SOFT,
             )
-            - 8
+            - 10
         )
 
-    # The one thing.
+    # The one thing: a solid forest card, the action in Lora, a button.
     actions = d.get("actions") or []
     primary = next((a for a in actions if a.get("primary")), None)
     if primary:
-        p.rule(y + 4)
-        y -= 14
-        p.caps(X0, y, "The one thing · next 14 days", size=SIZE["caption"] + 0.5, color=BRAND)
-        p.text(X1, y - 2, "◉", "Sym", 16, BRAND, right=True)
-        y -= 25
-        y = p.para(primary["title"], X0, y, CW - 40, "Lora-SemiBold", SIZE["quote"], leading=23, max_lines=2)
-        if primary.get("detail"):
-            y = p.para(
-                primary["detail"], X0, y + 2, CW - 40, "Inter", SIZE["small"] + 0.5, color=SOFT, max_lines=2
+        tl = _lines(primary["title"], "Lora-SemiBold", 18, CW - 60)[:2]
+        dl = _lines(primary.get("detail") or "", "Inter", SIZE["small"] + 0.5, CW - 60)[:2]
+        hh = 52 + len(tl) * 22 + len(dl) * 13 + 40
+        p.card(X0, y, CW, hh, fill=FOREST, stroke=None)
+        p.stripes(X0 + CW * 0.6, y - hh, CW * 0.4, hh, alpha=0.06)
+        p.caps(X0 + 20, y - 20, "The one thing · next 14 days", color=GOLD, size=SIZE["caption"] + 0.5)
+        yy = p.para(
+            primary["title"],
+            X0 + 20,
+            y - 44,
+            CW - 60,
+            "Lora-SemiBold",
+            18,
+            leading=22,
+            color=white,
+            max_lines=2,
+        )
+        if dl:
+            yy = p.para(
+                primary["detail"],
+                X0 + 20,
+                yy + 2,
+                CW - 60,
+                "Inter",
+                SIZE["small"] + 0.5,
+                color=MINT,
+                max_lines=2,
+                leading=13,
             )
         label = f"Start · {primary['minutes']} min"
-        bw = pdfmetrics.stringWidth(label, "Inter-SemiBold", SIZE["small"]) + 34
-        p.c.setFillColor(BRAND)
-        p.c.roundRect(X0, y - 14, bw, 20, 10, stroke=0, fill=1)
-        p.text(X0 + 13, y - 7, label, "Inter-SemiBold", SIZE["small"], white)
-        p.text(X0 + bw - 15, y - 7, "▸", "Sym", SIZE["small"], white)
-        p.c.linkURL(link(primary["link"]), (X0, y - 14, X0 + bw, y + 6), relative=0, thickness=0)
+        bw = pdfmetrics.stringWidth(label, "Inter-SemiBold", SIZE["small"]) + 36
+        c.setFillColor(GOLD)
+        c.roundRect(X0 + 20, yy - 16, bw, 22, 11, stroke=0, fill=1)
+        p.text(X0 + 34, yy - 8, label, "Inter-SemiBold", SIZE["small"], FOREST)
+        p.text(X0 + 20 + bw - 15, yy - 8, "▸", "Sym", SIZE["small"], FOREST)
+        c.linkURL(link(primary["link"]), (X0 + 20, yy - 16, X0 + 20 + bw, yy + 6), relative=0, thickness=0)
         p.para(
             "Say you'll do it in the web report, and the next one tells you whether it happened.",
-            X0 + bw + 12,
-            y - 7,
-            CW - bw - 12,
+            X0 + 32 + bw,
+            yy - 8,
+            CW - bw - 52,
             "Inter-Italic",
             SIZE["caption"] + 0.5,
-            color=SOFT,
+            color=MINT,
             max_lines=2,
             href=f"/reports/{d.get('issue_id', '')}",
         )
-        y -= 32
-        others = [a for a in actions if not a.get("primary")]
+        y -= hh + 12
+
+        others = [a for a in actions if not a.get("primary")][:2]
         if others:
-            p.text(X0, y, "Also, if there's time:", "Inter-Medium", SIZE["small"], SOFT)
-            y -= 14
-            for a in others:
-                p.text(X0, y, "○", "Sym", SIZE["small"], BRAND)
-                p.para(
-                    f"{a['title']} · {a['minutes']} min",
-                    X0 + 14,
-                    y,
-                    CW - 30,
-                    "Inter",
-                    SIZE["small"] + 0.5,
-                    max_lines=1,
-                    href=a["link"],
+            ow = (CW - 10) / 2 if len(others) == 2 else CW
+            for i, a in enumerate(others):
+                x = X0 + i * (ow + 10)
+                p.card(x, y, ow, 56, shadow=False)
+                p.caps(
+                    x + 12,
+                    y - 14,
+                    f"Also, if there's time · {a['minutes']} min",
+                    color=SOFT,
+                    size=SIZE["caption"],
                 )
-                p.text(X1, y, "▸", "Sym", SIZE["small"], BRAND, right=True)
-                y -= 14
-        y -= 4
+                p.para(
+                    a["title"],
+                    x + 12,
+                    y - 30,
+                    ow - 34,
+                    "Inter-SemiBold",
+                    SIZE["small"],
+                    max_lines=2,
+                    href=a["link"],
+                    leading=12,
+                )
+                p.text(x + ow - 12, y - 30, "▸", "Sym", SIZE["small"], BRAND, right=True)
+            y -= 68
 
-    # Last time you said you'd…
+    # Last time you said you'd…, then what is coming up, as chips.
     if d.get("commitments_last"):
-        p.text(X0, y, "Last time you said you'd:", "Inter-Medium", SIZE["small"], SOFT)
-        x = X0 + 128
-        for c in d["commitments_last"][:3]:
-            mark = {"done": "✓", "not_done": "✗"}.get(c.get("outcome"), "·")
-            p.text(x, y, mark, "Sym", SIZE["small"], BRAND if mark == "✓" else AMBER)
-            x += 11 + p.text(x + 11, y, (c.get("title") or "")[:34], "Inter", SIZE["small"], INK) + 10
-        y -= 18
-
-    # Coming up.
+        x = X0 + p.text(X0, y, "Last time you said you'd:", "Inter-Medium", SIZE["small"], SOFT) + 8
+        for cm in d["commitments_last"][:3]:
+            done = cm.get("outcome") == "done"
+            x += (
+                p.pill(
+                    x,
+                    y,
+                    f"{'✓' if done else '✗'}  {(cm.get('title') or '')[:30]}",
+                    MINT_SOFT if done else AMBER_SOFT,
+                    BRAND if done else AMBER,
+                    name="Inter-Medium",
+                )
+                + 6
+            )
+        y -= 22
     if d.get("coming_up"):
-        parts = [f"{c['label']} · {day(c['date'])} ({c['days']} days)" for c in d["coming_up"]]
-        p.text(X0, y, "Coming up:", "Inter-Medium", SIZE["small"], SOFT)
-        p.para("   ".join(parts), X0 + 60, y, CW - 60, "Inter", SIZE["small"], max_lines=2)
-        y -= 20
+        x = X0 + p.text(X0, y, "Coming up:", "Inter-Medium", SIZE["small"], SOFT) + 8
+        for cu in d["coming_up"][:2]:
+            x += (
+                p.pill(
+                    x,
+                    y,
+                    f"{day(cu['date'])} · {cu['label']} · {cu['days']} days",
+                    GOLD_SOFT,
+                    INK,
+                    name="Inter-Medium",
+                )
+                + 6
+            )
+        y -= 26
 
-    # The closing note, signed.
+    # The closing note, signed: a card with a gold edge.
     if t.get("closing"):
-        p.rule(y + 6)
-        y -= 16
-        y = p.para(t["closing"], X0, y, CW - 10, "Lora-SemiBold", SIZE["h2"], leading=18, max_lines=4)
-        p.text(X1, y + 2, f"— {t['signature']}", "Lora-Italic", SIZE["body"], SOFT, right=True)
-        y -= 14
+        cl = _lines(t["closing"], "Lora-SemiBold", SIZE["h2"], CW - 44)[:4]
+        hh = 28 + len(cl) * 18 + 18
+        if y - hh > M + 70:
+            p.card(X0, y, CW, hh)
+            p.accent(X0, y, hh, GOLD, width=4)
+            yy = p.para(
+                t["closing"], X0 + 20, y - 22, CW - 44, "Lora-SemiBold", SIZE["h2"], leading=18, max_lines=4
+            )
+            p.text(X1 - 16, yy + 2, f"— {t['signature']}", "Lora-Italic", SIZE["body"], SOFT, right=True)
 
-    # The method footer: how it was made, who can see it, and the live report.
-    qr_size = 54
-    fy = M + 22
-    _qr(p, X1 - qr_size, fy - 6, qr_size, link(f"/reports/{d.get('issue_id', '')}"))
-    p.para(t["method"], X0, fy + 30, CW - qr_size - 16, "Inter", SIZE["caption"], color=SOFT, max_lines=3)
+    # How it was made, who can see it, and the live report.
+    qr = 50
+    fy = M + 20
+    _qr(p, X1 - qr, fy - 4, qr, link(f"/reports/{d.get('issue_id', '')}"))
+    p.para(t["method"], X0, fy + 30, CW - qr - 16, "Inter", SIZE["caption"], color=SOFT, max_lines=2)
     p.para(
-        t["visibility"] + " Open your access log in Settings.",
+        t["visibility"] + " Open your access log in Report settings.",
         X0,
-        fy + 4,
-        CW - qr_size - 16,
+        fy + 6,
+        CW - qr - 16,
         "Inter-Medium",
         SIZE["caption"],
         color=SOFT,
         max_lines=2,
-        href="/settings#reports",
+        href="/reports/settings#access",
     )
 
 
@@ -751,25 +1075,29 @@ def _qr(p: Pen, x: float, y: float, size: float, url: str) -> None:
     p.c.linkURL(url, (x, y, x + size, y + size), relative=0, thickness=0)
 
 
-# ── the monthly pages ───────────────────────────────────────────────────────────────────────────
+# ── the monthly pages ──────────────────────────────────────────────────────────────────────────
 
 
 def page_numbers(p: Pen) -> None:
-    """M0: your month in numbers. The one page made to be shared; only earned numbers, no comparisons."""
+    """M0: your month in numbers. A full colour field, the one page made to be shared; earned numbers only."""
     d = p.doc
     m = d.get("monthly") or {}
-    p.masthead("Your month in numbers")
-    y = p.y - 60
-    p.text(X0, y, "Your month", "Lora-SemiBold", SIZE["headline"])
-    y -= 22
-    p.text(X0, y, f"{m.get('days', 28)} days, in the numbers you earned", "Inter", SIZE["body"], SOFT)
-    y -= 70
+    c = p.c
+    p.paper(FOREST)
+    p.stripes(0, 0, W, H, alpha=0.05, step=12)
+    p.caps(X0, H - M + 2, "WePrepare · Your month in numbers", color=MINT)
+    p.text(X1, H - M + 2, p.who(), "Inter-Medium", SIZE["caption"], MINT, right=True)
+    p.text(X0, H - 130, "Your month", "Lora-SemiBold", 46, white)
+    p.text(X0, H - 156, f"{m.get('days', 28)} days, in the numbers you earned", "Inter", SIZE["body"], MINT)
+    y = H - 270
     nums = (m.get("numbers") or [])[:3]
     colw = CW / max(1, len(nums))
     for i, n in enumerate(nums):
         x = X0 + i * colw
-        p.text(x, y, num(n["value"]), "Inter-SemiBold", SIZE["hero"] + 12, BRAND)
-        p.para(n["unit"], x + 2, y - 16, colw - 14, "Inter-Medium", SIZE["small"], color=SOFT)
+        p.text(x, y, num(n["value"]), "Inter-SemiBold", 62, GOLD)
+        c.setFillColor(GOLD)
+        c.rect(x, y - 14, 26, 2.5, stroke=0, fill=1)
+        p.para(n["unit"], x, y - 30, colw - 18, "Inter-Medium", SIZE["body"], color=white, max_lines=2)
     if not nums:
         p.para(
             "A quiet month: no numbers to celebrate, and none invented.",
@@ -777,28 +1105,28 @@ def page_numbers(p: Pen) -> None:
             y,
             CW,
             "Lora-Italic",
-            SIZE["quote"],
-            color=SOFT,
+            18,
+            color=MINT,
         )
-    y -= 70
+    y -= 110
     if m.get("wins"):
-        p.caps(X0, y, "What you earned this month", size=SIZE["caption"] + 1, color=BRAND)
-        y -= 20
+        p.caps(X0, y, "What you earned this month", color=GOLD, size=SIZE["caption"] + 1)
+        y -= 26
         for f in m["wins"]:
-            p.text(X0, y, "✓", "Sym", SIZE["h2"], BRAND)
-            y = p.para(f, X0 + 20, y, CW - 20, "Lora-SemiBold", SIZE["h2"] + 1, max_lines=2) - 4
+            p.badge(X0 + 8, y + 4, "✓", GOLD, FOREST, r=8)
+            y = p.para(f, X0 + 26, y, CW - 26, "Lora-SemiBold", SIZE["h2"] + 1, color=white, max_lines=2) - 8
     if m.get("best_day"):
         y -= 18
-        p.caps(X0, y, "Your month's shape", size=SIZE["caption"] + 1, color=BRAND)
-        y -= 20
-        p.para(f"{m['best_day']}s were your day.", X0, y, CW, "Lora-Italic", SIZE["quote"])
+        p.caps(X0, y, "Your month's shape", color=GOLD, size=SIZE["caption"] + 1)
+        y -= 28
+        p.para(f"{m['best_day']}s were your day.", X0, y, CW, "Lora-Italic", 22, color=white)
     p.text(
         X0,
         M + 6,
         "Share this page from the web report: only this page, and only the numbers you tick.",
         "Inter-Italic",
         SIZE["caption"] + 0.5,
-        SOFT,
+        MINT,
         href=f"/reports/{d.get('issue_id', '')}",
     )
 
@@ -807,132 +1135,150 @@ def page_month(p: Pen) -> None:
     """M1: your month, the trend."""
     d = p.doc
     m = d.get("monthly") or {}
-    p.masthead("Your month")
-    y = p.y - 34
-    p.text(X0, y, "Your month", "Lora-SemiBold", SIZE["h1"])
-    y -= 30
-    p.caps(X0, y, "When you practised", size=SIZE["caption"] + 0.5)
-    y -= 14
+    c = p.c
+    p.paper()
+    y = p.title_band("", "Your month", "Your month")
+    y = p.strip(y, "◷", "When you practised", GOLD)
     dates = set(d["activity"].get("dates") or [])
     end = as_utc(d["window"]["end"]).date()
     start = end - timedelta(days=m.get("days", 28))
     first = start - timedelta(days=start.weekday())
-    for i, name in enumerate(("M", "T", "W", "T", "F", "S", "S")):
-        p.text(X0 + 60 + i * 22, y, name, "Inter-Medium", SIZE["caption"], SOFT)
-    y -= 6
+    p.card(X0, y + 8, CW, 30 + 22 * (((end - first).days // 7) + 1), shadow=False)
+    for i, name in enumerate(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")):
+        p.text(X0 + 74 + i * 30 + 10, y - 10, name, "Inter-Medium", SIZE["caption"], SOFT, center=True)
     cur, row = first, 0
     while cur < end:
-        p.text(X0, y - 12 - row * 20, f"wk {row + 1}", "Inter", SIZE["caption"], SOFT)
+        p.text(X0 + 16, y - 32 - row * 22, f"week {row + 1}", "Inter", SIZE["caption"], SOFT)
         for i in range(7):
-            dday = cur + timedelta(days=i)
-            x = X0 + 58 + i * 22
-            yy = y - 18 - row * 20
-            if start <= dday < end:
-                if dday.isoformat() in dates:
-                    p.c.setFillColor(BRAND)
-                    p.c.roundRect(x, yy, 15, 15, 2, stroke=0, fill=1)
+            dd = cur + timedelta(days=i)
+            x = X0 + 74 + i * 30
+            yy = y - 40 - row * 22
+            if start <= dd < end:
+                if dd.isoformat() in dates:
+                    c.setFillColor(BRAND)
+                    c.roundRect(x, yy, 20, 18, 4, stroke=0, fill=1)
                 else:
-                    p.c.setStrokeColor(LINE)
-                    p.c.roundRect(x, yy, 15, 15, 2, stroke=1, fill=0)
+                    c.setFillColor(PAPER)
+                    c.setStrokeColor(LINE)
+                    c.roundRect(x, yy, 20, 18, 4, stroke=1, fill=1)
         cur += timedelta(days=7)
         row += 1
-    y -= 28 + row * 20
-    series = [s for s in m.get("readiness_series") or [] if s.get("readiness") is not None]
-    if len(series) >= 2:
-        p.caps(X0, y, "Goal readiness across the month", size=SIZE["caption"] + 0.5)
-        y -= 16
-        first_r, last_r = series[0]["readiness"], series[-1]["readiness"]
-        p.text(X0, y, f"{num(first_r)}% → {num(last_r)}%", "Lora-SemiBold", SIZE["quote"], INK)
-        y -= 26
-    for label, item, color in (
-        ("The month's biggest move", m.get("biggest_move"), BRAND),
-        ("The month's stuck point", m.get("stuck"), AMBER),
-    ):
-        if item:
-            p.caps(X0, y, label, size=SIZE["caption"] + 0.5, color=color)
-            y -= 20
-            y = (
-                p.para(
-                    item["text"],
-                    X0,
-                    y,
-                    CW,
-                    "Lora-SemiBold",
-                    SIZE["h2"],
-                    leading=18,
-                    max_lines=3,
-                    href="/skills",
-                )
-                - 14
+    y -= 40 + row * 22 + 24
+    pair = [
+        ("The month's biggest move", m.get("biggest_move"), MINT_SOFT, BRAND),
+        ("The month's stuck point", m.get("stuck"), AMBER_SOFT, AMBER),
+    ]
+    shown = [x for x in pair if x[1]]
+    if shown:
+        colw = (CW - 12) / 2 if len(shown) == 2 else CW
+        hh = max(
+            36 + len(_lines(it["text"], "Lora-SemiBold", SIZE["h2"], colw - 36)[:4]) * 18 + 12
+            for _, it, _, _ in shown
+        )
+        for i, (label, item, tint, edge) in enumerate(shown):
+            x = X0 + i * (colw + 12)
+            p.card(x, y, colw, hh, fill=tint, stroke=None)
+            p.accent(x, y, hh, edge, width=4)
+            p.caps(x + 16, y - 18, label, color=edge, size=SIZE["caption"] + 0.5)
+            p.para(
+                item["text"],
+                x + 16,
+                y - 38,
+                colw - 32,
+                "Lora-SemiBold",
+                SIZE["h2"],
+                leading=18,
+                max_lines=4,
+                href="/skills",
             )
+        y -= hh + 22
     sounded = d.get("sounded") or {}
-    if sounded.get("series"):
-        p.caps(X0, y, "How you sounded across the month", size=SIZE["caption"] + 0.5)
-        y -= 16
-        x = X0
-        for measure, s in sounded["series"].items():
-            p.text(x, y, s["label"] or measure, "Inter", SIZE["caption"] + 0.5, SOFT)
-            _spark(p, x, y - 30, 130, 22, s["values"])
-            x += 170
+    series = list((sounded.get("series") or {}).items())[:3]
+    if series:
+        y = p.strip(y, "♪", "How you sounded across the month", BRAND)
+        cw = (CW - 20) / 3
+        for i, (measure, s) in enumerate(series):
+            x = X0 + i * (cw + 10)
+            p.card(x, y + 6, cw, 66, shadow=False)
+            p.caps(x + 12, y - 10, s["label"] or measure, color=SOFT, size=SIZE["caption"])
+            _spark(p, x + 12, y - 50, cw - 60, 26, s["values"])
 
 
 def page_direction(p: Pen) -> None:
-    """M2: your direction: on track or not yet, against the nearest deadline (never a probability)."""
+    """M2: your direction. On track or not yet, against the nearest deadline: a label, never a probability."""
     d, t = p.doc, p.doc["text"]
-    p.masthead("Your direction")
-    y = p.y - 34
-    p.text(X0, y, "Your direction", "Lora-SemiBold", SIZE["h1"])
-    y -= 30
-    if t.get("reality") and (d.get("reality") or {}).get("kind") in ("deadline_gap", "not_started"):
-        p.caps(X0, y, "Not yet on track", size=SIZE["small"], color=AMBER)
-        y -= 18
-        y = p.para(t["reality"], X0, y, CW, "Lora-SemiBold", SIZE["h2"] + 1, leading=19) - 10
-    else:
-        p.caps(X0, y, "On track as far as the evidence goes", size=SIZE["small"], color=BRAND)
-        y -= 22
-    roles = d.get("roles") or []
+    p.paper()
+    y = p.title_band("", "Your direction", "Your direction")
+    behind = t.get("reality") and (d.get("reality") or {}).get("kind") in ("deadline_gap", "not_started")
+    p.pill(
+        X0,
+        y,
+        "NOT YET ON TRACK" if behind else "ON TRACK, AS FAR AS THE EVIDENCE GOES",
+        AMBER if behind else BRAND,
+        white,
+        size=SIZE["small"],
+        name="Inter-Bold",
+        pad=10,
+    )
+    y -= 26
+    if behind:
+        lines = _lines(t["reality"], "Lora-SemiBold", SIZE["h2"] + 1, CW - 40)[:4]
+        hh = 26 + len(lines) * 19 + 10
+        p.card(X0, y, CW, hh)
+        p.accent(X0, y, hh, AMBER, width=4)
+        p.para(
+            t["reality"], X0 + 20, y - 22, CW - 40, "Lora-SemiBold", SIZE["h2"] + 1, leading=19, max_lines=4
+        )
+        y -= hh + 22
+    roles = (d.get("roles") or [])[:4]
     if roles:
-        p.caps(X0, y, "Role fit this month", size=SIZE["caption"] + 0.5)
-        y -= 18
-        for r in roles[:4]:
-            p.para(r["name"], X0, y, 180, "Inter-Medium", SIZE["body"], max_lines=1, href=r["link"])
-            bx, bw = X0 + 190, 220
-            p.c.setStrokeColor(LINE)
-            p.c.rect(bx, y - 3, bw, 11, stroke=1, fill=0)
+        y = p.strip(y, "◎", "Role fit this month", BRAND)
+        for r in roles:
+            p.card(X0, y + 8, CW, 30, shadow=False)
+            p.para(
+                r["name"],
+                X0 + 12,
+                y - 6,
+                170,
+                "Inter-SemiBold",
+                SIZE["small"] + 0.5,
+                max_lines=1,
+                href=r["link"],
+            )
+            bx, bw = X0 + 200, CW - 270
+            p.c.setFillColor(PAPER_TINT)
+            p.c.roundRect(bx, y - 8, bw, 9, 4.5, stroke=0, fill=1)
             x = bx
-            for key, tex in (
-                ("demonstrated", "solid-green-full"),
-                ("in_progress", "hatched"),
-                ("claimed", "dashed"),
-            ):
+            for key, color in (("demonstrated", BRAND), ("in_progress", MINT), ("claimed", GOLD_SOFT)):
                 w = bw * max(0.0, r.get(key) or 0) / 100
                 if w > 0.4:
-                    p.segment(x, y - 3, w, 11, tex)
+                    p.c.setFillColor(color)
+                    p.c.rect(x, y - 8, w, 9, stroke=0, fill=1)
                     x += w
-            p.text(bx + bw + 8, y, f"{num(r['readiness'])}%", "Inter-SemiBold", SIZE["body"])
-            y -= 20
+            p.text(X1 - 12, y - 6, f"{num(r['readiness'])}%", "Inter-SemiBold", SIZE["body"], INK, right=True)
+            y -= 36
         y -= 10
     focus = (d.get("actions") or [])[:3]
     if focus:
-        p.caps(X0, y, "Next month's focus", size=SIZE["caption"] + 0.5)
-        y -= 18
+        y = p.strip(y, "▶", "Next month's focus", GOLD)
         for i, a in enumerate(focus, 1):
-            y = (
-                p.para(
-                    f"{i}   {a['title']} · {a['minutes']} min",
-                    X0,
-                    y,
-                    CW - 20,
-                    "Inter-Medium",
-                    SIZE["body"],
-                    max_lines=1,
-                    href=a["link"],
-                )
-                - 4
+            p.card(X0, y + 8, CW, 30, shadow=False)
+            p.badge(X0 + 18, y - 3, str(i), GOLD, FOREST, r=8)
+            p.para(
+                f"{a['title']} · {a['minutes']} min",
+                X0 + 34,
+                y - 6,
+                CW - 60,
+                "Inter-SemiBold",
+                SIZE["small"] + 0.5,
+                max_lines=1,
+                href=a["link"],
             )
+            p.text(X1 - 12, y - 6, "▸", "Sym", SIZE["small"], BRAND, right=True)
+            y -= 36
 
 
-# ── assembly ────────────────────────────────────────────────────────────────────────────────────
+# ── assembly ───────────────────────────────────────────────────────────────────────────────────
 
 Page = tuple[str, str, Callable[[Pen], None]]
 
@@ -976,11 +1322,12 @@ def render(doc: dict) -> bytes | None:
         c.addOutlineEntry(label, key, level=0)
         pen = Pen(c, doc)
         draw(pen)
+        dark = key == "m0"
         if i + 1 < len(pages):
             nxt_key, nxt_label, _ = pages[i + 1]
-            pen.footer(i + 1, len(pages), f"Next: {nxt_label[0].lower()}{nxt_label[1:]}", nxt_key)
+            pen.footer(i + 1, len(pages), f"Next: {nxt_label[0].lower()}{nxt_label[1:]}", nxt_key, dark=dark)
         else:
-            pen.footer(i + 1, len(pages))
+            pen.footer(i + 1, len(pages), dark=dark)
         c.showPage()
     c.save()
     return buf.getvalue()

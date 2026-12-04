@@ -1113,3 +1113,12 @@ Built the same day, read against the shipped modules (fixtures recorded live). E
 - **Templates only**: no model is wired; the phrasing filter runs as a test on every sentence.
 - **Commitments resolve by kind** (a mock in the window, plan hours logged, drills done increased, a section
   taken, the topic answered again).
+- **Design revised 2026-12-04** after studying reference reports (Piktochart's student report card and monthly
+  report, Visme's annual report card, WHOOP's ring metrics, Venngage's dark monthly report). What they share,
+  and what the PDF and the web report now do: warm paper with white cards; a deep-green hero band on page 1
+  with the goal-readiness **ring** and the four numbers on cards riding its edge; a title band on every page;
+  numbered section strips; **gold** for what was earned, Core's amber for "needs work"; strengths and break
+  points as tinted panels with accent edges; topics as chips; the fortnight as a day strip; roles as rings; the
+  one thing on a forest card with a gold button; the closing note on a card with a gold edge; the monthly cover
+  as a full colour field. Type scale: headline 30 pt, stepping to 27 or 24 only when a headline needs four
+  lines (never truncated), h1 22, quote 16; the rest as §6.5.2.

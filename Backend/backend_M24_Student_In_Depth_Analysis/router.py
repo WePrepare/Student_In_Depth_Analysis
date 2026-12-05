@@ -7,7 +7,9 @@ logged where the student can see it.
 from __future__ import annotations
 
 import uuid
+from functools import lru_cache
 from typing import Annotated, Any
+from zoneinfo import available_timezones
 
 from ai_core.service import is_service
 from ai_core.timeutil import utcnow
@@ -21,6 +23,12 @@ from .access import require_owner, require_owner_or_admin, require_reader
 from .db import get_session
 from .models import Access, Commitment, Feedback, Issue, ReportPdf, Share
 from .upstreams import Reader, Upstreams
+
+
+@lru_cache(maxsize=1)
+def _time_zones() -> frozenset[str]:
+    """Every IANA name this machine's time-zone database knows, read once."""
+    return frozenset(available_timezones())
 
 router = APIRouter(prefix="/v1/analysis", tags=["analysis"])
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -157,12 +165,16 @@ def get_schedule(candidate_id: str, request: Request, db: SessionDep) -> dict:
 def put_schedule(candidate_id: str, body: ScheduleIn, request: Request, db: SessionDep) -> dict:
     require_owner_or_admin(request, candidate_id)
     from datetime import date
-    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    from zoneinfo import ZoneInfoNotFoundError
 
     try:
         rule = schedule.validate(body.rule)
         schedule.parse_at(body.at)
-        ZoneInfo(body.tz)
+        # A name from the time-zone database, never anything else: ZoneInfo()
+        # turns the string into a file path, and whitespace or "../" in it
+        # raised OSError, a 500 (Deployment_Analysis clearance, FINDINGS M6).
+        if body.tz not in _time_zones():
+            raise ValueError(f"{body.tz.strip()[:40] or 'That'} isn't a time zone we know.")
         start = date.fromisoformat(body.start) if body.start else utcnow().date()
     except (schedule.ScheduleError, ValueError, ZoneInfoNotFoundError) as exc:
         raise HTTPException(

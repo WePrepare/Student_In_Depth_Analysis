@@ -15,6 +15,7 @@ from collections.abc import Callable
 from datetime import datetime, timedelta
 
 from ai_core.timeutil import utcnow
+from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, desc, select
 
 from . import analysis, config, phrasing, render_pdf, schedule
@@ -29,10 +30,19 @@ Notifier = Callable[[dict], bool]
 
 
 def schedule_row(db: Session, candidate_id: str, now: datetime) -> Schedule:
+    """A student's report schedule, made with the institution's default on first sight.
+
+    The reports page and Today's card ask together, so two requests can both
+    find no row and both insert one; the second lost on the primary key and
+    answered 500 (Deployment_Analysis clearance, FINDINGS H7). The loser now
+    reads the row the winner wrote.
+    """
     row = db.get(Schedule, candidate_id)
-    if row is None:
-        rule = schedule.default_rule(as_utc(now).date())
-        row = Schedule(
+    if row is not None:
+        return row
+    rule = schedule.default_rule(as_utc(now).date())
+    db.add(
+        Schedule(
             candidate_id=candidate_id,
             rule=rule.rule,
             dtstart=rule.dtstart,
@@ -41,9 +51,14 @@ def schedule_row(db: Session, candidate_id: str, now: datetime) -> Schedule:
             monthly=True,
             source="institution",
         )
-        db.add(row)
+    )
+    try:
         db.commit()
-        db.refresh(row)
+    except IntegrityError:
+        db.rollback()  # a concurrent first visit made it first
+    row = db.get(Schedule, candidate_id)
+    if row is None:  # pragma: no cover - the insert failed for another reason
+        raise RuntimeError(f"could not create the report schedule for {candidate_id}")
     return row
 
 

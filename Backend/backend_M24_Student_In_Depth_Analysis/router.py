@@ -30,6 +30,7 @@ def _time_zones() -> frozenset[str]:
     """Every IANA name this machine's time-zone database knows, read once."""
     return frozenset(available_timezones())
 
+
 router = APIRouter(prefix="/v1/analysis", tags=["analysis"])
 SessionDep = Annotated[Session, Depends(get_session)]
 

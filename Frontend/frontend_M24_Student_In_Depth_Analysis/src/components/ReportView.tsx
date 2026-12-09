@@ -164,7 +164,7 @@ function Hero({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
         </div>
         <div className="relative mt-6 flex flex-wrap items-center justify-between gap-8">
           <div className="min-w-0 max-w-2xl flex-1">
-            <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">{t.headline}</h1>
+            <h1 className="text-4xl font-light leading-tight md:text-5xl">{t.headline}</h1>
             {t.goal_line && <p className="mt-4 text-sm" style={{ color: MINT }}>{t.goal_line}</p>}
             {(t.first_note || t.window_note) && (
               <p className="mt-1 text-xs italic" style={{ color: MINT }}>
@@ -236,7 +236,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
     <section aria-label="What is behind it" className="space-y-8">
       <div className="relative overflow-hidden rounded-2xl px-7 py-5 text-white" style={{ background: FOREST }}>
         <div aria-hidden className="absolute inset-y-0 right-0 w-2/5 opacity-[0.07]" style={{ backgroundImage: "repeating-linear-gradient(45deg, #fff 0 3px, transparent 3px 12px)" }} />
-        <h2 className="relative font-serif text-3xl font-semibold">
+        <h2 className="relative text-3xl font-light">
           <span style={{ color: GOLD }}>02</span> What is behind it
         </h2>
       </div>
@@ -249,7 +249,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
                   {i + 1} {s.name}
                 </p>
                 {s.quote?.quote && (
-                  <Link to={s.quote.link} className="mt-1 block font-serif italic hover:underline">
+                  <Link to={s.quote.link} className="mt-1 block font-voice italic hover:underline">
                     “{s.quote.quote}”
                   </Link>
                 )}
@@ -281,7 +281,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
                     .join(" · ")}
                 </p>
                 {b.quote?.quote && (
-                  <Link to={b.quote.link} className="mt-1 block font-serif italic hover:underline">
+                  <Link to={b.quote.link} className="mt-1 block font-voice italic hover:underline">
                     “{b.quote.quote}”
                   </Link>
                 )}
@@ -346,11 +346,11 @@ function Behind({ doc }: { doc: ReportDoc }) {
       {doc.one_line && (
         <figure className="relative overflow-hidden rounded-2xl border border-line bg-surface py-5 pl-16 pr-6 shadow-card">
           <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: "var(--color-mastery-weak)" }} />
-          <span aria-hidden className="absolute left-6 top-6 font-serif text-6xl leading-none" style={{ color: GOLD }}>
+          <span aria-hidden className="absolute left-6 top-6 font-voice text-6xl leading-none" style={{ color: GOLD }}>
             “
           </span>
           <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-mastery-weak)]">The one line that cost you most</p>
-          <blockquote className="mt-2 font-serif text-2xl italic leading-snug text-ink">
+          <blockquote className="mt-2 font-voice text-2xl italic leading-snug text-ink">
             <Link to={doc.one_line.link} className="hover:text-brand">
               {doc.one_line.quote}”
             </Link>
@@ -405,7 +405,7 @@ function MonthNumbers({ doc }: { doc: ReportDoc }) {
       {m.wins.length > 0 && (
         <ul className="relative mt-6 space-y-2">
           {m.wins.map((w) => (
-            <li key={w} className="flex items-center gap-3 font-serif text-lg">
+            <li key={w} className="flex items-center gap-3 text-lg">
               <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ background: GOLD, color: FOREST }}>
                 <Icon name="check" size={14} />
               </span>
@@ -414,7 +414,7 @@ function MonthNumbers({ doc }: { doc: ReportDoc }) {
           ))}
         </ul>
       )}
-      {m.best_day && <p className="relative mt-5 font-serif text-2xl italic">{m.best_day}s were your day.</p>}
+      {m.best_day && <p className="relative mt-5 text-2xl font-light">{m.best_day}s were your day.</p>}
     </section>
   );
 }
@@ -426,12 +426,12 @@ function Month({ doc }: { doc: ReportDoc }) {
     <section aria-label="Your month" className="grid gap-4 md:grid-cols-2">
       {m.biggest_move && (
         <Panel title="The month's biggest move" tone="brand">
-          <p className="font-serif text-lg">{m.biggest_move.text}</p>
+          <p className="text-lg">{m.biggest_move.text}</p>
         </Panel>
       )}
       {m.stuck && (
         <Panel title="The month's stuck point" tone="amber">
-          <p className="font-serif text-lg">{m.stuck.text}</p>
+          <p className="text-lg">{m.stuck.text}</p>
         </Panel>
       )}
     </section>
@@ -475,7 +475,7 @@ function Next({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
     <section id="next" aria-label="Where to next" className="space-y-8">
       <div className="relative overflow-hidden rounded-2xl px-7 py-5 text-white" style={{ background: FOREST }}>
         <div aria-hidden className="absolute inset-y-0 right-0 w-2/5 opacity-[0.07]" style={{ backgroundImage: "repeating-linear-gradient(45deg, #fff 0 3px, transparent 3px 12px)" }} />
-        <h2 className="relative font-serif text-3xl font-semibold">
+        <h2 className="relative text-3xl font-light">
           <span style={{ color: GOLD }}>03</span> Where to next
         </h2>
       </div>
@@ -521,7 +521,7 @@ function Next({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
       {t.closing && (
         <blockquote className="relative overflow-hidden rounded-2xl border border-line bg-surface py-6 pl-8 pr-6 shadow-card">
           <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: GOLD }} />
-          <p className="font-serif text-xl font-semibold leading-relaxed text-ink">{t.closing}</p>
+          <p className="text-xl font-light leading-relaxed text-ink">{t.closing}</p>
           <p className="mt-2 text-right font-serif italic text-ink-soft">— {t.signature}</p>
         </blockquote>
       )}
@@ -552,7 +552,7 @@ function OneThing({ primary, others, issueId }: { primary: Action; others: Actio
         <p className="relative text-xs font-semibold uppercase tracking-wide" style={{ color: GOLD }}>
           The one thing · next 14 days
         </p>
-        <h3 className="relative mt-2 font-serif text-2xl font-semibold">{primary.title}</h3>
+        <h3 className="relative mt-2 text-2xl font-light">{primary.title}</h3>
         <p className="relative mt-1 text-sm" style={{ color: MINT }}>
           {primary.detail}
         </p>

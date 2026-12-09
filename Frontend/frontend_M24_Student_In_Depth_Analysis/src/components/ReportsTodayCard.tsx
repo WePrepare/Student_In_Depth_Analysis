@@ -32,7 +32,7 @@ export function ReportsTodayCard({ className = "" }: { className?: string }) {
           All reports
         </Link>
       </div>
-      <Link to={`/reports/${latest.id}`} className="mt-3 block font-serif text-xl font-semibold leading-snug text-ink hover:text-brand">
+      <Link to={`/reports/${latest.id}`} className="mt-3 block text-xl font-light leading-snug text-ink hover:text-brand">
         {latest.headline}
       </Link>
       {primary && (

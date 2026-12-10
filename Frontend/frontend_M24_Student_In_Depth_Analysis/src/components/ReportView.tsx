@@ -74,13 +74,13 @@ function Report({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
       </section>
 
       {t.reality && (
-        <section aria-label="The reality" className="relative overflow-hidden rounded-2xl bg-[#15191E] py-5 pl-7 pr-6 text-white">
+        <section aria-label="The reality" className="relative overflow-hidden rounded-2xl border border-line bg-surface py-5 pl-7 pr-6 text-ink">
           <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: GOLD }} />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: GOLD }}>
               The reality
             </p>
-            <a href="#next" className="text-xs" style={{ color: MINT }}>
+            <a href="#next" className="text-xs font-medium text-brand">
               The way through is below ↓
             </a>
           </div>
@@ -211,14 +211,15 @@ function Hero({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
 
 function Panel({ title, tone, children }: { title: string; tone: "brand" | "amber"; children: React.ReactNode }) {
   const edge = tone === "brand" ? "var(--color-brand)" : "var(--color-mastery-weak)";
-  const tint = tone === "brand" ? "#E6F4EC" : "#FBEEDC";
+  // Mixed into the page's surface, so it is a quiet tint in dark too (round 3: these were pale boxes on the night page).
+  const tint = `color-mix(in srgb, ${edge} 12%, var(--color-surface))`;
   return (
     <div className="relative overflow-hidden rounded-2xl py-5 pl-7 pr-5" style={{ background: tint }}>
       <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: edge }} />
       <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: edge }}>
         {title}
       </p>
-      <div className="mt-3 space-y-4 text-[#15191E]">{children}</div>
+      <div className="mt-3 space-y-4 text-ink">{children}</div>
     </div>
   );
 }
@@ -253,13 +254,13 @@ function Behind({ doc }: { doc: ReportDoc }) {
                     “{s.quote.quote}”
                   </Link>
                 )}
-                <p className="text-xs text-[#5B6570]">
+                <p className="text-xs text-ink-soft">
                   Shown {s.observations} times · {s.trend}
                 </p>
               </div>
             ))
           ) : (
-            <p className="text-sm text-[#5B6570]">{t.no_strength}</p>
+            <p className="text-sm text-ink-soft">{t.no_strength}</p>
           )}
         </Panel>
         <Panel title="Where it breaks" tone="amber">
@@ -269,7 +270,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
                 <p className="font-semibold">
                   {i + 1} {b.name}
                 </p>
-                <p className="text-sm text-[#5B6570]">
+                <p className="text-sm text-ink-soft">
                   {[
                     b.session && !b.concept_id && b.at ? `Didn't hold in your ${shortDay(b.at)} interview` : null,
                     b.detail,
@@ -288,7 +289,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
               </div>
             ))
           ) : (
-            <p className="text-sm text-[#5B6570]">{t.no_break}</p>
+            <p className="text-sm text-ink-soft">{t.no_break}</p>
           )}
         </Panel>
       </div>
@@ -371,7 +372,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
           </div>
         )}
         {t.sounded && (
-          <p className="rounded-xl bg-[#E6F4EC] px-4 py-3 text-sm text-[#15191E]">
+          <p className="rounded-xl bg-brand-soft px-4 py-3 text-sm text-ink">
             {t.sounded}{" "}
             <Link to="/coach" className="font-medium text-brand">
               Your coach →
@@ -459,7 +460,7 @@ function RoleCard({ role }: { role: Role }) {
       </Link>
       <div className="flex items-center gap-2 text-xs">
         {tag && (
-          <span className={`rounded-full px-2 py-0.5 font-semibold ${role.relation === "goal" ? "bg-brand text-on-brand" : "bg-[#E6F4EC] text-brand"}`}>{tag}</span>
+          <span className={`rounded-full px-2 py-0.5 font-semibold ${role.relation === "goal" ? "bg-brand text-on-brand" : "bg-brand-soft text-brand"}`}>{tag}</span>
         )}
         {role.postings ? <span className="text-ink-faint">{role.postings} posting{role.postings === 1 ? "" : "s"}</span> : null}
       </div>
@@ -501,7 +502,7 @@ function Next({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
         {doc.commitments_last.map((c) => (
           <span
             key={c.action_key}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${c.outcome === "done" ? "bg-[#E6F4EC] text-brand" : "bg-[#FBEEDC] text-[var(--color-mastery-weak)]"}`}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${c.outcome === "done" ? "bg-brand-soft text-brand" : "bg-[color-mix(in_srgb,var(--color-mastery-weak)_14%,transparent)] text-[var(--color-mastery-weak)]"}`}
           >
             {c.outcome === "done" ? "✓" : "✗"} {c.title}
           </span>
@@ -511,7 +512,7 @@ function Next({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-ink-faint">Coming up:</span>
           {doc.coming_up.map((c) => (
-            <span key={c.label} className="rounded-full bg-[#FBF1D8] px-3 py-1 text-xs font-medium text-[#15191E]">
+            <span key={c.label} className="rounded-full bg-surface-sunken px-3 py-1 text-xs font-medium text-ink">
               {shortDay(c.date)} · {c.label} · {c.days} days
             </span>
           ))}

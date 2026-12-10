@@ -35,7 +35,7 @@ export function ReportsHome() {
               {compose.isPending ? "Writing it" : "Write one now"}
             </Button>
             <Link to="/reports/settings" className="text-sm font-medium text-brand">
-              When it arrives
+              Change when it arrives
             </Link>
           </>
         }

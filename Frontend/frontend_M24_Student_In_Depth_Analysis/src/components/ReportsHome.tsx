@@ -35,7 +35,7 @@ export function ReportsHome() {
               {compose.isPending ? "Writing it" : "Write one now"}
             </Button>
             <Link to="/reports/settings" className="text-sm font-medium text-brand">
-              When it arrives
+              Change when it arrives
             </Link>
           </>
         }
@@ -68,7 +68,7 @@ export function ReportsHome() {
             {latest.kind === "monthly" ? "Monthly report" : "Fortnight report"} · Issue {latest.issue_no}
             {latest.window ? ` · ${shortDay(latest.window.start)} – ${shortDay(latest.window.end)}` : ""}
           </Eyebrow>
-          <h2 className="mt-3 font-serif text-3xl font-semibold leading-snug text-ink">
+          <h2 className="mt-3 text-3xl font-light leading-snug text-ink">
             {latest.headline ?? "Nothing new to report this fortnight."}
           </h2>
           {EDITION[latest.edition] && <p className="mt-2 text-sm italic text-ink-faint">{EDITION[latest.edition]}</p>}

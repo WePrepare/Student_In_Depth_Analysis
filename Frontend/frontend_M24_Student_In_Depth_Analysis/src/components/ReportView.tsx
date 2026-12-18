@@ -74,13 +74,13 @@ function Report({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
       </section>
 
       {t.reality && (
-        <section aria-label="The reality" className="relative overflow-hidden rounded-2xl bg-[#15191E] py-5 pl-7 pr-6 text-white">
+        <section aria-label="The reality" className="relative overflow-hidden rounded-2xl border border-line bg-surface py-5 pl-7 pr-6 text-ink">
           <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: GOLD }} />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: GOLD }}>
               The reality
             </p>
-            <a href="#next" className="text-xs" style={{ color: MINT }}>
+            <a href="#next" className="text-xs font-medium text-brand">
               The way through is below ↓
             </a>
           </div>
@@ -164,7 +164,7 @@ function Hero({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
         </div>
         <div className="relative mt-6 flex flex-wrap items-center justify-between gap-8">
           <div className="min-w-0 max-w-2xl flex-1">
-            <h1 className="font-serif text-4xl font-semibold leading-tight md:text-5xl">{t.headline}</h1>
+            <h1 className="text-4xl font-light leading-tight md:text-5xl">{t.headline}</h1>
             {t.goal_line && <p className="mt-4 text-sm" style={{ color: MINT }}>{t.goal_line}</p>}
             {(t.first_note || t.window_note) && (
               <p className="mt-1 text-xs italic" style={{ color: MINT }}>
@@ -211,14 +211,15 @@ function Hero({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
 
 function Panel({ title, tone, children }: { title: string; tone: "brand" | "amber"; children: React.ReactNode }) {
   const edge = tone === "brand" ? "var(--color-brand)" : "var(--color-mastery-weak)";
-  const tint = tone === "brand" ? "#E6F4EC" : "#FBEEDC";
+  // Mixed into the page's surface, so it is a quiet tint in dark too (round 3: these were pale boxes on the night page).
+  const tint = `color-mix(in srgb, ${edge} 12%, var(--color-surface))`;
   return (
     <div className="relative overflow-hidden rounded-2xl py-5 pl-7 pr-5" style={{ background: tint }}>
       <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: edge }} />
       <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: edge }}>
         {title}
       </p>
-      <div className="mt-3 space-y-4 text-[#15191E]">{children}</div>
+      <div className="mt-3 space-y-4 text-ink">{children}</div>
     </div>
   );
 }
@@ -236,7 +237,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
     <section aria-label="What is behind it" className="space-y-8">
       <div className="relative overflow-hidden rounded-2xl px-7 py-5 text-white" style={{ background: FOREST }}>
         <div aria-hidden className="absolute inset-y-0 right-0 w-2/5 opacity-[0.07]" style={{ backgroundImage: "repeating-linear-gradient(45deg, #fff 0 3px, transparent 3px 12px)" }} />
-        <h2 className="relative font-serif text-3xl font-semibold">
+        <h2 className="relative text-3xl font-light">
           <span style={{ color: GOLD }}>02</span> What is behind it
         </h2>
       </div>
@@ -249,17 +250,17 @@ function Behind({ doc }: { doc: ReportDoc }) {
                   {i + 1} {s.name}
                 </p>
                 {s.quote?.quote && (
-                  <Link to={s.quote.link} className="mt-1 block font-serif italic hover:underline">
+                  <Link to={s.quote.link} className="mt-1 block font-voice italic hover:underline">
                     “{s.quote.quote}”
                   </Link>
                 )}
-                <p className="text-xs text-[#5B6570]">
+                <p className="text-xs text-ink-soft">
                   Shown {s.observations} times · {s.trend}
                 </p>
               </div>
             ))
           ) : (
-            <p className="text-sm text-[#5B6570]">{t.no_strength}</p>
+            <p className="text-sm text-ink-soft">{t.no_strength}</p>
           )}
         </Panel>
         <Panel title="Where it breaks" tone="amber">
@@ -269,7 +270,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
                 <p className="font-semibold">
                   {i + 1} {b.name}
                 </p>
-                <p className="text-sm text-[#5B6570]">
+                <p className="text-sm text-ink-soft">
                   {[
                     b.session && !b.concept_id && b.at ? `Didn't hold in your ${shortDay(b.at)} interview` : null,
                     b.detail,
@@ -281,14 +282,14 @@ function Behind({ doc }: { doc: ReportDoc }) {
                     .join(" · ")}
                 </p>
                 {b.quote?.quote && (
-                  <Link to={b.quote.link} className="mt-1 block font-serif italic hover:underline">
+                  <Link to={b.quote.link} className="mt-1 block font-voice italic hover:underline">
                     “{b.quote.quote}”
                   </Link>
                 )}
               </div>
             ))
           ) : (
-            <p className="text-sm text-[#5B6570]">{t.no_break}</p>
+            <p className="text-sm text-ink-soft">{t.no_break}</p>
           )}
         </Panel>
       </div>
@@ -346,11 +347,11 @@ function Behind({ doc }: { doc: ReportDoc }) {
       {doc.one_line && (
         <figure className="relative overflow-hidden rounded-2xl border border-line bg-surface py-5 pl-16 pr-6 shadow-card">
           <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: "var(--color-mastery-weak)" }} />
-          <span aria-hidden className="absolute left-6 top-6 font-serif text-6xl leading-none" style={{ color: GOLD }}>
+          <span aria-hidden className="absolute left-6 top-6 font-voice text-6xl leading-none" style={{ color: GOLD }}>
             “
           </span>
           <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-mastery-weak)]">The one line that cost you most</p>
-          <blockquote className="mt-2 font-serif text-2xl italic leading-snug text-ink">
+          <blockquote className="mt-2 font-voice text-2xl italic leading-snug text-ink">
             <Link to={doc.one_line.link} className="hover:text-brand">
               {doc.one_line.quote}”
             </Link>
@@ -371,7 +372,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
           </div>
         )}
         {t.sounded && (
-          <p className="rounded-xl bg-[#E6F4EC] px-4 py-3 text-sm text-[#15191E]">
+          <p className="rounded-xl bg-brand-soft px-4 py-3 text-sm text-ink">
             {t.sounded}{" "}
             <Link to="/coach" className="font-medium text-brand">
               Your coach →
@@ -405,7 +406,7 @@ function MonthNumbers({ doc }: { doc: ReportDoc }) {
       {m.wins.length > 0 && (
         <ul className="relative mt-6 space-y-2">
           {m.wins.map((w) => (
-            <li key={w} className="flex items-center gap-3 font-serif text-lg">
+            <li key={w} className="flex items-center gap-3 text-lg">
               <span className="flex h-6 w-6 items-center justify-center rounded-full" style={{ background: GOLD, color: FOREST }}>
                 <Icon name="check" size={14} />
               </span>
@@ -414,7 +415,7 @@ function MonthNumbers({ doc }: { doc: ReportDoc }) {
           ))}
         </ul>
       )}
-      {m.best_day && <p className="relative mt-5 font-serif text-2xl italic">{m.best_day}s were your day.</p>}
+      {m.best_day && <p className="relative mt-5 text-2xl font-light">{m.best_day}s were your day.</p>}
     </section>
   );
 }
@@ -426,12 +427,12 @@ function Month({ doc }: { doc: ReportDoc }) {
     <section aria-label="Your month" className="grid gap-4 md:grid-cols-2">
       {m.biggest_move && (
         <Panel title="The month's biggest move" tone="brand">
-          <p className="font-serif text-lg">{m.biggest_move.text}</p>
+          <p className="text-lg">{m.biggest_move.text}</p>
         </Panel>
       )}
       {m.stuck && (
         <Panel title="The month's stuck point" tone="amber">
-          <p className="font-serif text-lg">{m.stuck.text}</p>
+          <p className="text-lg">{m.stuck.text}</p>
         </Panel>
       )}
     </section>
@@ -459,7 +460,7 @@ function RoleCard({ role }: { role: Role }) {
       </Link>
       <div className="flex items-center gap-2 text-xs">
         {tag && (
-          <span className={`rounded-full px-2 py-0.5 font-semibold ${role.relation === "goal" ? "bg-brand text-on-brand" : "bg-[#E6F4EC] text-brand"}`}>{tag}</span>
+          <span className={`rounded-full px-2 py-0.5 font-semibold ${role.relation === "goal" ? "bg-brand text-on-brand" : "bg-brand-soft text-brand"}`}>{tag}</span>
         )}
         {role.postings ? <span className="text-ink-faint">{role.postings} posting{role.postings === 1 ? "" : "s"}</span> : null}
       </div>
@@ -475,7 +476,7 @@ function Next({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
     <section id="next" aria-label="Where to next" className="space-y-8">
       <div className="relative overflow-hidden rounded-2xl px-7 py-5 text-white" style={{ background: FOREST }}>
         <div aria-hidden className="absolute inset-y-0 right-0 w-2/5 opacity-[0.07]" style={{ backgroundImage: "repeating-linear-gradient(45deg, #fff 0 3px, transparent 3px 12px)" }} />
-        <h2 className="relative font-serif text-3xl font-semibold">
+        <h2 className="relative text-3xl font-light">
           <span style={{ color: GOLD }}>03</span> Where to next
         </h2>
       </div>
@@ -501,7 +502,7 @@ function Next({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
         {doc.commitments_last.map((c) => (
           <span
             key={c.action_key}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${c.outcome === "done" ? "bg-[#E6F4EC] text-brand" : "bg-[#FBEEDC] text-[var(--color-mastery-weak)]"}`}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${c.outcome === "done" ? "bg-brand-soft text-brand" : "bg-[color-mix(in_srgb,var(--color-mastery-weak)_14%,transparent)] text-[var(--color-mastery-weak)]"}`}
           >
             {c.outcome === "done" ? "✓" : "✗"} {c.title}
           </span>
@@ -511,7 +512,7 @@ function Next({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-ink-faint">Coming up:</span>
           {doc.coming_up.map((c) => (
-            <span key={c.label} className="rounded-full bg-[#FBF1D8] px-3 py-1 text-xs font-medium text-[#15191E]">
+            <span key={c.label} className="rounded-full bg-surface-sunken px-3 py-1 text-xs font-medium text-ink">
               {shortDay(c.date)} · {c.label} · {c.days} days
             </span>
           ))}
@@ -521,7 +522,7 @@ function Next({ doc, issueId }: { doc: ReportDoc; issueId: string }) {
       {t.closing && (
         <blockquote className="relative overflow-hidden rounded-2xl border border-line bg-surface py-6 pl-8 pr-6 shadow-card">
           <span aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ background: GOLD }} />
-          <p className="font-serif text-xl font-semibold leading-relaxed text-ink">{t.closing}</p>
+          <p className="text-xl font-light leading-relaxed text-ink">{t.closing}</p>
           <p className="mt-2 text-right font-serif italic text-ink-soft">— {t.signature}</p>
         </blockquote>
       )}
@@ -552,7 +553,7 @@ function OneThing({ primary, others, issueId }: { primary: Action; others: Actio
         <p className="relative text-xs font-semibold uppercase tracking-wide" style={{ color: GOLD }}>
           The one thing · next 14 days
         </p>
-        <h3 className="relative mt-2 font-serif text-2xl font-semibold">{primary.title}</h3>
+        <h3 className="relative mt-2 text-2xl font-light">{primary.title}</h3>
         <p className="relative mt-1 text-sm" style={{ color: MINT }}>
           {primary.detail}
         </p>

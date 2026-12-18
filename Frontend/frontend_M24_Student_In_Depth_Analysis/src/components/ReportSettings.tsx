@@ -76,11 +76,11 @@ export function ReportSettings() {
           <label className="flex flex-wrap items-center gap-2 text-sm">
             <input type="radio" name="mode" checked={mode === "monthly"} onChange={() => setMode("monthly")} />
             Twice a month, on the
-            <select className="rounded border border-line bg-surface px-2 py-1" value={pair} onChange={(e) => setPair(e.target.value)} disabled={mode !== "monthly"}>
+            <select aria-label="Which weeks of the month" className="rounded border border-line bg-surface px-2 py-1" value={pair} onChange={(e) => setPair(e.target.value)} disabled={mode !== "monthly"}>
               <option value="1,3">1st and 3rd</option>
               <option value="2,4">2nd and 4th</option>
             </select>
-            <select className="rounded border border-line bg-surface px-2 py-1" value={day} onChange={(e) => setDay(e.target.value)} disabled={mode !== "monthly"}>
+            <select aria-label="Day of the week" className="rounded border border-line bg-surface px-2 py-1" value={day} onChange={(e) => setDay(e.target.value)} disabled={mode !== "monthly"}>
               {DAYS.map(([v, n]) => (
                 <option key={v} value={v}>
                   {n}
@@ -91,7 +91,7 @@ export function ReportSettings() {
           <label className="flex flex-wrap items-center gap-2 text-sm">
             <input type="radio" name="mode" checked={mode === "fortnight"} onChange={() => setMode("fortnight")} />
             Every 14 days, starting
-            <input type="date" className="rounded border border-line bg-surface px-2 py-1" value={start} onChange={(e) => setStart(e.target.value)} disabled={mode !== "fortnight"} />
+            <input type="date" aria-label="First report date" className="rounded border border-line bg-surface px-2 py-1" value={start} onChange={(e) => setStart(e.target.value)} disabled={mode !== "fortnight"} />
           </label>
           <label className="flex items-center gap-2 text-sm">
             At

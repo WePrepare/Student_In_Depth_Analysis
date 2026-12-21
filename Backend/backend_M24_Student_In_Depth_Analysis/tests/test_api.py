@@ -89,6 +89,20 @@ def test_composing_twice_in_a_week_says_the_next_one_covers_it(client):
     )
 
 
+def test_a_student_who_joined_this_week_is_not_told_of_a_last_report(client, notes):
+    """21 Dec live run, #106: a new student pressed "Write one now" under "No report yet" and read
+    "The last report was less than a week ago"."""
+    from backend_M24_Student_In_Depth_Analysis.tests.fixture_reader import FixtureReader, load
+
+    profile = load("m04_profile")
+    profile["onboarded_at"] = datetime.now(UTC).isoformat()
+    routes.set_reader(FixtureReader(overrides={"m04_profile": profile}), notify=notes)
+    r = client.post(f"/v1/analysis/candidates/{VARUN}/compose", headers=student())
+    assert r.status_code == 409
+    assert "last report" not in r.json()["detail"]
+    assert "joined less than a week ago" in r.json()["detail"]
+
+
 def test_the_default_schedule_and_changing_it(client):
     got = client.get(f"/v1/analysis/candidates/{VARUN}/schedule", headers=student()).json()
     assert got["says"] == "the 2nd and 4th Monday of each month, at 07:30" and len(got["next"]) == 4

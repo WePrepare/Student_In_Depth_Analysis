@@ -58,7 +58,7 @@ export function ReportsHome() {
           {next?.local
             ? `Your first report arrives ${next.local}. It will cover everything since you joined.`
             : "Your first report arrives on the next report day."}{" "}
-          Or write one now: it covers everything since you joined.
+          Once you have been practising for a week, you can also write one now.
         </EmptyState>
       )}
 

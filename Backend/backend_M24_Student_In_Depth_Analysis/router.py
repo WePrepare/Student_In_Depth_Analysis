@@ -117,9 +117,15 @@ def compose_now(candidate_id: str, request: Request, db: SessionDep) -> dict:
     require_owner_or_admin(request, candidate_id)
     issue = composer.compose_now(db, get_reader(), candidate_id, notifier())
     if issue is None:
-        raise HTTPException(
-            status_code=409, detail="The last report was less than a week ago; the next one covers this."
+        # Two reasons, two sentences: a student who joined today was told "The last report was less
+        # than a week ago" on a page that said "No report yet" (21 Dec live run, #106).
+        detail = (
+            "The last report was less than a week ago; the next one covers this."
+            if composer.issues(db, candidate_id)
+            else "A report needs a week to cover, and you joined less than a week ago. "
+            "Your first one arrives on the next report day after that."
         )
+        raise HTTPException(status_code=409, detail=detail)
     if issue.status == "failed":
         raise HTTPException(
             status_code=503, detail="The report couldn't be written just now. It retries on its own."

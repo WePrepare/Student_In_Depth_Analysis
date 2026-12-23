@@ -3,6 +3,7 @@
 import io
 from datetime import UTC, datetime
 
+import pytest
 from pypdf import PdfReader
 from sqlmodel import Session, select
 
@@ -13,6 +14,14 @@ from backend_M24_Student_In_Depth_Analysis.tests.conftest import staff, student
 from backend_M24_Student_In_Depth_Analysis.tests.fixture_reader import VARUN
 
 OTHER = "11111111-0000-4000-8000-000000000001"
+#: Just after the recorded interviews (15 to 18 Nov 2026). A report looks back 35 days at most, so on the
+#: real clock they drop out of it and every report here turns "quiet".
+RECORDED_NOW = datetime(2026, 11, 23, 2, 0, tzinfo=UTC)
+
+
+@pytest.fixture(autouse=True)
+def _clock_at_the_recording(monkeypatch):
+    monkeypatch.setattr(compose, "utcnow", lambda: RECORDED_NOW)
 
 
 def _compose(client) -> dict:  # noqa: ANN001
@@ -95,7 +104,7 @@ def test_a_student_who_joined_this_week_is_not_told_of_a_last_report(client, not
     from backend_M24_Student_In_Depth_Analysis.tests.fixture_reader import FixtureReader, load
 
     profile = load("m04_profile")
-    profile["onboarded_at"] = datetime.now(UTC).isoformat()
+    profile["onboarded_at"] = RECORDED_NOW.isoformat()  # joined "today"
     routes.set_reader(FixtureReader(overrides={"m04_profile": profile}), notify=notes)
     r = client.post(f"/v1/analysis/candidates/{VARUN}/compose", headers=student())
     assert r.status_code == 409

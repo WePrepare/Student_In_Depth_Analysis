@@ -143,7 +143,7 @@ function WhoCanSee({ cid }: { cid: string }) {
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
         <input
-          className="min-w-0 flex-1 rounded border border-line bg-surface px-2 py-1"
+          className="min-w-[14rem] flex-1 rounded border border-line bg-surface px-2 py-1"
           placeholder="Your placement officer's id"
           value={officer}
           onChange={(e) => setOfficer(e.target.value)}

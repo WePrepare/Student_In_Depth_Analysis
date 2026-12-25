@@ -11,7 +11,7 @@ import { Eyebrow, shortDay } from "./bits";
 const EDITION: Record<IssueSummary["edition"], string> = {
   full: "",
   light: "Light: too little yet for the analysis page",
-  quiet: "Quiet: nothing new to report",
+  quiet: "", // its headline says it: nothing happened, or nothing could be read
 };
 
 export function ReportsHome() {
@@ -28,7 +28,7 @@ export function ReportsHome() {
       <PageHeader
         eyebrow="Progress"
         title="Your reports"
-        subtitle="Every second week: how it's going, what's behind it, and where to next. Every second one is your monthly report."
+        subtitle={`How it's going, what's behind it, and where to next.${schedule.data?.monthly === false ? "" : " Every second one is your monthly report."}`}
         actions={
           <>
             <Button variant="secondary" size="sm" disabled={compose.isPending} onClick={() => compose.mutate()}>
@@ -56,7 +56,7 @@ export function ReportsHome() {
       {reports.data && !latest && (
         <EmptyState title="No report yet">
           {next?.local
-            ? `Your first report arrives ${next.local}. It will cover everything since you joined.`
+            ? `Your first report arrives ${next.local}. It covers your practice since you joined, up to five weeks back.`
             : "Your first report arrives on the next report day."}{" "}
           Once you have been practising for a week, you can also write one now.
         </EmptyState>

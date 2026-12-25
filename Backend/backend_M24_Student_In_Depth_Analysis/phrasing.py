@@ -19,6 +19,15 @@ from datetime import date, datetime
 from .schedule import as_utc
 
 SIGNATURE = "WePrepare"  # the user's decision, 2026-12-03: the closing note is signed by WePrepare
+#: What a student calls the module that didn't answer; its code means nothing to them.
+SOURCE_NAMES = {
+    "M04": "your skill graph",
+    "M06": "your interviews",
+    "M10": "your aptitude tests",
+    "M17": "your communication coach",
+    "M20": "your course vivas",
+    "M22": "your goal",
+}
 BANNED = re.compile(r"\b(weak|poor|bad at|lazy|great job|amazing|you're a natural|failure)\b|!", re.I)
 
 
@@ -116,6 +125,8 @@ def reality_text(doc: dict) -> tuple[str, str] | None:
 
 
 def headline(doc: dict, seed: str) -> str:
+    if _unread(doc):
+        return "Your practice couldn't be read this time."
     wins = doc.get("wins") or []
     real = reality_text(doc)
     a = doc["activity"]
@@ -282,7 +293,7 @@ def _method(doc: dict) -> str:
         bits.append("not measured: " + ", ".join(n.lower() for n in doc["not_measured"]))
     missing = [s for s, v in doc.get("sources", {}).items() if v != "ok"]
     if missing:
-        bits.append("didn't answer this time: " + ", ".join(sorted(missing)))
+        bits.append("didn't answer this time: " + ", ".join(SOURCE_NAMES.get(m, m) for m in sorted(missing)))
     if doc.get("excluded_sessions"):
         bits.append(f"{doc['excluded_sessions']} session(s) not counted")
     return " · ".join(bits) + "."

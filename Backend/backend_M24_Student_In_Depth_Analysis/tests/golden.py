@@ -492,6 +492,10 @@ def meera() -> dict:
         score=38.0, demonstrated=26.0, in_progress=10.0, claimed=2.0, unassessed=62.0
     )
 
+    # The goal's page and its preview are the same calculation, so the sample must agree with itself.
+    context = load("m22_context")
+    context["goals"][0]["readiness"] = 34.0
+
     profile = {**load("m04_profile"), "display_name": "Meera", "onboarded_at": "2026-11-20T09:00:00"}
     out = {
         "m04_profile": profile,
@@ -500,6 +504,7 @@ def meera() -> dict:
         "m04_bottlenecks": bottlenecks,
         "m06_sessions": sessions,
         "m17_card": card,
+        "m22_context": context,
         "m22_goal_plan": plan,
         **trends,
         **previews,

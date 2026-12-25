@@ -47,6 +47,8 @@ async def lifespan(_app: FastAPI):
     install_from_env()
     capacity.install()  # how many requests can wait at once
     db.init()
+    with Session(db.engine) as session:
+        compose.recover(session)
     thread = None
     if config.TICK_ENABLED:
         _stop.clear()

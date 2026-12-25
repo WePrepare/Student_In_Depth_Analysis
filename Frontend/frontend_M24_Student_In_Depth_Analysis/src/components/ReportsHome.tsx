@@ -28,7 +28,7 @@ export function ReportsHome() {
       <PageHeader
         eyebrow="Progress"
         title="Your reports"
-        subtitle="Every second week: how it's going, what's behind it, and where to next. The fourth Monday's is the monthly one."
+        subtitle="Every second week: how it's going, what's behind it, and where to next. Every second one is your monthly report."
         actions={
           <>
             <Button variant="secondary" size="sm" disabled={compose.isPending} onClick={() => compose.mutate()}>

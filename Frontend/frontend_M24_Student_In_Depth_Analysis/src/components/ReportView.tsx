@@ -227,12 +227,13 @@ function Panel({ title, tone, children }: { title: string; tone: "brand" | "ambe
 function Behind({ doc }: { doc: ReportDoc }) {
   const t = doc.text;
   const dates = new Set(doc.activity.dates ?? []);
+  // The report says which days to draw, in the student's own calendar; one written before 25 Dec 2026 has only its window.
   const end = new Date(doc.window.end);
   const n = Math.min(doc.window.days, 21);
-  const days = Array.from({ length: n }, (_, i) => {
-    const d = new Date(end.getTime() - (n - i) * 86400000);
-    return { iso: d.toISOString().slice(0, 10), letter: "SMTWTFS"[d.getUTCDay()] };
-  });
+  const isos =
+    doc.activity.strip ??
+    Array.from({ length: n }, (_, i) => new Date(end.getTime() - (n - i) * 86400000).toISOString().slice(0, 10));
+  const days = isos.map((iso) => ({ iso, letter: "SMTWTFS"[new Date(`${iso}T00:00:00Z`).getUTCDay()] }));
   return (
     <section aria-label="What is behind it" className="space-y-8">
       <div className="relative overflow-hidden rounded-2xl px-7 py-5 text-white" style={{ background: FOREST }}>
@@ -255,7 +256,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
                   </Link>
                 )}
                 <p className="text-xs text-ink-soft">
-                  Shown {s.observations} times · {s.trend}
+                  {s.observations} marked answers · {s.trend}
                 </p>
               </div>
             ))
@@ -276,7 +277,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
                     b.detail,
                     b.label ? `Your skill graph says: ${b.label}` : null,
                     b.blocks ? `it blocks ${b.blocks} other topic${b.blocks === 1 ? "" : "s"}` : null,
-                    b.weight ? "it is core to your goal" : null,
+                    b.weight ? "your goal needs it" : null,
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -296,7 +297,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
 
       {doc.marked.length > 0 && (
         <div className="space-y-3">
-          <Strip n="◆" title="Every topic marked so far" right={<Link to="/skills" className="text-xs font-medium text-brand">Your skill graph →</Link>} />
+          <Strip n="◆" title="Topics marked most recently" right={<Link to="/skills" className="text-xs font-medium text-brand">Your skill graph →</Link>} />
           <ul className="flex flex-wrap gap-2">
             {doc.marked.map((m) => (
               <li key={m.concept_id}>
@@ -310,7 +311,7 @@ function Behind({ doc }: { doc: ReportDoc }) {
         </div>
       )}
 
-      {n > 0 && (
+      {days.length > 0 && (
         <div className="space-y-3">
           <Strip n="◷" title="Your fortnight, day by day" tone="gold" right={<span className="text-xs text-ink-faint">{doc.activity.days} of {doc.window.days} days</span>} />
           <div className="flex gap-1.5">

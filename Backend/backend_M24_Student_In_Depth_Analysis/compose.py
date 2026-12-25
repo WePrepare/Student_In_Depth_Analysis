@@ -12,6 +12,7 @@ import json
 import logging
 import uuid
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import datetime, timedelta
 
 from ai_core.timeutil import utcnow
@@ -27,6 +28,10 @@ from .upstreams import Reader
 
 log = logging.getLogger("uvicorn.error")
 Notifier = Callable[[dict], bool]
+#: What a report cannot do without: the skill graph and the interviews.
+ESSENTIAL = ("M04", "M06")
+#: `last_error` of a report that waits for one of them, so the page can say which kind of failure it was.
+WAITING = "Waiting for"
 
 
 def schedule_row(db: Session, candidate_id: str, now: datetime) -> Schedule:
@@ -71,7 +76,7 @@ def issues(
     return list(db.exec(q.order_by(desc(Issue.due_at))).all())
 
 
-def _joined_at(db: Session, row: Schedule, reader: Reader) -> datetime | None:
+def joined_at(db: Session, row: Schedule, reader: Reader) -> datetime | None:
     if row.joined_at is None:
         profile = reader.get("M04", f"/v1/candidates/{row.candidate_id}/profile", row.candidate_id) or {}
         joined = as_utc(profile.get("onboarded_at")) if isinstance(profile, dict) else None
@@ -80,6 +85,32 @@ def _joined_at(db: Session, row: Schedule, reader: Reader) -> datetime | None:
             db.add(row)
             db.commit()
     return as_utc(row.joined_at) if row.joined_at else None
+
+
+def _last_value(last: Issue, key: str):  # noqa: ANN202
+    return (((last.doc or {}).get("facts") or {}).get(key) or {}).get("value")
+
+
+def _done_hours(snap: Snapshot) -> float:
+    return float(((snap.m22_plan or {}).get("pace") or {}).get("done_hours") or 0)
+
+
+def _silent(reader: Reader) -> list[str]:
+    """The essential modules that are not answering at all. Written without them, a full fortnight reads
+    "Nothing new to report"."""
+    is_up = getattr(reader, "is_up", None)
+    return [m for m in ESSENTIAL if not is_up(m)] if is_up else []
+
+
+def recover(db: Session) -> int:
+    """At start: a report the last run was still writing when it stopped is tried again. Left as
+    "composing" it was never picked up, and that report never came."""
+    rows = db.exec(select(Issue).where(Issue.status == "composing")).all()
+    for row in rows:
+        row.status, row.last_error = "failed", "The service restarted while this was being written."
+        db.add(row)
+    db.commit()
+    return len(rows)
 
 
 def _resolve_commitments(db: Session, last: Issue | None, snap: Snapshot) -> list[dict]:
@@ -94,9 +125,10 @@ def _resolve_commitments(db: Session, last: Issue | None, snap: Snapshot) -> lis
         kind = action.get("kind")
         done = {
             "mock": bool(snap.m06_reports),
-            "plan": float(((snap.m22_plan or {}).get("pace") or {}).get("done_hours") or 0) > 0,
+            # Hours done since that report, not hours ever done.
+            "plan": _done_hours(snap) > float(_last_value(last, "m22.done_hours") or 0),
             "drill": int((snap.m17_card or {}).get("drills_done") or 0)
-            > int(((last.doc.get("facts") or {}).get("m17.drills_done") or {}).get("value") or 0),
+            > int(_last_value(last, "m17.drills_done") or 0),
             "aptitude": bool(snap.m10_analyses),
             "retest": any(
                 snap.window.contains(as_utc(m.get("last_evidence_at")))
@@ -135,10 +167,13 @@ def compose(
         return existing
     previous = issues(db, candidate_id, before=naive_due)
     window = schedule.window_for(
-        due, as_utc(previous[0].due_at) if previous else None, _joined_at(db, row, reader)
+        due, as_utc(previous[0].window_end) if previous else None, joined_at(db, row, reader)
     )
     if window is None:
         return None
+    # Written hours before it is due, a report covers up to the moment it is written, and the next one starts
+    # there. Both used the due time, so an interview in between was in neither.
+    window = replace(window, end=min(window.end, now), tz=rule.tz)
     issue_no = len(previous) + 1
     issue = existing or Issue(
         candidate_id=candidate_id,
@@ -151,11 +186,24 @@ def compose(
         on_demand=on_demand,
         analysis_version=config.ANALYSIS_VERSION,
     )
+    issue.window_start = window.start.replace(tzinfo=None)
+    issue.window_end = window.end.replace(tzinfo=None)
+    silent = _silent(reader)
+    if silent and (on_demand or now < due + timedelta(hours=config.SOURCES_WAIT_H)):
+        issue.status, issue.last_error = (
+            "failed",
+            f"{WAITING} {', '.join(silent)}",
+        )  # not counted as an attempt
+        db.add(issue)
+        db.commit()
+        db.refresh(issue)
+        return issue
     issue.attempts += 1
     issue.status = "composing"
     db.add(issue)
     db.commit()
     db.refresh(issue)
+    issue_id = issue.id
     try:
         snap = collect(reader, candidate_id, window)
         commitments_last = _resolve_commitments(db, previous[0] if previous else None, snap)
@@ -176,8 +224,20 @@ def compose(
             "evidence": [],
             "confidence": "shown",
         }
+        for key, value, unit in (
+            ("m22.done_hours", _done_hours(snap), "hours"),
+            (
+                "m17.skipped",
+                int(((snap.m17_prescriptions or {}).get("adherence") or {}).get("skipped") or 0),
+                "drills",
+            ),
+        ):  # kept for the next report, which counts from here
+            doc["facts"][key] = {"value": value, "unit": unit, "evidence": [], "confidence": "shown"}
         phrasing.phrase(doc, seed=str(issue.id))
         pdf = render_pdf.render(doc)
+        for old in db.exec(select(SnapshotRow).where(SnapshotRow.issue_id == issue.id)).all():
+            db.delete(old)  # an earlier attempt's
+        db.flush()
         for source, route, payload in snap.records:
             body = json.dumps(payload, sort_keys=True, default=str) if payload is not None else None
             db.add(
@@ -204,6 +264,8 @@ def compose(
         issue.last_error = None
     except Exception as exc:  # noqa: BLE001 - a failed issue is retried by the tick, never lost
         log.exception("M24: composing %s for %s failed", due, candidate_id)
+        db.rollback()  # nothing half-written stays, and the row below can be saved
+        issue = db.get(Issue, issue_id)
         issue.status = "failed"
         issue.last_error = f"{type(exc).__name__}: {exc}"[:500]
     db.add(issue)
@@ -245,6 +307,12 @@ def compose_now(
 ) -> Issue | None:
     """A report on demand (the student, or an admin): due now, covering since the last issue."""
     now = as_utc(now or utcnow()).replace(second=0, microsecond=0)
+    # The scheduled one is already written and only waits for its hour: hand that over, not a second copy.
+    ready = db.exec(
+        select(Issue).where(Issue.candidate_id == candidate_id, Issue.status == "composed")
+    ).first()
+    if ready is not None:
+        return publish(db, ready, notify, now)
     issue = compose(db, reader, candidate_id, now, now=now, on_demand=True)
     if issue is not None and issue.status == "composed":
         issue = publish(db, issue, notify, now)
@@ -301,4 +369,15 @@ def issue_view(issue: Issue) -> dict:
     }
 
 
-__all__ = ["compose", "compose_now", "issue_view", "issues", "publish", "schedule_row", "tick", "uuid"]
+__all__ = [
+    "compose",
+    "compose_now",
+    "issue_view",
+    "issues",
+    "joined_at",
+    "publish",
+    "recover",
+    "schedule_row",
+    "tick",
+    "uuid",
+]

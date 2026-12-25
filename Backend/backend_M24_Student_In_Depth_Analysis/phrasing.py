@@ -87,9 +87,9 @@ def reality_text(doc: dict) -> tuple[str, str] | None:
         ), "your plan hasn't started yet"
     if k == "claimed_not_shown":
         return (
-            f"{num(_fv(doc, 'reality.claimed'))}% of what a {role} needs is only claimed: it is on your resume, "
-            "and no interview has seen it yet."
-        ), "your resume says more than your interviews have shown"
+            f"{num(_fv(doc, 'reality.claimed'))}% of what a {role} needs is only claimed: on your resume, or in "
+            "problems you solved elsewhere. No marked answer has shown it yet."
+        ), "more is claimed than your answers have shown"
     if k == "avoidance":
         return (
             f"You skipped {num(_fv(doc, 'reality.skipped'))} of the drills your coach set. "
@@ -97,20 +97,18 @@ def reality_text(doc: dict) -> tuple[str, str] | None:
         ), "the drills you skip are the habit that stays"
     if k == "regression":
         c = r.get("concept")
-        return (
-            f"{c} held before, and your last two answers on it went backwards. It needs work again."
-        ), f"{c} slipped"
+        return (f"{c} dropped between your last two answers on it. It needs work again."), f"{c} slipped"
     if k == "plateau":
         c = r.get("concept")
         return (
-            f"{c} has broken the same way in three reports in a row. More of the same practice "
+            f"{c} has been a break point in three reports in a row. More of the same practice "
             "won't move it; a different angle will."
         ), f"{c} hasn't moved in three reports"
     if k == "inactivity":
         return (
             f"{num(_fv(doc, 'reality.per_week_now'))} sessions a week this time, against your own "
-            f"{num(_fv(doc, 'reality.per_week_before'))} before. This was your quietest stretch."
-        ), "this was your quietest stretch"
+            f"{num(_fv(doc, 'reality.per_week_before'))} before. That is less than half your usual pace."
+        ), "you practised much less than before"
     return None
 
 
@@ -162,16 +160,20 @@ def closing(doc: dict, seed: str) -> str | None:
     because = None
     for w in doc.get("wins") or []:
         if w["kind"] == "comeback":
-            because = f"because {_fv(doc, w['fact'])} broke and you brought it back within the same fortnight"
+            because = f"because {_fv(doc, w['fact'])} broke and you brought it back before this report"
             break
         if w["kind"] == "held":
             because = f"because you held your answer on {_fv(doc, w['fact'])} when the interviewer pushed"
             break
         if w["kind"] == "solid":
-            because = "because a topic went from shaky to solid in two weeks, and the rest move the same way"
+            because = "because a topic became solid since your last report, and the rest move the same way"
             break
         if w["kind"] == "first":
-            because = f"because you showed up for {num(_fv(doc, w['fact']))} interviews, and that is how every topic on this page moves"
+            n = _fv(doc, w["fact"])
+            because = (
+                f"because you showed up for {num(n)} interview{'s' if n != 1 else ''}, "
+                "and that is how every topic on this page moves"
+            )
             break
     if because is None and doc["activity"]["sessions"] >= 2:
         because = f"because {doc['activity']['sessions']} sessions in {doc['window']['days']} days say you will do the work"
@@ -197,10 +199,11 @@ def phrase(doc: dict, seed: str) -> dict:
         "reality": real[0] if real else None,
         "closing": closing(doc, seed),
         "signature": SIGNATURE,
-        "window": f"{day(window['start'])} – {day(_last_day(window['end']))}",
+        "window": f"{day(window['first_day'])} – {day(window['last_day'])}",
         "window_note": (f"This report covers {window['days'] // 7} weeks." if window["days"] >= 20 else None),
         "light_note": _light_note(doc),
-        "quiet_note": (
+        "quiet_note": _unread(doc)
+        or (
             "Nothing new to report this fortnight. That's fine. The next report needs one session to "
             "have something to say; one short interview is enough."
         )
@@ -246,9 +249,14 @@ def _light_note(doc: dict) -> str | None:
     )
 
 
-def _last_day(end_iso: str) -> datetime:
-    end = as_utc(end_iso)
-    return end.replace(hour=0, minute=0) if end.hour or end.minute else end
+def _unread(doc: dict) -> str | None:
+    """A quiet report is quiet because nothing happened, or because nothing could be read: never confuse them."""
+    if doc["edition"] != "quiet" or all(doc["sources"].get(m) == "ok" for m in ("M04", "M06")):
+        return None
+    return (
+        "Your practice couldn't be read when this report was written, so it has nothing to say. "
+        "Your interviews and their own reports are all still there."
+    )
 
 
 def _goal_line(doc: dict) -> str | None:
@@ -268,7 +276,8 @@ def _goal_line(doc: dict) -> str | None:
 
 def _method(doc: dict) -> str:
     a = doc["activity"]
-    bits = [f"Made from {a['evidence']} pieces of evidence in {a['sessions']} sessions"]
+    e, s = a["evidence"], a["sessions"]
+    bits = [f"Made from {e} piece{'s' if e != 1 else ''} of evidence in {s} session{'s' if s != 1 else ''}"]
     if doc.get("not_measured"):
         bits.append("not measured: " + ", ".join(n.lower() for n in doc["not_measured"]))
     missing = [s for s, v in doc.get("sources", {}).items() if v != "ok"]
@@ -318,7 +327,7 @@ def allowed_numbers(doc: dict) -> set[str]:
 
     for f in doc["facts"].values():
         add(f.get("value"))
-    for k in ("start", "end", "days"):
+    for k in ("start", "end", "days", "first_day", "last_day"):
         add(doc["window"][k])
     add(doc["window"]["days"] // 7)
     add(doc.get("issue_no"))

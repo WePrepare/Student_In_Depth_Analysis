@@ -35,7 +35,6 @@ from reportlab.pdfgen.canvas import Canvas
 
 from . import config
 from .phrasing import day, num
-from .schedule import as_utc
 
 W, H = A4
 M = 16 * 72 / 25.4  # 16 mm margins
@@ -613,7 +612,7 @@ def _panel_items(d: dict, kind: str) -> list[tuple[str, list[tuple[str, str, flo
             if s.get("quote"):
                 rows.append((f"“{s['quote']['quote']}”", "Lora-Italic", SIZE["small"] + 0.5, INK))
             rows.append(
-                (f"Shown {s['observations']} times · {s['trend']}", "Inter", SIZE["caption"] + 0.5, SOFT)
+                (f"{s['observations']} marked answers · {s['trend']}", "Inter", SIZE["caption"] + 0.5, SOFT)
             )
             out.append((f"{i}  {s['name']}", rows, (s.get("quote") or {}).get("link") or "/skills"))
     else:
@@ -632,7 +631,7 @@ def _panel_items(d: dict, kind: str) -> list[tuple[str, list[tuple[str, str, flo
             if b.get("blocks"):
                 bits.append(f"it blocks {b['blocks']} other topic{'s' if b['blocks'] != 1 else ''}")
             if b.get("weight"):
-                bits.append("it is core to your goal")
+                bits.append("your goal needs it")
             rows = [(" · ".join(bits) + ".", "Inter", SIZE["small"], SOFT)] if bits else []
             if b.get("quote"):
                 rows.append((f"“{b['quote']['quote']}”", "Lora-Italic", SIZE["small"] + 0.5, INK))
@@ -705,10 +704,10 @@ def page_behind(p: Pen) -> None:
     )
     y -= ph + 24
 
-    # Every topic marked so far: chips in Core's textures.
+    # The topics marked last (analysis keeps twelve): chips in Core's textures.
     marked = d.get("marked") or []
     if marked:
-        y = p.strip(y, "◆", "Every topic marked so far", BRAND, right="your skill graph's own words")
+        y = p.strip(y, "◆", "Topics marked most recently", BRAND, right="your skill graph's own words")
         x, rows = X0, 0
         for m in marked:
             label = f"{m['name']}  ·  {m['label']}"
@@ -727,8 +726,8 @@ def page_behind(p: Pen) -> None:
 
     # The fortnight, day by day (Piktochart's journey strip): a filled day is a day you practised.
     dates = set(d["activity"].get("dates") or [])
-    end = as_utc(d["window"]["end"]).date()
-    n = min(d["window"]["days"], 21)
+    strip = [date.fromisoformat(x) for x in d["activity"].get("strip") or []]
+    n = len(strip)
     if n:
         y = p.strip(
             y,
@@ -738,8 +737,7 @@ def page_behind(p: Pen) -> None:
             right=f"{d['activity']['days']} of {d['window']['days']} days",
         )
         cell = min(22.0, (CW - (n - 1) * 3) / n)
-        for i in range(n):
-            dd = end - timedelta(days=n - i)
+        for i, dd in enumerate(strip):
             x = X0 + i * (cell + 3)
             if dd.isoformat() in dates:
                 c.setFillColor(BRAND)
@@ -1123,7 +1121,7 @@ def page_numbers(p: Pen) -> None:
     p.text(
         X0,
         M + 6,
-        "Share this page from the web report: only this page, and only the numbers you tick.",
+        "Open this report on the web, where every line links to what it came from.",
         "Inter-Italic",
         SIZE["caption"] + 0.5,
         MINT,
@@ -1139,9 +1137,12 @@ def page_month(p: Pen) -> None:
     p.paper()
     y = p.title_band("", "Your month", "Your month")
     y = p.strip(y, "◷", "When you practised", GOLD)
-    dates = set(d["activity"].get("dates") or [])
-    end = as_utc(d["window"]["end"]).date()
+    # Both fortnights' days: with this one's alone, the first half of every month looked empty.
+    dates = set(m.get("dates") or d["activity"].get("dates") or [])
+    end = date.fromisoformat(d["window"]["last_day"])
     start = end - timedelta(days=m.get("days", 28))
+    if end.isoformat() in dates:
+        end += timedelta(days=1)
     first = start - timedelta(days=start.weekday())
     p.card(X0, y + 8, CW, 30 + 22 * (((end - first).days // 7) + 1), shadow=False)
     for i, name in enumerate(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")):
@@ -1210,11 +1211,20 @@ def page_direction(p: Pen) -> None:
     p.paper()
     y = p.title_band("", "Your direction", "Your direction")
     behind = t.get("reality") and (d.get("reality") or {}).get("kind") in ("deadline_gap", "not_started")
+    off = bool(behind) or d.get("pace_status") == "behind"
+    on = d.get("pace_status") in ("ahead", "on_pace")
+    label = (
+        "NOT YET ON TRACK"
+        if off
+        else "ON TRACK, AS FAR AS THE EVIDENCE GOES"
+        if on
+        else "NOT MEASURED AGAINST A DEADLINE YET"
+    )
     p.pill(
         X0,
         y,
-        "NOT YET ON TRACK" if behind else "ON TRACK, AS FAR AS THE EVIDENCE GOES",
-        AMBER if behind else BRAND,
+        label,
+        AMBER if off else BRAND,
         white,
         size=SIZE["small"],
         name="Inter-Bold",

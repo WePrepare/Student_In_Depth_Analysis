@@ -56,6 +56,7 @@ class Window:
     start: datetime  # UTC, inclusive
     end: datetime  # UTC, exclusive: the issue's due instant
     catches_up: bool = False  # capped at 35 days after a long gap
+    tz: str = config.DEFAULT_TZ  # the student's own: which day an evening interview falls on
 
     @property
     def days(self) -> int:
@@ -65,6 +66,10 @@ class Window:
     def weeks(self) -> float:
         """The divisor for every activity rate: a 21-day window is 3 weeks, never "a surge"."""
         return self.days / 7
+
+    def day_of(self, at: datetime | str) -> date:
+        """The student's calendar day: 01:00 in India is still the evening before in UTC."""
+        return as_utc(at).astimezone(ZoneInfo(self.tz)).date()
 
     def contains(self, at: datetime | None) -> bool:
         return at is not None and self.start <= as_utc(at) < self.end
@@ -191,17 +196,23 @@ def describe(rule: Rule) -> str:
     return f"every other {day} from {rule.dtstart:%d %b %Y}, at {when}"
 
 
-def preview(rule: Rule, now: datetime, last_due: datetime | None, issue_no_next: int) -> list[dict]:
-    """The next four dates, each with what it will cover, for the settings screen (spec §2.7)."""
+def preview(
+    rule: Rule,
+    now: datetime,
+    last_due: datetime | None,
+    issue_no_next: int,
+    joined_at: datetime | None = None,
+) -> list[dict]:
+    """The next four dates, each with what it will cover, for the settings screen (spec §2.7). The first
+    report needs a week since the student joined, so a report day sooner than that is not promised."""
     out: list[dict] = []
     previous = last_due
     number = issue_no_next
     for due in next_dues(rule, now, 6):
-        window = window_for(due, previous, None if previous else due - timedelta(days=14))
+        window = window_for(due, previous, joined_at)
         if window is None:
-            out.append(
-                {"due": due.isoformat(), "skipped": True, "why": "less than a week after the last one"}
-            )
+            why = "less than a week after the last one" if previous else "less than a week after you joined"
+            out.append({"due": due.isoformat(), "skipped": True, "why": why})
             continue
         out.append(
             {

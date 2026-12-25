@@ -133,7 +133,11 @@ def analyse(
             "days": window.days,
             "weeks": round(window.weeks, 2),
             "catches_up": window.catches_up,
+            "first_day": window.day_of(window.start).isoformat(),
+            "last_day": window.day_of(window.end).isoformat(),
         },
+        #: M22's own word for the plan against its deadline; None when there is no plan to measure.
+        "pace_status": ((snap.m22_plan or {}).get("pace") or {}).get("status"),
         "goal": goal and {k: goal.get(k) for k in ("goal_id", "role_id", "role", "deadline", "target_level")},
         "activity": activity,
         "attributes": attributes,
@@ -175,7 +179,7 @@ def _activity(snap: Snapshot, facts: Facts) -> dict:
     minutes = sum(
         float((snap.m06_reports.get(str(s["id"])) or {}).get("minutes_used") or 0) for s in sessions
     )
-    days = {as_utc(s["ended_at"]).date() for s in sessions}
+    days = {window.day_of(s["ended_at"]) for s in sessions}
     ev_sessions = [
         evidence("M06", "session", str(s["id"]), f"/mock/{s['id']}/report", s.get("ended_at"))
         for s in sessions
@@ -221,8 +225,19 @@ def _activity(snap: Snapshot, facts: Facts) -> dict:
         "evidence": points + turns,
         "new_concepts": [c["name"] for c in new_concepts],
         "dates": sorted(d.isoformat() for d in days),
+        "strip": _strip(window, days),
         "per_week": round(total_sessions / window.weeks, 2),
     }
+
+
+def _strip(window, days: set) -> list[str]:  # noqa: ANN001
+    """The days the day-by-day strip draws, at most 21. The report's own day is drawn only when the student
+    practised on it: most reports are written before that day has begun."""
+    last = window.day_of(window.end)
+    if last not in days:
+        last -= timedelta(days=1)
+    first = max(window.day_of(window.start), last - timedelta(days=20))
+    return [(first + timedelta(days=i)).isoformat() for i in range((last - first).days + 1)]
 
 
 def _new_concepts(snap: Snapshot) -> list[dict]:
@@ -259,7 +274,9 @@ def _attributes(snap: Snapshot, facts: Facts, last: dict | None, commitments_las
             if aid == "composure":
                 view = _with_followups(snap, view)
             if aid == "aptitude" and snap.m10_analyses:
-                view["note"] = f"{len(snap.m10_analyses)} aptitude section(s) this window"
+                n = len(snap.m10_analyses)
+                view["note"] = f"{n} aptitude test{'s' if n != 1 else ''} since the last report"
+                facts.add("attribute.aptitude.tests", n, unit="aptitude tests")
         elif aid == "project_depth":
             view = _projects(snap, aid, name)
         elif aid == "follow_through":
@@ -356,8 +373,8 @@ def _with_followups(snap: Snapshot, view: dict) -> dict:
 def _projects(snap: Snapshot, aid: str, name: str) -> dict:
     projects = (snap.m22_plan or {}).get("projects") or {}
     shown, missing = projects.get("shown") or [], projects.get("missing") or []
-    if not shown and not missing:
-        return _not_measured(aid, name, "no project asked about yet")
+    if projects.get("state") not in (None, "ok") or not (shown or missing):
+        return _not_measured(aid, name, "none of your repositories has been read for your goal")
     segs = []
     if shown:
         segs.append({"label": "shown", "state": "shown", "n": len(shown), "texture": "solid-green"})
@@ -889,6 +906,8 @@ def _reality(
 
     # 3. Avoidance: prescriptions skipped again and again.
     skipped = int(((snap.m17_prescriptions or {}).get("adherence") or {}).get("skipped") or 0)
+    told = ((previous[0].get("facts") or {}).get("m17.skipped") or {}).get("value") if previous else None
+    skipped -= int(told or 0)  # since the last report: the coach's count only ever grows
     if skipped >= 3:
         return {
             "kind": "avoidance",
@@ -963,24 +982,24 @@ def _reality(
 
 def _roles(snap: Snapshot, facts: Facts, goal: dict | None) -> list[dict]:
     catalogue = {r["id"]: r for r in (snap.m22_catalogue or {}).get("roles", []) if r.get("id")}
-    goal_ids = [g.get("role_id") for g in (snap.m22_context or {}).get("goals", []) if g.get("role_id")]
+    by_role = {g["role_id"]: g for g in (snap.m22_context or {}).get("goals", []) if g.get("role_id")}
+    goal_ids = list(by_role)
     rows = []
     for role_id, preview in snap.m22_previews.items():
         r = preview.get("readiness") or {}
         meta = catalogue.get(role_id, {})
+        own = by_role.get(role_id) or {}  # the goal's own figure: the one its page shows
         row = {
             "role_id": role_id,
             "name": preview.get("role") or meta.get("name") or role_id,
             "relation": "goal" if role_id in goal_ids else "other",
-            "readiness": round(float(r.get("score") or 0), 1),
+            "readiness": round(float(own.get("readiness", r.get("score")) or 0), 1),
             "demonstrated": round(float(r.get("demonstrated") or 0), 1),
             "in_progress": round(float(r.get("in_progress") or 0), 1),
             "claimed": round(float(r.get("claimed") or 0), 1),
             "unassessed": round(float(r.get("unassessed") or 0), 1),
             "postings": meta.get("postings"),
-            "link": f"/goals/{goal.get('goal_id')}"
-            if role_id in goal_ids and goal and goal.get("goal_id")
-            else "/goals/explore",
+            "link": f"/goals/{own['goal_id']}" if own.get("goal_id") else "/goals/explore",
         }
         row["fact"] = facts.add(
             f"role.{role_id}",
@@ -1070,13 +1089,15 @@ def _actions(
             }
         )
     mix = (goal or {}).get("interview_mix") or {}
-    if "aptitude" in mix and not snap.m10_analyses:
+    if "aptitude" in mix and not snap.m10_analyses and snap.m10_attempts is not None:
+        before = any(a.get("status") == "done" for a in snap.m10_attempts)
         candidates.append(
             {
                 "key": "oa:section",
                 "kind": "aptitude",
                 "title": "One timed aptitude section",
-                "detail": "Your goal's first round is an aptitude test, and none has been taken yet.",
+                "detail": "Aptitude is part of your goal's interviews, and "
+                + ("none was taken since the last report." if before else "no test has been taken yet."),
                 "minutes": 25,
                 "link": "/oa",
                 "aims": "aptitude",
@@ -1221,8 +1242,8 @@ def _monthly(snap: Snapshot, facts: Facts, doc: dict, previous: list[dict]) -> d
     numbers = []
     for key, value, unit in (
         ("month.sessions", sessions, "sessions"),
-        ("month.minutes", minutes, "minutes spoken out loud"),
-        ("month.new_concepts", len(new), "concepts shown for the first time"),
+        ("month.minutes", minutes, "minutes in interviews"),
+        ("month.new_concepts", len(new), "topics marked for the first time"),
     ):
         if value:  # a zero is left out, not shown (§6.3.11)
             numbers.append({"value": value, "unit": unit, "fact": facts.add(key, value, unit=unit)})
@@ -1234,7 +1255,7 @@ def _monthly(snap: Snapshot, facts: Facts, doc: dict, previous: list[dict]) -> d
         for d in reversed(two)
     ]
     weekdays = Counter(
-        as_utc(s["ended_at"]).strftime("%A")
+        snap.window.day_of(s["ended_at"]).strftime("%A")
         for s in (snap.m06_sessions or [])
         if s.get("status") == "ended"
         and as_utc(s.get("ended_at"))
@@ -1250,11 +1271,12 @@ def _monthly(snap: Snapshot, facts: Facts, doc: dict, previous: list[dict]) -> d
             for p in series.get("points", [])
             if as_utc(p.get("observed_at")) and as_utc(p["observed_at"]) >= month_start - timedelta(days=21)
         ]
-        if len(pts) >= 2:
-            moves.append((float(pts[-1]["theta"]) - float(pts[0]["theta"]), series))
+        inside = sum(1 for p in pts if as_utc(p["observed_at"]) >= month_start)
+        if len(pts) >= 2 and inside:
+            moves.append((float(pts[-1]["theta"]) - float(pts[0]["theta"]), series, inside))
     move = stuck = None
     if moves:
-        delta, series = max(moves, key=lambda m: m[0])
+        delta, series, inside = max(moves, key=lambda m: m[0])
         if delta >= 0.5:
             label = next(
                 (
@@ -1267,9 +1289,9 @@ def _monthly(snap: Snapshot, facts: Facts, doc: dict, previous: list[dict]) -> d
             move = {
                 "name": series["name"],
                 "label": label,
-                "points": len(series["points"]),
-                "text": f"{series['name']} moved the most: {len(series['points'])} answers, "
-                f"and it reads {label or 'higher'} now.",
+                "points": inside,
+                "text": f"{series['name']} moved the most: {inside} answer{'s' if inside != 1 else ''} "
+                f"this month, and it reads {label or 'higher'} now.",
                 "fact": facts.add(
                     "month.biggest_move",
                     round(delta, 1),
@@ -1278,20 +1300,21 @@ def _monthly(snap: Snapshot, facts: Facts, doc: dict, previous: list[dict]) -> d
                 ),
             }
         flat = [
-            s
-            for d_, s in moves
-            if abs(d_) < 0.2 and any(b.get("concept_id") == s["concept_id"] for b in doc.get("breaks", []))
+            (s, n)
+            for d_, s, n in moves
+            if n >= 2
+            and abs(d_) < 0.2
+            and any(b.get("concept_id") == s["concept_id"] for b in doc.get("breaks", []))
         ]
         if flat:
-            s = flat[0]
+            s, n = flat[0]
             stuck = {
                 "name": s["name"],
-                "text": f"{s['name']} didn't move: {len(s['points'])} answers this month, "
-                "the same mark each time. "
+                "text": f"{s['name']} didn't move: {n} answers this month, and it ends about where it began. "
                 "Plateau, not decline: a different angle moves it, not more of the same.",
                 "fact": facts.add(
                     "month.stuck",
-                    len(s["points"]),
+                    n,
                     unit="answers",
                     ev=[evidence("M04", "concept", s["concept_id"], "/skills")],
                 ),
@@ -1304,4 +1327,5 @@ def _monthly(snap: Snapshot, facts: Facts, doc: dict, previous: list[dict]) -> d
         "biggest_move": move,
         "stuck": stuck,
         "days": sum(d["window"]["days"] for d in two),
+        "dates": sorted({day for d in two for day in d["activity"].get("dates") or []}),
     }

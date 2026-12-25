@@ -63,6 +63,10 @@ class Upstreams:
             log.info("M24: %s %s unreachable: %s", module, path, exc)
         return None
 
+    def is_up(self, module: str) -> bool:
+        """Whether the module answers at all. A `None` from `get` cannot say: it is also a refusal."""
+        return registry().is_available(module, force=True)
+
     def get(self, module: str, path: str, candidate_id: str) -> Any | None:
         return self._call(module, path, candidate_id)
 

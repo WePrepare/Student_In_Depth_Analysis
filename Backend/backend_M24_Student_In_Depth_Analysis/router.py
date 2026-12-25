@@ -57,7 +57,7 @@ def notifier():  # noqa: ANN201
 
 def _issue(db: Session, issue_id: uuid.UUID) -> Issue:
     found = db.get(Issue, issue_id)
-    if found is None or found.status not in ("composed", "published"):
+    if found is None or found.status != "published":  # a written one waits for its hour
         raise HTTPException(status_code=404, detail="No such report.")
     return found
 
@@ -79,7 +79,7 @@ def list_reports(
     )  # a student who opens /reports is enrolled on the default
     rows = db.exec(
         select(Issue)
-        .where(Issue.candidate_id == candidate_id, Issue.status.in_(("composed", "published")))
+        .where(Issue.candidate_id == candidate_id, Issue.status == "published")
         .order_by(desc(Issue.due_at))
         .limit(limit)
     ).all()
@@ -127,8 +127,13 @@ def compose_now(candidate_id: str, request: Request, db: SessionDep) -> dict:
         )
         raise HTTPException(status_code=409, detail=detail)
     if issue.status == "failed":
+        waiting = (issue.last_error or "").startswith(composer.WAITING)
         raise HTTPException(
-            status_code=503, detail="The report couldn't be written just now. It retries on its own."
+            status_code=503,
+            detail="Your practice can't be read right now, so a report would say nothing. "
+            "Try again in a few minutes."
+            if waiting
+            else "The report couldn't be written just now. Try again in a few minutes.",
         )
     return composer.issue_view(issue)
 
@@ -157,7 +162,11 @@ def _schedule_view(db: Session, row) -> dict:  # noqa: ANN001
         "source": row.source,
         "says": schedule.describe(rule),
         "next": schedule.preview(
-            rule, utcnow(), composer.as_utc(last[0].due_at) if last else None, len(last) + 1
+            rule,
+            utcnow(),
+            composer.as_utc(last[0].due_at) if last else None,
+            len(last) + 1,
+            composer.joined_at(db, row, get_reader()),
         ),
     }
 

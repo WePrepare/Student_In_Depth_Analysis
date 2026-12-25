@@ -24,6 +24,8 @@ DEFAULT_TZ = os.getenv("M24_DEFAULT_TZ", "Asia/Kolkata")
 
 #: Composing starts this long before an issue is due, so a failure can retry before the student is told.
 COMPOSE_LEAD_H = float(os.getenv("M24_COMPOSE_LEAD_HOURS", "6"))
+#: How long a due report waits for the skill graph or the interviews; then it is written without them.
+SOURCES_WAIT_H = float(os.getenv("M24_SOURCES_WAIT_HOURS", "24"))
 #: The in-process tick (no platform scheduler exists yet: THINGS_TO_ADD A2).
 TICK_S = float(os.getenv("M24_TICK_SECONDS", "600"))
 TICK_ENABLED = os.getenv("M24_TICK", "on").lower() != "off"

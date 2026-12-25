@@ -143,7 +143,7 @@ export interface ReportDoc {
   first: boolean;
   window: { start: string; end: string; days: number; weeks: number; catches_up: boolean };
   goal: { goal_id: string | null; role: string | null; deadline: string | null } | null;
-  activity: { sessions: number; interviews: number; minutes: number; days: number; answers: number; evidence: number; new_concepts: string[]; dates?: string[] };
+  activity: { sessions: number; interviews: number; minutes: number; days: number; answers: number; evidence: number; new_concepts: string[]; dates?: string[]; strip?: string[] };
   attributes: Attribute[];
   strengths: Strength[];
   marked: Marked[];

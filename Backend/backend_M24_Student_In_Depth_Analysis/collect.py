@@ -95,7 +95,7 @@ def collect(reader: Reader, candidate_id: str, window: Window) -> Snapshot:
     attempts = _read(snap, reader, "M10", f"/v1/oa/candidates/{cid}/attempts", (list, dict))
     snap.m10_attempts = attempts.get("attempts", []) if isinstance(attempts, dict) else attempts
     for a in snap.m10_attempts or []:
-        aid = str(a.get("id"))
+        aid = str(a.get("attempt_id"))
         if window.contains(as_utc(a.get("submitted_at") or a.get("ended_at") or a.get("created_at"))):
             analysis = _read(snap, reader, "M10", f"/v1/oa/attempts/{q(aid)}/analysis", dict)
             if analysis:
@@ -118,8 +118,14 @@ def collect(reader: Reader, candidate_id: str, window: Window) -> Snapshot:
     if goal_id:
         snap.m22_plan = _read(snap, reader, "M22", f"/v1/goals/{q(str(goal_id))}/plan", dict)
     snap.m22_catalogue = _read(snap, reader, "M22", "/v1/goals/catalogue", dict)
+    # A goal's own role is asked about with the student's own stack and level, as its page is.
+    own = {g.get("role_id"): g for g in (snap.m22_context or {}).get("goals", [])}
     for role_id in roles_to_preview(snap):
-        preview = _read(snap, reader, "M22", "/v1/goals/preview", dict, body={"role_id": role_id})
+        body = {"role_id": role_id}
+        for part in ("stack", "target_level"):
+            if (own.get(role_id) or {}).get(part):
+                body[part] = own[role_id][part]
+        preview = _read(snap, reader, "M22", "/v1/goals/preview", dict, body=body)
         if preview:
             snap.m22_previews[role_id] = preview
     return snap

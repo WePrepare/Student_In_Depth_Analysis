@@ -95,7 +95,7 @@ def test_the_filter_catches_an_invented_number_and_unearned_praise():
 def test_a_module_that_is_down_narrows_the_report_and_is_named():
     doc = varun(FixtureReader(down={"M06"}))
     assert doc["sources"]["M06"] == "missing"
-    assert "M06" in doc["text"]["method"]
+    assert "your interviews" in doc["text"]["method"]
     assert not any(w["kind"] == "held" for w in doc["wins"])
 
 

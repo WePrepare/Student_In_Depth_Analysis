@@ -201,6 +201,8 @@ def test_a_report_that_could_not_be_read_is_not_called_a_quiet_fortnight():
     doc = phrasing.phrase(analysis.analyse(snap, issue_no=1, kind="fortnight", now=DUE), seed="t")
     assert doc["edition"] == "quiet"
     assert "couldn't be read" in doc["text"]["quiet_note"] and "That's fine" not in doc["text"]["quiet_note"]
+    assert "couldn't be read" in doc["text"]["headline"]
+    assert "your skill graph" in doc["text"]["method"] and "M04" not in doc["text"]["method"]
 
 
 # ── the schedule page ───────────────────────────────────────────────────────────────────────────

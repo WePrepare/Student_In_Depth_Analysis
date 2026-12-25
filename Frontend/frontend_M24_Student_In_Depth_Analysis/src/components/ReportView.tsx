@@ -30,7 +30,7 @@ export function ReportView() {
   if (doc.edition === "quiet")
     return (
       <div className="mx-auto max-w-3xl px-6 py-10">
-        <EmptyState title="Nothing new to report">{doc.text.quiet_note}</EmptyState>
+        <EmptyState title={doc.text.headline}>{doc.text.quiet_note}</EmptyState>
       </div>
     );
   return <Report doc={doc} issueId={report.data.id} />;

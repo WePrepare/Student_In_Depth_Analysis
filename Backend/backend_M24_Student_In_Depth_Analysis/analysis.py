@@ -282,7 +282,7 @@ def _attributes(snap: Snapshot, facts: Facts, last: dict | None, commitments_las
         elif aid == "follow_through":
             view = _follow_through(snap, aid, name, commitments_last)
         else:
-            view = _not_measured(aid, name, "no group discussion yet")
+            view = _not_measured(aid, name, "reports do not read group discussions yet")
         prev = before.get(aid)
         if prev and not prev.get("not_measured") and not view["not_measured"]:
             view["delta_solid"] = view["solid"] - prev.get("solid", 0)

@@ -7,7 +7,7 @@ about the student in that window and writes a designed PDF:
 - **Page 1 · How am I going?** One headline sentence, the fortnight in four numbers, what was earned (cited),
   **one** hard truth with the way through, and eight attributes in Core's own mastery states.
 - **Page 2 · What is behind it?** Earned strengths with the student's own words, where it breaks (and what each
-  break blocks), every topic marked so far, how far answers held under follow-up, the one line that cost
+  break blocks), the topics marked most recently, how far answers held under follow-up, the one line that cost
   the most, how the student sounded over time.
 - **Page 3 · Where to next?** The roles their evidence fits today (M22's readiness, never a guess), one primary
   action with a link that starts it, what they said they'd do last time, and a closing note that names the
